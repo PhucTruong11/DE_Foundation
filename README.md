@@ -4,6 +4,8 @@
 
 ## Chọn việc bạn đang làm
 
+Đọc [kết quả thử nghiệm trên LapLapTech](docs/validation/2026-12-13-laplaptech.md) để xem cách đối chiếu tốc độ, độ đúng dữ liệu và khả năng cài lại trên máy khác.
+
 | Mục tiêu | Bắt đầu ở đây |
 |---|---|
 | Đưa bộ chung vào dự án khác hoặc thêm agent | [Cách cài, kiểm tra, cập nhật](ADOPTION.md) · [9 skill và quy tắc cốt lõi](rules/core.md) |
