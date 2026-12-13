@@ -1,0 +1,11 @@
+/thu_vien_cua_xom_data/
+/tmp/
+/.local/
+/.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.pem
+*.key

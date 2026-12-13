@@ -1,0 +1,23 @@
+# Sổ tay DE cá nhân
+
+Kho đọc cục bộ `thu_vien_cua_xom_data/` ở nhánh `dev-personal-library`. Nguồn ban đầu [Xóm Data · 25c0a20](https://github.com/tunguyenn99/thu_vien_cua_xom_data/tree/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c). Các đường dẫn sách là gợi ý đọc theo chủ đề. Ghi chú áp dụng và ví dụ là của bộ Foundation.
+
+| Khi gặp vấn đề | Chọn một tài liệu | Phải làm được sau khi đọc |
+|---|---|---|
+| Nhận yêu cầu “làm dashboard” | [Thinking with Data](https://github.com/tunguyenn99/thu_vien_cua_xom_data/blob/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/01_Data_Foundations/Analytical_Thinking/Thinking%20with%20Data.pdf) | Viết lại thành quyết định, hành động, người dùng và phép bác bỏ |
+| Funnel có vẻ quá đẹp | [Product Growth Metrics](https://github.com/tunguyenn99/thu_vien_cua_xom_data/blob/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/01_Data_Foundations/Analytical_Thinking/Product%20Growth%20Metrics%20Cheat%20Sheet%20%20-%20Metrics%20Cheat%20Sheet.pdf) | Phân biệt reach, conversion và cohort trên [4 phiên](../domains/product.md) |
+| Nghi sai số do chọn mẫu | [How to lie with statistics](https://github.com/tunguyenn99/thu_vien_cua_xom_data/blob/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/01_Data_Foundations/Statistics_and_Math/How%20to%20lie%20with%20statistics.pdf) | Đưa ra mẫu số thay thế, nhóm mất dữ liệu và độ phủ |
+| Join nhân bản hoặc sai lịch sử | [The Data Warehouse Toolkit](https://github.com/tunguyenn99/thu_vien_cua_xom_data/blob/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/05_Data_Engineering/Data_Warehousing/The%20Data%20Warehouse%20Toolkit%20-%20Ralph%20Kimball%20%26%20Margy%20Ross-.pdf) | Tự vẽ grain từng bảng, kiểm tra 0/1/N và bản dimension đúng thời điểm |
+| Retry, checkpoint, bản ghi muộn | [Designing Data-Intensive Applications](https://github.com/tunguyenn99/thu_vien_cua_xom_data/blob/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/05_Data_Engineering/ETL_and_Pipelines/Designing%20Data-Intensive%20Applications.pdf) | Giải thích [mẫu CDC](../rules/pipeline.md) và hành vi khi mất ACK |
+| Chậm hoặc tốn tài nguyên | [Spark · The Definitive Guide](https://github.com/tunguyenn99/thu_vien_cua_xom_data/blob/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/05_Data_Engineering/Big_Data_and_Distributed_Systems/Spark%20-%20The%20Definitive%20Guide%20-%20Big%20data%20processing%20made%20simple.pdf) | Đưa ra một giả thuyết và [kế hoạch đo](../templates/benchmark.md) trước khi chọn công nghệ |
+| Review code AI | [SOP AI-DLC](https://github.com/tunguyenn99/thu_vien_cua_xom_data/blob/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/05_Data_Engineering/ETL_and_Pipelines/SOP%20AI-DLC%20cho%20Data%20Engineering.pdf) | Điền [phiếu review](../templates/dev-review.md) cho [ca bán lẻ](../examples/retail/README.md) |
+
+## Ghi chú đầu tiên · Kết quả xanh vẫn có thể sai
+
+Nguồn là SOP trang 2–3. Quy tắc áp dụng ở đây là tính đáp án trên dữ liệu nhỏ trước khi xem code. Với bài bán lẻ, nếu AI cùng gán khoản hoàn theo nơi tiếp nhận trong code và trong expected, cả test khóa lẫn tổng có thể xanh. Dev phải truy lại mã đơn và tự xác định kênh bán. [Lần chạy mẫu](../examples/retail/evidence.md) ghi nhận bản sửa giả tạo này làm hai khóa sai.
+
+## Cách phát triển bộ riêng
+
+Mỗi lần học hoặc gặp bug, lưu một ghi chú ngắn trong `library/` gồm nguồn và trang, câu hỏi dự án, nhận định, phản ví dụ, test hoặc lệnh kiểm chứng và điều kiện áp dụng. Chỉ đưa thành rule dùng chung khi đã nêu được ngoại lệ. Nội dung gắn riêng với một dự án ở lại dự án đó. Không mặc định mọi bài học cần cài thêm plugin.
+
+Ghi chú và case do bạn quản lý ở kho gốc. Trang chào thư viện nằm ở nhánh cá nhân trong kho con, cần lưu riêng nếu chuyển máy. Xem [cách cập nhật](../playbooks/git-github.md).

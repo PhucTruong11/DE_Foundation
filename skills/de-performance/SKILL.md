@@ -1,0 +1,10 @@
+---
+name: de-performance
+description: Đo và tối ưu thời gian chạy, RAM, I/O hoặc chi phí pipeline theo mục tiêu. Dùng khi cần so sánh trước và sau mà vẫn bảo toàn dữ liệu.
+---
+
+1. Chọn một mục tiêu chính và rào chắn. Ví dụ giảm p95 từ 12 xuống 8 phút với cùng đầu vào, không tăng byte quét, không thay đổi tập khóa và tổng theo nhóm. Các số này chỉ minh họa.
+2. Cố định phiên bản gốc, snapshot, khoảng, số worker, cache, tải đồng thời và cách đo. Tách cold/warm. Dùng [mẫu đo](../../templates/benchmark.md). Nếu thiếu baseline, ghi rõ chưa thể kết luận.
+3. Đọc kế hoạch truy vấn hoặc profile và xác định bước chiếm tài nguyên. Chọn một giả thuyết theo [hướng dẫn](../../playbooks/performance.md), đổi một yếu tố, đo lại với cùng điều kiện và tính cả lỗi.
+4. So dữ liệu hai chiều, null, precision, nhóm hiếm, bản đến muộn, replay và phạm vi ghi. Nếu sai, loại phương án dù nhanh hơn. Nếu chỉ đạt trên fixture, báo phạm vi đó.
+5. Bàn giao số đo gốc/mới, chênh lệch, chi phí chuyển đổi, điều kiện giữ hoặc bỏ thay đổi và rollback. Không tự tăng tài nguyên dùng chung.

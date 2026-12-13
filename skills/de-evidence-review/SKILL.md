@@ -1,0 +1,11 @@
+---
+name: de-evidence-review
+description: Review PR dữ liệu và code AI theo Spec, kiểm tra tính độc lập của kỳ vọng, đối soát từng nhóm và đánh giá nguy cơ retry, mất dữ liệu hoặc công bố sai.
+---
+
+Dùng [quy trình review](../../playbooks/review.md) trên đúng diff và phiên bản. Nếu thiếu Spec, nêu hành vi có thể xác minh từ hợp đồng hiện có rồi tách riêng các câu hỏi nghiệp vụ.
+
+1. Chọn một AC có hậu quả lớn. Tính tay trước khi so với output. Kiểm tra xem code và test có dùng cùng phép biến đổi hoặc cùng giả định sai không.
+2. Xác minh input, môi trường, cửa sổ, lệnh và nguồn artifact. Khi có hai CSV nhỏ với giá trị nguyên và cùng grain, dùng [reconcile](../../tools/README.md). Không suy ra pipeline đã chạy từ hai tệp mẫu.
+3. Đọc đường đi từ nguồn đến nơi công bố, kể cả nhánh lỗi và người gọi. Chọn [NFR](../../playbooks/non-functional.md) liên quan. Kiểm tra một phản ví dụ cô lập nếu có thể.
+4. Báo lỗi theo mức độ và vị trí, điều kiện tái hiện, tác động, bằng chứng và cách kiểm lại. Tách lỗi cũ, mục chưa chạy và ý kiến tùy chọn. Dùng [phiếu dev](../../templates/dev-review.md) khi cần. Kết luận riêng cho merge và phát hành. Không tự gửi review lên GitHub.
