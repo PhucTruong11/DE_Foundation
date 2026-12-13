@@ -13,17 +13,72 @@ ENTRY = ("AGENTS.md", "CLAUDE.md", "GEMINI.md",
 
 class AdoptionTests(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory()
+        (ROOT / "tmp").mkdir(exist_ok=True)
+        temp = tempfile.TemporaryDirectory(dir=ROOT / "tmp")
         self.addCleanup(temp.cleanup)
         self.target = Path(temp.name) / "repo with spaces"
         self.target.mkdir()
 
-    def run_tool(self, *args, expected=0):
+    def run_tool(self, *args, expected=0, mode="copy"):
+        options = ["--mode", mode] if mode else []
         result = subprocess.run(
-            [sys.executable, str(ROOT / "tools/adopt.py"), str(self.target), *args],
+            [sys.executable, str(ROOT / "tools/adopt.py"), str(self.target), *options, *args],
             capture_output=True, cwd=self.target)
         self.assertEqual(result.returncode, expected, result.stderr + result.stdout)
         return result
+
+    def test_default_references_shared_repo_and_preserves_existing_instructions(self):
+        project = self.target / "AGENTS.md"
+        old = "Giữ hướng dẫn riêng.\r\n".encode()
+        project.write_bytes(old)
+        self.run_tool("--agent", "agents", mode=None)
+        self.assertEqual(project.read_bytes(), old)
+        self.run_tool("--agent", "agents", "--apply", mode=None)
+        first = project.read_bytes()
+        self.assertTrue(first.startswith(old))
+        self.assertEqual(list(self.target.iterdir()), [project])
+        ref = first.decode().split("`")[1]
+        self.assertEqual((self.target / ref).resolve(), ROOT / "rules/core.md")
+        self.run_tool("--agent", "agents", "--apply", mode=None)
+        self.run_tool("--agent", "agents", "--check", mode=None)
+        self.assertEqual(first, project.read_bytes())
+
+    def test_copy_migration_preserves_user_text_and_leaves_files_for_review(self):
+        self.run_tool("--apply")
+        self.run_tool("--check", mode=None)
+        project = self.target / "AGENTS.md"
+        user_text = b"\r\nKeep this local rule.\r\n"
+        project.write_bytes(project.read_bytes() + user_text)
+        self.run_tool("--check", mode="link", expected=1)
+        self.run_tool("--apply", mode="link")
+        self.run_tool("--check", mode="link")
+        self.run_tool("--check", mode=None)
+        self.assertTrue(project.read_bytes().endswith(user_text))
+        self.assertEqual(project.read_bytes().count(b"<!-- de-foundation -->"), 1)
+        self.assertTrue((self.target / ".de-foundation/rules/core.md").exists())
+        for name in ENTRY:
+            self.assertNotIn(".de-foundation/rules", (self.target / name).read_text("utf-8"))
+        self.run_tool("--apply", mode="copy")
+        self.run_tool("--check", mode="copy")
+        self.assertTrue(project.read_bytes().endswith(user_text))
+        self.assertIn(b".de-foundation/rules", project.read_bytes())
+
+    def test_migration_does_not_replace_customized_block(self):
+        self.run_tool("--apply")
+        project = self.target / "AGENTS.md"
+        custom = project.read_bytes().replace(b"rules/core.md", b"custom.md")
+        project.write_bytes(custom)
+        self.run_tool("--apply", mode="link", expected=2)
+        self.assertEqual(project.read_bytes(), custom)
+
+    def test_mixed_modes_require_an_explicit_choice(self):
+        self.run_tool("--apply")
+        self.run_tool("--apply", "--agent", "agents", mode="link")
+        before = [(self.target / name).read_bytes() for name in ENTRY]
+        self.run_tool("--apply", mode=None, expected=2)
+        self.assertEqual(before, [(self.target / name).read_bytes() for name in ENTRY])
+        self.run_tool("--check", "--agent", "agents", mode="link")
+        self.run_tool("--check", "--agent", "claude", mode="copy")
 
     def test_windows_checkout_preserves_custom_edits(self):
         self.run_tool("--apply")
