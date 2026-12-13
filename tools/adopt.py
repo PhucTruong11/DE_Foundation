@@ -1,9 +1,11 @@
-"""Preview, check or add the portable DE Foundation pack to an existing project."""
+"""Preview, check or link DE Foundation instructions, or install a portable copy."""
 
 import argparse
+import os
 from pathlib import Path
 import subprocess
 import sys
+from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parents[1]
 ENTRIES = {
@@ -62,35 +64,48 @@ def existing(root, name):
     return path.read_bytes()
 
 
-def plan(root, agents):
-    for name, content in package():
+def plan(root, agents, copy_pack):
+    for name, content in package() if copy_pack else ():
         old = existing(root, name)
         if old is None:
             yield name, "xb", content
         elif old.replace(b"\r\n", b"\n") != content.replace(b"\r\n", b"\n"):
             raise ValueError(f"Different local file, merge manually: {name}")
 
+    local = ".de-foundation/rules/core.md"
+    shared = None
+    if root.drive.lower() == ROOT.drive.lower():
+        shared = Path(os.path.relpath(ROOT / "rules/core.md", root)).as_posix()
+    reference, previous = (local, shared) if copy_pack else (shared, local)
+    if not copy_pack and (not reference or not (root / reference).is_file()):
+        raise ValueError("Missing shared rules/core.md. Use --mode copy for another drive.")
     for agent in dict.fromkeys(agents):
         name = Path(ENTRIES[agent])
         old = existing(root, name)
         header = "---\nalwaysApply: true\n---\n" if agent == "cursor" else ""
-        block = header + INSTRUCTION
+        block = header + INSTRUCTION.replace(local, reference)
         if old is None:
             yield name, "xb", block.encode()
             continue
         text = old.decode("utf-8-sig").replace("\r\n", "\n")
         if text.count(MARKER) == 1 and block.strip() in text:
             continue
+        if (previous and text.count(MARKER) == 1
+                and (header + INSTRUCTION.replace(local, previous)).strip() in text):
+            # Chỉ thay đường dẫn trong khối chuẩn, giữ BOM và xuống dòng của dự án.
+            start = old.index(MARKER.encode())
+            yield name, "wb", old[:start] + old[start:].replace(previous.encode(), reference.encode(), 1)
+            continue
         if agent == "cursor" or MARKER in text or "\x00" in text:
             raise ValueError(f"Conflicting instructions: {name}")
         yield name, "ab", ("\n\n" + block).encode()
 
 
-def warn_ignored(root, agents):
+def warn_ignored(root, agents, copy_pack):
     """A local installation may work while a fresh clone loses its fixtures."""
     if not (root / ".git").exists():
         return
-    names = [name.as_posix() for name, _ in package()]
+    names = [name.as_posix() for name, _ in package()] if copy_pack else []
     names.extend(ENTRIES[agent] for agent in agents)
     try:
         result = subprocess.run(
@@ -105,10 +120,36 @@ def warn_ignored(root, agents):
         print(f"WARN: ignored by Git: {path}", file=sys.stderr)
 
 
+def uses_snapshot(root, agents):
+    modes = set()
+    for agent in agents:
+        data = existing(root, Path(ENTRIES[agent])) or b""
+        if MARKER.encode() in data:
+            modes.add(INSTRUCTION.strip().encode() in data.replace(b"\r\n", b"\n"))
+    if len(modes) > 1:
+        raise ValueError("Mixed installations. Select --mode and --agent explicitly.")
+    return modes.pop() if modes else (root / ".de-foundation").exists()
+
+
+def replace_instructions(path, content):
+    # Ghi đủ nội dung trước khi thay file chỉ dẫn riêng.
+    stream = NamedTemporaryFile(dir=path.parent, delete=False)
+    temp = Path(stream.name)
+    try:
+        with stream:
+            stream.write(content)
+        temp.chmod(path.stat().st_mode)
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path)
     parser.add_argument("--agent", choices=ENTRIES, action="append")
+    parser.add_argument("--mode", choices=("link", "copy"),
+                        help="Use shared rules (default for new projects) or copy a portable snapshot")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--apply", action="store_true")
     mode.add_argument("--check", action="store_true")
@@ -117,13 +158,20 @@ def main():
     if not root.is_dir() or (root.is_relative_to(ROOT) and not root.is_relative_to(ROOT / "tmp")):
         parser.error("Use an existing project outside Foundation, or a test folder under tmp")
     agents = args.agent or ENTRIES
-    changes = list(plan(root, agents))
-    warn_ignored(root, agents)
+    copy_pack = uses_snapshot(root, agents) if args.mode is None else args.mode == "copy"
+    changes = list(plan(root, agents, copy_pack))
+    warn_ignored(root, agents, copy_pack)
+    if not copy_pack and (root / ".de-foundation").exists():
+        print("WARN: existing .de-foundation preserved. Check all adapters before archiving it.",
+              file=sys.stderr)
     for name, operation, content in changes:
-        print("ADD" if operation == "xb" else "APPEND", name)
+        print({"xb": "ADD", "ab": "APPEND", "wb": "RELINK"}[operation], name)
         if args.apply:
             path = root / name
             path.parent.mkdir(parents=True, exist_ok=True)
+            if operation == "wb":
+                replace_instructions(path, content)
+                continue
             with path.open(operation) as stream:
                 stream.write(content)
     print("Applied" if args.apply else "Pending", len(changes))

@@ -4,26 +4,37 @@ Trong DE_Foundation, quy tắc chính nằm ở [rules/core.md](rules/core.md). 
 
 ## Mang sang repo khác
 
-Chạy ở gốc DE_Foundation với Python 3.10+ đã có sẵn. Chọn một thư mục dự án tồn tại và thuộc phạm vi được phép sửa. Có thể thử an toàn trong thư mục tạm như dưới đây.
+Chạy ở gốc DE_Foundation với Python 3.10+. Chọn thư mục dự án đã tồn tại. Với dự án mới, mặc định dùng `link`. Thử trước trong thư mục tạm cùng ổ đĩa.
 
 ```powershell
-$target = Join-Path ([IO.Path]::GetTempPath()) ("DE-demo-" + [guid]::NewGuid())
+$target = Join-Path $PWD.Path ("tmp/DE-demo-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $target
 python tools/adopt.py "$target"
 python tools/adopt.py "$target" --apply
 python tools/adopt.py "$target" --check
 ```
 
-- Mặc định chỉ in danh sách dự kiến. `--apply` thêm bản sao chọn lọc vào `.de-foundation/` cùng chỉ dẫn ở gốc đích. `--check` trả mã 0 nếu đủ, 1 nếu còn thiếu, 2 nếu xung đột hoặc lỗi. Bản cài là snapshot riêng. Khi kiểm tra lại dùng cùng lựa chọn agent.
+| Chế độ | File ở dự án đích | Khi nên dùng |
+|---|---|---|
+| `--mode link` | Chỉ các tệp hướng dẫn, chứa đường dẫn tương đối đến `rules/core.md`. Không tạo symlink | Dùng chung một checkout tin cậy. Cùng ổ đĩa trên Windows, agent phải đọc được kho nguồn |
+| `--mode copy` | Các tệp hướng dẫn và bản sao chọn lọc trong `.de-foundation/` | Máy khác ổ đĩa, agent chỉ đọc trong repo đích, hoặc cần bản độc lập cố định |
+
+Dùng riêng Codex thì chạy `python tools/adopt.py "$target" --mode link --agent agents --apply`. Thao tác này chỉ thêm hoặc nối chỉ dẫn vào `AGENTS.md`. Với nhiều máy, đặt hai repo cạnh nhau theo cùng tên và checkout đúng phiên bản Foundation. Trong chế độ link, sửa kho nguồn ảnh hưởng ngay đến các dự án dùng chung. `--check` kiểm tra đường dẫn và chỉ dẫn, không khóa phiên bản nguồn.
+
+- Mặc định chỉ in danh sách dự kiến. `--apply` ghi file. `--check` trả mã 0 nếu đủ, 1 nếu còn thay đổi, 2 nếu xung đột hoặc lỗi. Khi kiểm tra lại dùng cùng lựa chọn agent và chế độ.
 - Ở gốc repo Git, xem thêm cảnh báo `ignored by Git`. Mã 0 chỉ xác nhận bản cài trên máy. Repo chặn `*.csv` có thể mất bốn fixture khi clone. Nếu muốn chia sẻ bài tập, chỉ cho phép đúng các tệp mẫu trong `.de-foundation/examples/retail/`. Giữ nguyên chính sách với dữ liệu thật và hướng dẫn riêng trên máy. Công cụ không chỉnh `.gitignore` hoặc stage file. Khác biệt riêng về xuống dòng LF/CRLF được chấp nhận.
 - Mặc định tạo cả năm đầu vào. Chỉ cần hai thì thêm `--agent agents --agent claude` vào từng lệnh. Các lựa chọn khác là `gemini`, `copilot`, `cursor`.
 - Với Markdown đã có, công cụ nối một khối được đánh dấu ở cuối và giữ nguyên các byte cũ. Tệp Cursor khác nội dung, chỉ dẫn đã sửa hoặc tệp trong gói đã khác sẽ làm công cụ dừng để bạn xem diff. Không tự hợp nhất quy tắc xung đột. Đọc lại chỉ dẫn repo đích sau khi thêm.
-- Không sửa Git, cài plugin, tạo lịch, sao chép sách, sổ tay, file môi trường hoặc đổi mẫu PR thật của repo đích. Mẫu PR tham khảo nằm trong `.de-foundation/.github/`. Các bài tập, công cụ và test ví dụ chạy từ thư mục `.de-foundation`. Lệnh kiểm tra ứng dụng luôn theo repo đích.
+- Không sửa Git, cài plugin, tạo lịch, sao chép sách, sổ tay, file môi trường hoặc đổi mẫu PR thật của repo đích. Chạy bài tập và công cụ từ kho nguồn với `link` hoặc từ `.de-foundation/` với `copy`. Lệnh kiểm tra ứng dụng luôn theo repo đích.
 - Thực hiện khi không có tiến trình khác đang sửa các tệp này. Công cụ kiểm tra trước khi ghi nhưng không phải transaction. Nếu bị ngắt, chạy lại preview và kiểm diff trước khi tiếp tục.
+
+## Thu gọn dự án đã cài bản sao
+
+Với bản cũ, công cụ giữ chế độ copy nếu không truyền `--mode`. Xem trước bằng `python tools/adopt.py "$target" --mode link`. Dùng thêm `--apply` rồi `--check`. Chỉ đường dẫn trong khối chuẩn được đổi. Công cụ giữ nguyên thư mục cũ để dev xem diff, kiểm tra mọi tham chiếu và sao lưu tùy chỉnh trước khi đưa thư mục ra ngoài dự án. Có thể quay lại bằng `--mode copy --apply`. Nếu dự án dùng nhiều chế độ, chỉ định rõ `--agent` và `--mode` cho từng nhóm.
 
 ## Khi thêm agent mới
 
-Tìm nơi agent nhận chỉ dẫn của dự án. Dùng mẫu dưới đây nếu chưa có adapter. Với agent không đọc được file, cung cấp nội dung quy tắc và đúng một skill liên quan qua kênh được phép. Nếu đang ở chính kho nguồn, bỏ tiền tố `.de-foundation/`.
+Tìm nơi agent nhận chỉ dẫn của dự án. Dùng mẫu dưới đây nếu chưa có adapter. Với agent không đọc được file, cung cấp nội dung quy tắc và đúng một skill liên quan qua kênh được phép. Với `link` thay `.de-foundation/` bằng đường dẫn tương đối đến kho nguồn, ví dụ `../DE_Foundation/`. Nếu đang ở chính kho nguồn, bỏ tiền tố này.
 
 > Đọc `.de-foundation/rules/core.md` từ gốc dự án. Chọn skill theo nhiệm vụ, tôn trọng chỉ dẫn riêng, giữ phạm vi quyền hiện tại và trả lời tiếng Việt. Báo điều đã kiểm chứng, mục chưa chạy và lý do. Khi chuyển agent, bàn giao bằng `.de-foundation/templates/handoff.md`.
 
