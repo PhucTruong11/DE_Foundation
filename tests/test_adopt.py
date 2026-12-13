@@ -1,4 +1,5 @@
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,6 +23,31 @@ class AdoptionTests(unittest.TestCase):
             [sys.executable, str(ROOT / "tools/adopt.py"), str(self.target), *args],
             capture_output=True, cwd=self.target)
         self.assertEqual(result.returncode, expected, result.stderr + result.stdout)
+        return result
+
+    def test_windows_checkout_preserves_custom_edits(self):
+        self.run_tool("--apply")
+        path = self.target / ".de-foundation/rules/core.md"
+        crlf = path.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+        path.write_bytes(crlf)
+        self.run_tool("--check")
+        self.assertEqual(path.read_bytes(), crlf)
+        path.write_bytes(crlf + b"custom edit")
+        self.run_tool("--check", expected=2)
+
+    @unittest.skipUnless(shutil.which("git"), "Git not installed")
+    def test_git_ignored_files_are_reported_without_changing_policy(self):
+        subprocess.run(["git", "init", "-q"], cwd=self.target, check=True)
+        ignore = self.target / ".gitignore"
+        policy = b"*.csv\n/AGENTS.md\n"
+        ignore.write_bytes(policy)
+        self.run_tool("--apply")
+        result = self.run_tool("--check")
+        self.assertIn(b"AGENTS.md", result.stderr)
+        self.assertIn(b"events.csv", result.stderr)
+        self.assertNotIn(b"core.md", result.stderr)
+        self.assertEqual(ignore.read_bytes(), policy)
+        self.assertEqual(subprocess.check_output(["git", "ls-files"], cwd=self.target), b"")
 
     def test_preview_and_repeated_install(self):
         old = "Quy tắc riêng\r\n".encode()

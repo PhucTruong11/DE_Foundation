@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,7 +67,7 @@ def plan(root, agents):
         old = existing(root, name)
         if old is None:
             yield name, "xb", content
-        elif old != content:
+        elif old.replace(b"\r\n", b"\n") != content.replace(b"\r\n", b"\n"):
             raise ValueError(f"Different local file, merge manually: {name}")
 
     for agent in dict.fromkeys(agents):
@@ -85,6 +86,25 @@ def plan(root, agents):
         yield name, "ab", ("\n\n" + block).encode()
 
 
+def warn_ignored(root, agents):
+    """A local installation may work while a fresh clone loses its fixtures."""
+    if not (root / ".git").exists():
+        return
+    names = [name.as_posix() for name, _ in package()]
+    names.extend(ENTRIES[agent] for agent in agents)
+    try:
+        result = subprocess.run(
+            ["git", "check-ignore", "--", *names], cwd=root, capture_output=True,
+        )
+    except FileNotFoundError:
+        print("WARN: Git unavailable, ignore rules not checked", file=sys.stderr)
+        return
+    if result.returncode not in (0, 1):
+        print("WARN: cannot check Git ignore rules", file=sys.stderr)
+    for path in result.stdout.decode("utf-8", errors="replace").splitlines():
+        print(f"WARN: ignored by Git: {path}", file=sys.stderr)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path)
@@ -96,7 +116,9 @@ def main():
     root = args.target.resolve()
     if not root.is_dir() or (root.is_relative_to(ROOT) and not root.is_relative_to(ROOT / "tmp")):
         parser.error("Use an existing project outside Foundation, or a test folder under tmp")
-    changes = list(plan(root, args.agent or ENTRIES))
+    agents = args.agent or ENTRIES
+    changes = list(plan(root, agents))
+    warn_ignored(root, agents)
     for name, operation, content in changes:
         print("ADD" if operation == "xb" else "APPEND", name)
         if args.apply:

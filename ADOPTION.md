@@ -15,6 +15,7 @@ python tools/adopt.py "$target" --check
 ```
 
 - Mặc định chỉ in danh sách dự kiến. `--apply` thêm bản sao chọn lọc vào `.de-foundation/` cùng chỉ dẫn ở gốc đích. `--check` trả mã 0 nếu đủ, 1 nếu còn thiếu, 2 nếu xung đột hoặc lỗi. Bản cài là snapshot riêng. Khi kiểm tra lại dùng cùng lựa chọn agent.
+- Ở gốc repo Git, xem thêm cảnh báo `ignored by Git`. Mã 0 chỉ xác nhận bản cài trên máy. Repo chặn `*.csv` có thể mất bốn fixture khi clone. Nếu muốn chia sẻ bài tập, chỉ cho phép đúng các tệp mẫu trong `.de-foundation/examples/retail/`. Giữ nguyên chính sách với dữ liệu thật và hướng dẫn riêng trên máy. Công cụ không chỉnh `.gitignore` hoặc stage file. Khác biệt riêng về xuống dòng LF/CRLF được chấp nhận.
 - Mặc định tạo cả năm đầu vào. Chỉ cần hai thì thêm `--agent agents --agent claude` vào từng lệnh. Các lựa chọn khác là `gemini`, `copilot`, `cursor`.
 - Với Markdown đã có, công cụ nối một khối được đánh dấu ở cuối và giữ nguyên các byte cũ. Tệp Cursor khác nội dung, chỉ dẫn đã sửa hoặc tệp trong gói đã khác sẽ làm công cụ dừng để bạn xem diff. Không tự hợp nhất quy tắc xung đột. Đọc lại chỉ dẫn repo đích sau khi thêm.
 - Không sửa Git, cài plugin, tạo lịch, sao chép sách, sổ tay, file môi trường hoặc đổi mẫu PR thật của repo đích. Mẫu PR tham khảo nằm trong `.de-foundation/.github/`. Các bài tập, công cụ và test ví dụ chạy từ thư mục `.de-foundation`. Lệnh kiểm tra ứng dụng luôn theo repo đích.
