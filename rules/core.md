@@ -11,6 +11,8 @@
 5. Ưu tiên `project_warehouse` với quyền reader khi được cấu hình. Chỉ truy vấn giới hạn. Không đổi sang owner/admin khi bị chặn. Chỉ ghi dữ liệu thật, chạy ingestion/dbt/backfill, thay lịch, trigger/clear DAG hoặc đổi dịch vụ dùng chung khi đã được giao đúng đích và cửa sổ. Giữ khóa writer và trạng thái lịch ban đầu. Không gửi dữ liệu riêng, bí mật, log thô tới công cụ bên ngoài.
 6. Kết thúc bằng thay đổi, bằng chứng PASS / FAIL / NOT_RUN, môi trường, khoảng dữ liệu và giới hạn. Đưa lỗi có tác động lên đầu khi review. Người duyệt quyết định phát hành.
 
+Đọc skill và mẫu tại chỗ. Chọn các mục liên quan rồi ghi kết quả vào PR, runbook hiện có hoặc câu trả lời. Chỉ tạo tài liệu riêng ở repo đích khi có nhu cầu lưu trữ cụ thể.
+
 ## Chọn đường đi
 
 | Nhu cầu | Đọc khi cần |
@@ -20,7 +22,7 @@
 | Làm case study có thể bảo vệ trước reviewer | [de-case-study](../skills/de-case-study/SKILL.md) |
 | Chuyển goal thành Spec và bước làm | [de-plan](../skills/de-plan/SKILL.md) |
 | Viết, sửa lỗi hoặc đơn giản hóa code | [de-code](../skills/de-code/SKILL.md) |
-| Ingestion, CDC, SQL, dbt, publication | [de-pipeline](../skills/de-pipeline/SKILL.md) |
+| Ingestion, CDC, SQL, dbt, publication | [de-pipeline](../skills/de-pipeline/SKILL.md) · [Checklist pipeline](../templates/dev-review.md#checklist-pipeline) |
 | Context dài, tốn token, đổi agent | [de-context](../skills/de-context/SKILL.md) |
 | Giảm runtime, RAM hoặc chi phí | [de-performance](../skills/de-performance/SKILL.md) |
 | Dev cần duyệt diff AI hoặc tái kiểm chứng | [de-evidence-review](../skills/de-evidence-review/SKILL.md) |
