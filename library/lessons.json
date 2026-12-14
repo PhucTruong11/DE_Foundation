@@ -1,0 +1,41 @@
+[
+  {
+    "id": "stock-watermark",
+    "project": "Stock_Prediction",
+    "revision": "b8279f8",
+    "tags": ["backfill", "watermark", "replay", "market"],
+    "problem": "Backfill kỳ cũ dễ làm lùi mốc. Bộ đếm cũ còn báo 120 dòng dù replay không ghi Bronze.",
+    "action": "Chốt watermark theo từng mã và dataset sau khi ghi bền vững. Đối chiếu số ghi báo cáo với bằng chứng ở đích.",
+    "applies": "Ingestion dùng high-water mark tăng đơn điệu, có lookback.",
+    "exclude": "Khôi phục có chủ đích về checkpoint cũ hoặc thay đổi universe.",
+    "test": "tests/integration/test_phase1a_pipeline.py::test_old_raw_cannot_revert_new_price_or_watermark",
+    "benchmark": "Lịch sử 5 mã, mỗi cửa sổ 1 lượt. Replay 5,965 → 4,090 giây. Initial 30,529 → 33,697 giây.",
+    "evidence": "docs/ingestion-runbook.md"
+  },
+  {
+    "id": "lap-noop",
+    "project": "laplaptech_pipeline",
+    "revision": "88400db",
+    "tags": ["replay", "postgres", "events", "performance"],
+    "problem": "Ghi lại ID không đổi làm tăng WAL dù số khóa giữ nguyên.",
+    "action": "Tách ID mới, thay đổi và giữ nguyên. Kiểm số ID thực ghi, WAL và payload sau retry.",
+    "applies": "Upsert theo ID với phiên bản có thể phân xử.",
+    "exclude": "Sổ append-only hoặc yêu cầu cập nhật dấu tiếp nhận mỗi lần đọc.",
+    "test": "tests/test_ingestion.py::test_identical_replays_are_deduplicated",
+    "benchmark": "Lịch sử 5.000 ID không đổi, 20 lượt mỗi bản. Batch → replay, trung vị 173,31 → 154,44 ms, WAL 1.901.480 → 15.984 byte.",
+    "evidence": "docs/validation/foundation-trial-2026-12-13.md"
+  },
+  {
+    "id": "retail-grain",
+    "project": "DE_Foundation",
+    "revision": "3d5bdcd",
+    "tags": ["reconcile", "retail", "kpi", "events"],
+    "problem": "Gán hoàn tiền theo kênh tiếp nhận khiến tổng đúng nhưng từng kênh sai.",
+    "action": "Tính độc lập theo kênh bán từ đơn gốc. So hai chiều theo ngày và kênh.",
+    "applies": "Chỉ số thu ròng theo kênh bán.",
+    "exclude": "Đo tải xử lý yêu cầu theo kênh dịch vụ.",
+    "test": "tests/test_reconcile.py::test_equal_totals_hide_misallocation",
+    "benchmark": "Fixture 180.000 VND. So tổng phát hiện 0 lỗi, so theo nhóm phát hiện 2 khóa lệch.",
+    "evidence": "examples/retail/evidence.md"
+  }
+]

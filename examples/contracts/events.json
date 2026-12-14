@@ -1,0 +1,9 @@
+{
+  "dataset": "prepared-events",
+  "key": ["id"],
+  "columns": {
+    "id": "integer", "received_epoch": "integer", "event_name": "text",
+    "session_id": "text", "received_at": "utc", "event_data": "text"
+  },
+  "nullable": ["session_id"]
+}

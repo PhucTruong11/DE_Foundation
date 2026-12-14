@@ -1,0 +1,9 @@
+{
+  "dataset": "binance-spot-1h",
+  "key": ["symbol", "venue", "interval", "bar_ts"],
+  "columns": {
+    "symbol": "text", "venue": "text", "interval": "text", "bar_ts": "utc",
+    "number_of_trades": "integer", "close": "decimal(38,18)", "volume": "decimal(38,18)"
+  },
+  "constants": {"venue": "binance", "interval": "1h"}
+}

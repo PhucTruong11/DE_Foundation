@@ -32,6 +32,12 @@ Chọn mục có liên quan. Ghi PASS, FAIL hoặc NOT_RUN kèm lý do và bằn
 
 ## Bằng chứng dev tự kiểm tra
 
+| Mã lỗi và tác động | Test cụ thể | Bản chuẩn / bản sửa | Chỉ cài lại lỗi này | Kết luận |
+|---|---|---|---|---|
+| `[stale]` bản cũ ghi đè bản mới | `test_stale_only` | NOT_RUN | NOT_RUN | Chưa có bằng chứng |
+
+Thay dòng ví dụ bằng [kết quả thực](../tools/README.md#kiểm-thử-đột-biến). Khi test không bắt được lỗi, giữ trạng thái mở dù lời giải qua các ca khác.
+
 - Lệnh, mã thoát, phiên bản, nguồn dữ liệu, cửa sổ <…>. Ca nào cố ý sai và test có đỏ không?
 - Khóa thêm/mất/trùng, tổng theo nhóm, vùng ngoài phạm vi <…>.
 - Khi ghi dở, retry hoặc dữ liệu muộn, người đọc và checkpoint thấy gì <…>?
