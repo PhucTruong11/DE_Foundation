@@ -4,7 +4,7 @@
 
 ## Chọn việc bạn đang làm
 
-Đọc [kết quả thử nghiệm trên LapLapTech](docs/validation/2026-12-13-laplaptech.md) để xem cách đối chiếu tốc độ, độ đúng dữ liệu và khả năng cài lại trên máy khác.
+Đọc [thử nghiệm contract trên hai dự án](docs/validation/2026-12-14-foundation.md) để chọn mức kiểm tra, hoặc [thử nghiệm trên LapLapTech](docs/validation/2026-12-13-laplaptech.md) để xem cách đối chiếu tốc độ, độ đúng dữ liệu và khả năng cài lại trên máy khác.
 
 Với dự án mới, [công cụ cài đặt](ADOPTION.md) mặc định chỉ tạo hoặc nối `AGENTS.md` trỏ về kho chung. Dùng `--all-agents` để cài cả năm adapter. [Checklist pipeline](templates/dev-review.md#checklist-pipeline) và [bảng benchmark](templates/benchmark.md) dùng trực tiếp tại đây. Chỉ chọn `--mode copy` khi cần bản độc lập.
 
@@ -19,6 +19,10 @@ Với dự án mới, [công cụ cài đặt](ADOPTION.md) mặc định chỉ 
 | Đọc tài liệu theo vấn đề đang gặp | [Sổ tay cá nhân](library/README.md) · [Bản đồ trong thư viện](library/reading-map.md) |
 
 ## Thử trong 5 phút
+
+Dùng `python tools/route.py "review replay nến 1h"` để lấy gợi ý ngắn. Xem [cách kiểm chứng test bằng mutation](tools/README.md#kiểm-thử-đột-biến) và chạy `python tools/replay.py candle` để kiểm bộ ca mẫu. [Kết quả A/B sau bốn thay đổi P0](docs/validation/2026-12-14-agent-p0.md) so sánh token, thời gian và số lỗi test phát hiện.
+
+Khi đã có project, chạy `python tools/doctor.py <thư-mục-project> --all-agents` nếu dùng đủ năm agent. Chọn đúng nhóm bằng `--agent` khi chỉ dùng một số agent. Xem [công cụ và ví dụ](tools/README.md) để tra kinh nghiệm, kiểm hợp đồng và đo chi phí đối soát. Các công cụ dùng Python 3.10+ và thư viện chuẩn.
 
 Đội vận hành thấy tổng thu ròng vẫn đúng. Liệu có thể dùng báo cáo để chọn kênh cần kiểm tra hoàn tiền? Mở [bài thực hành bán lẻ](examples/retail/README.md), tính tay trước khi xem đáp án, rồi chạy tại thư mục gốc với Python 3.10+ (thư viện chuẩn).
 

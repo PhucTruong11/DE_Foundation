@@ -1,5 +1,7 @@
 # Sổ tay DE cá nhân
 
+[Bài học đã chọn lọc](lessons.json) lưu tập trung tại Foundation. Tìm bằng `python tools/memory.py replay`. Khi tổng kết dự án, đối chiếu lại bằng chứng và test ở đúng revision trước khi thêm một bản ghi qua review. Ghi rõ lỗi, cách xử lý, điều kiện áp dụng, ngoại lệ và số đo kể cả phần chậm hơn. Dùng đường dẫn tương đối trong repo nguồn, không chép dữ liệu, log thô, đường dẫn cá nhân hoặc bí mật. Tách bài học đã hết hiệu lực khỏi khuyến nghị hiện tại.
+
 Kho đọc cục bộ `thu_vien_cua_xom_data/` ở nhánh `dev-personal-library`. Nguồn ban đầu [Xóm Data · 25c0a20](https://github.com/tunguyenn99/thu_vien_cua_xom_data/tree/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c). Các đường dẫn sách là gợi ý đọc theo chủ đề. Ghi chú áp dụng và ví dụ là của bộ Foundation.
 
 | Khi gặp vấn đề | Chọn một tài liệu | Phải làm được sau khi đọc |

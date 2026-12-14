@@ -15,6 +15,10 @@
 
 ## Chọn đường đi
 
+Sau khi đọc chỉ dẫn dự án, có thể dùng [route.py](../tools/route.py) với mô tả ngắn đã bỏ dữ liệu riêng để chọn phần cần đọc. Ưu tiên đúng hợp đồng dự án. Với lỗi nghiêm trọng, nối mã rủi ro với test đã đỏ khi chỉ cài lại lỗi đó. Nếu chưa chạy, ghi NOT_RUN.
+
+Khi vào dự án lạ hoặc đổi máy, xem [công cụ kiểm tra và tra bài học](../tools/README.md). Từ kho nguồn dùng `doctor.py` với danh sách agent mong đợi, rồi `memory.py` theo rủi ro. Chỉ đọc bài liên quan. Xác minh lại trên phiên bản hiện tại, kể cả khi bài học cũ có cùng tên project.
+
 Chọn một skill chính. Với việc đi qua nhiều bước, dùng [AI-DLC](../playbooks/ai-dlc.md) để chọn mức kiểm chứng. Giữ cùng mã AC từ Spec đến test và review. Khi đổi agent, chuyển bằng chứng và câu hỏi còn mở qua [mẫu bàn giao](../templates/handoff.md).
 
 | Nhu cầu | Đọc khi cần |

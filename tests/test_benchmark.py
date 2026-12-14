@@ -1,0 +1,83 @@
+import unittest
+from pathlib import Path
+from tools import benchmark, contract
+
+
+class BenchmarkTests(unittest.TestCase):
+    def setUp(self):
+        self.row = dict(
+            case="replay",
+            snapshot="S",
+            cache="warm",
+            environment="local",
+            data="PASS",
+            state="PASS",
+            elapsed_ms=2,
+            writes=0,
+        )
+
+    def test_pair_guards(self):
+        a = dict(self.row, elapsed_ms=4)
+        result = benchmark.summarize([a] * 3, [self.row] * 3)
+        self.assertEqual(result["elapsed_ms"]["reduction_pct"], 50)
+        self.assertIsNone(result["writes"]["reduction_pct"])
+        self.assertIsNone(result["elapsed_ms"]["p95_after"])
+        self.assertEqual(benchmark.summarize([a] * 20, [self.row] * 20)["elapsed_ms"]["p95_after"], 2)
+        for change in [
+            dict(cache="cold"),
+            dict(case="initial"),
+            dict(snapshot="Y"),
+            dict(environment="x"),
+            dict(elapsed_ms=-1),
+            dict(elapsed_ms=float("nan")),
+            dict(writes=True),
+            dict(state="bad"),
+        ]:
+            with self.assertRaises(ValueError):
+                benchmark.summarize([a], [{**self.row, **change}])
+        with self.assertRaises(ValueError):
+            benchmark.summarize([a, a], [self.row])
+        self.assertEqual(benchmark.summarize([a], [dict(self.row, data="FAIL")])["status"], "FAIL")
+        self.assertEqual(
+            benchmark.summarize([a], [dict(self.row, state="NOT_RUN")])["status"], "NOT_RUN"
+        )
+
+    def test_csv_trial_and_wrong_input(self):
+        folder = Path(__file__).resolve().parents[1] / "examples/retail"
+        spec = contract.load(folder / "contract.json")
+        expected = folder / "expected.csv"
+        result = benchmark.csv_trial(spec, expected, folder / "correct.csv", "net_vnd", 3)
+        self.assertEqual(result["summary"]["after_passed"], 3)
+        self.assertEqual(len(result["samples"]["before"]), 3)
+        with self.assertRaises(ValueError):
+            benchmark.csv_trial(spec, expected, folder / "wrong.csv", "net_vnd", 3)
+        with self.assertRaises(ValueError):
+            benchmark.csv_trial(spec, expected, folder / "correct.csv", "channel", 3)
+
+    def test_alternate_and_record_failure(self):
+        calls = []
+
+        def before():
+            calls.append("A")
+            return "PASS"
+
+        def after():
+            calls.append("B")
+            return "FAIL" if len(calls) == 4 else "PASS"
+
+        context = {k: self.row[k] for k in benchmark.CONTEXT}
+        result = benchmark.measure(before, after, 2, context)
+        self.assertEqual("".join(calls), "ABABBAAB")
+        self.assertEqual(result["summary"]["status"], "FAIL")
+        self.assertEqual(result["summary"]["after_passed"], 1)
+
+    def test_collect_runner_metrics(self):
+        context = {k: self.row[k] for k in benchmark.CONTEXT}
+
+        def sample():
+            return dict(data="PASS", state="PASS", writes=0, retries=1)
+
+        result = benchmark.measure(sample, sample, 2, context)
+        self.assertEqual(result["summary"]["retries"]["after"], 1)
+        with self.assertRaises(ValueError):
+            benchmark.measure(sample, sample, 2, dict(context, cache="cold"))

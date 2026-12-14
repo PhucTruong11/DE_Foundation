@@ -1,6 +1,120 @@
 # Công cụ DE Foundation
 
-Tại kho nguồn, `tools/adopt.py` mặc định nối hoặc tạo `AGENTS.md` cho dự án mới để đọc hướng dẫn chung. Xem `ADOPTION.md` ở gốc DE_Foundation để chọn thêm agent hoặc xuất bản sao bằng `--mode copy`. Bản xuất chỉ có công cụ đối soát bên dưới.
+Tại kho nguồn, `tools/adopt.py` mặc định nối hoặc tạo `AGENTS.md` cho dự án mới để đọc hướng dẫn chung. Xem `ADOPTION.md` ở gốc DE_Foundation để chọn thêm agent hoặc xuất bản sao bằng `--mode copy`. Bản copy có đối soát và benchmark. Doctor và kho bài học dùng tại Foundation. Chạy lệnh dưới đây từ gốc bộ công cụ.
+
+## Chọn context
+
+```powershell
+python tools/route.py "review replay nến 1h" --json
+python tools/route.py "backfill event, id trống gây lỗi" --kind json
+python tools/route.py "tối ưu dbt" --topic performance
+```
+
+[Router](route.py) nhận mô tả đã lược thông tin riêng. Mặc định in chỉ dẫn ngắn, `--json` trả thêm topic và đường dẫn skill. Kiểm lại kết quả so với chỉ dẫn dự án, dùng `--topic` nếu chọn sai và `--kind` để chọn ca giá trị khi replay. Router dùng từ khóa, không đọc repo hay tự gắn vào phiên agent. Gửi đúng phần cần thiết kèm đề gốc, giữ ràng buộc quyền, mở thêm skill nếu đề chưa rõ.
+
+## Kiểm thử đột biến
+
+```powershell
+python tools/replay.py candle
+python tools/replay.py event
+python -m unittest discover -s tests -p test_replay.py -v
+```
+
+[Replay](replay.py) chạy trong bộ nhớ. Hai lệnh đầu tự kiểm **test mẫu** trên implementation chuẩn và chín bản mỗi bản chỉ sai một hành vi. Để chấm test do agent viết, truyền đúng suite của agent như ví dụ dưới đây. Không ghép thêm test mẫu vào điểm của agent.
+
+| Mã | Điều cần bảo vệ |
+|---|---|
+| `key`, `window` | Khóa và biên thời gian của hợp đồng |
+| `value` | Hai giá khác nhau dù float giống nhau, hoặc cùng JSON khác thứ tự key |
+| `stale`, `metadata` | Bản cũ không thay bản mới. Kiểm cả thay đổi chỉ ở version |
+| `conflict` | Cách ly cả khóa xung đột, giữ khóa tốt |
+| `regress`, `count`, `mutate` | Watermark không lùi, đếm đúng số ghi, input giữ nguyên |
+
+Hai mẫu nhận `current` là dict khóa → dòng và `rows` là list dict. Kết quả gồm dict mới, watermark, số khóa ghi và set khóa cách ly. Bản cùng version nhưng khác giá trị với đích bị cách ly. Bản mới hơn chỉ đổi metadata vẫn được ghi. Đây là lựa chọn cho hai ví dụ, cần xác minh với từng kho đích.
+
+- `candle` nhận thêm watermark và cutoff giây UTC. Dòng có symbol, bar_ts (mở nến 1h), close dạng chuỗi decimal hợp lệ và received. Khóa (symbol, bar_ts), mốc bar_ts. Nến phải đóng và căn giờ. Hai giá khác nhau cùng khóa trong batch là xung đột.
+- `event` nhận thêm watermark, start và end theo giây. Dòng có id chuỗi không trắng, received và payload dict. Trong [start, end) chỉ xét bản mới nhất mỗi id. Version và mốc dùng received. ID sai làm hỏng cả batch.
+
+Ví dụ dùng suite đã review, không chạy tự động tệp do agent sinh. Chỉ dùng unit test đã cô lập, không nối mạng, DB hay ghi dữ liệu. Khi dùng trong gói copy, chạy từ thư mục `.de-foundation`.
+
+```python
+import unittest
+from tools import replay
+
+def suite_for(apply_batch):
+    class Review(unittest.TestCase):
+        def test_late(self):
+            row = {"id": "k", "received": 5, "payload": {"x": 2}}
+            old = {"id": "k", "received": 3, "payload": {"x": 9}}
+            result = apply_batch({"k": row.copy()}, [old], 5, 0, 10)
+            self.assertEqual(result, ({"k": row}, 5, 0, set()))
+    return unittest.defaultTestLoader.loadTestsFromTestCase(Review)
+
+result = replay.check("event", suite_for, ["[stale] Ghi đè phiên bản mới"])
+print(result["findings"])
+```
+
+Test trên bắt lỗi `stale`, cả bộ vẫn FAIL vì thiếu các ca khác. Truyền thêm `candidate=ham_da_sua` để kiểm bộ test trên bản sửa. Với API khác, dùng `mutation.audit(suite_for, reference, mutants, findings, candidate=...)` từ [mutation.py](mutation.py). Dev cung cấp bản chuẩn độc lập và dict mã → hàm sai đã kiểm chứng. Tạo suite mới mỗi lượt, cùng ID test, không dùng lại state. Ánh xạ bằng mã trong từng chuỗi phát hiện như `[stale]`. Báo cáo giữ số thứ tự phát hiện và tên test, không sao chép payload. Dev xác minh assertion đỏ đúng nguyên nhân và biến thể thực sự khác hành vi chuẩn.
+
+`KILLED` cần assertion thất bại, `SURVIVED` là test chưa bắt lỗi, `UNMAPPED` là thiếu mã hoặc sai mã. Suite rỗng, skip, lỗi chạy, đổi danh sách test hoặc sai trên bản chuẩn không được tính điểm đạt. Mã thoát self-test 0 khi PASS, 1 khi FAIL và 2 khi NOT_RUN. Trong CI của dự án, kiểm `result["status"]` riêng. Kết quả này không xác nhận hành vi ghi vật lý, transaction hay điều kiện công bố.
+
+## Kiểm tra dự án và tra kinh nghiệm
+
+```powershell
+python tools/doctor.py "$target" --agent agents
+python tools/doctor.py "$target" --all-agents --strict
+python tools/memory.py replay
+python tools/memory.py watermark --project Stock_Prediction
+```
+
+`$target` là đường dẫn repo đích. Doctor chỉ đọc dấu hiệu trong một số file dự án, cấu hình agent và Git. Stack, thư mục model, test gợi ý và ID bài học cần được đối chiếu với runbook. Không xác nhận dịch vụ đang chạy, test đã qua hoặc agent đã hiểu. Xem cả SHA Foundation và `foundation_dirty`. Máy khác cần checkout dùng chung ở đúng vị trí với chế độ link.
+
+- Mặc định kiểm AGENTS và các khối còn nhận diện. Lặp `--agent` để phát hiện cả file bị xóa. Mã 1 khi thiếu hoặc lệch chỉ dẫn. `--strict` còn yêu cầu có bằng chứng HEAD cho các tệp đã chọn và gói copy nếu dùng, không có thay đổi trên các tệp đó hay trộn chế độ trong nhóm. Mã 2 khi không kiểm tra được đầu vào. Nếu cấu hình chỉ dành cho máy này, giữ nguyên chính sách Git.
+- Memory tìm tất cả từ khóa, không phân biệt hoa thường. Mã 1 khi không có kết quả, 2 khi index lỗi. Mở bằng chứng theo project và revision của bài học. Chỉ thêm thủ công sau review tại `library/lessons.json`. Dữ liệu lịch sử không xác nhận trạng thái hôm nay.
+
+## Kiểm nhiều cột và replay
+
+```powershell
+python tools/contract.py examples/retail/contract.json examples/retail/expected.csv examples/retail/correct.csv
+python tools/contract.py examples/retail/contract.json examples/retail/expected.csv examples/retail/wrong.csv
+```
+
+[Hợp đồng bán lẻ](../examples/retail/contract.json), [nến](../examples/contracts/candles.json) và [event](../examples/contracts/events.json) là mẫu cho CSV nhỏ. Lấy `expected` từ nguồn độc lập ở cùng grain và cửa sổ. Liệt kê đủ kỳ và khóa dự kiến để phát hiện cả phân vùng bị thiếu. Kiểm đúng tập cột, không yêu cầu thứ tự dòng hoặc cột. Tất cả cột đều được so. Một đơn vị cố định có thể khai báo bằng `"constants": {"currency": "VND"}` khi có cột currency. Với nhiều đơn vị, bổ sung vào khóa nếu đơn vị thuộc grain.
+
+- `text` so nguyên văn. `integer` so giá trị số nguyên. `decimal(p,s)` dùng số thập phân chính xác, chặn dư scale, không nhận dạng số mũ. `utc` nhận ISO 8601 có T và Z hoặc +00:00, tối đa 6 số lẻ giây. Ô rỗng chỉ được phép trong `nullable`, cấm NULL ở khóa. Khoảng trắng không thay thế NULL.
+- Thêm `"replay": true` vào hợp đồng để yêu cầu `--state state.json`. Ví dụ một lượt phát lại không thay đổi với tập watermark cố định, dùng mã khóa đã ẩn danh và thời gian UTC.
+
+```json
+{
+  "before": {"k1": "2026-12-10T10:00:00Z"},
+  "after": {"k1": "2026-12-10T10:00:00Z"},
+  "expected": {"k1": "2026-12-10T10:00:00Z"},
+  "actual_writes": 0, "reported_writes": 0, "unchanged_writes": 0
+}
+```
+
+Lấy số ghi thực từ đích, số báo cáo từ task, số ghi lại dòng không đổi từ audit. Kiểm hai số đầu khớp, số thứ ba bằng 0, mốc từng khóa không lùi và khớp kỳ vọng độc lập. Cần cùng cửa sổ, run và tập khóa state. Công cụ chỉ xác thực bằng chứng được cung cấp. Không dùng cho reset checkpoint có chủ đích. Mã 0 khi đạt phần bắt buộc, 1 khi dữ liệu hoặc replay lệch, 2 khi đầu vào lỗi hoặc thiếu state bắt buộc. `replay=NOT_RUN` vẫn có thể đi cùng `status=PASS` nếu chỉ yêu cầu so CSV.
+
+## Đo chi phí và tổng hợp benchmark
+
+```powershell
+python tools/benchmark.py csv examples/retail/contract.json examples/retail/expected.csv examples/retail/correct.csv --value net_vnd --runs 30
+```
+
+`csv` đo đọc và so hai CSV trong cùng tiến trình, mỗi bên làm nóng một lượt rồi đổi thứ tự AB/BA. Gốc kiểm khóa và một cột số nguyên bằng `reconcile.read_rows`, mới kiểm toàn hợp đồng. Không tính khởi động, xuất CSV hay ETL. Byte đọc là tổng kích thước hai file, heap Python đo riêng một lượt. Thêm `--json` trước `csv` để lấy từng lượt và hash đầu vào. Chỉ đo cặp chuẩn qua cả hai kiểm tra. Đo khả năng bắt lỗi bằng ca sai riêng.
+
+Để tổng hợp kết quả runner chạy `python tools/benchmark.py report samples.json`. Ví dụ giả lập tối thiểu cho cùng một kịch bản.
+
+```json
+{
+  "before": [{"case":"replay","snapshot":"A","cache":"warm","environment":"fixture","elapsed_ms":5,"data":"PASS","state":"PASS","writes":10}],
+  "after": [{"case":"replay","snapshot":"A","cache":"warm","environment":"fixture","elapsed_ms":6,"data":"PASS","state":"PASS","writes":0}]
+}
+```
+
+Tách first load, incremental, replay, backfill và recovery thành các cặp riêng. Ghi phiên bản, tải, giới hạn tài nguyên và nguồn số đo vào [bảng benchmark](../templates/benchmark.md). Hai bên phải cùng điều kiện, số lượt và các trường. Có thể thêm `wal_bytes`, `read_bytes`, `heap_bytes`, `retries` và `tokens` khi có số đo thật. Với hàm chỉ đọc có thể gọi `measure(before, after, runs, context)` từ Python, mỗi hàm trả dict gồm `data`, `state` và metric. Dùng `context` gồm case, snapshot, environment và cache warm. Tránh gọi hàm có side effect vì công cụ lặp cả lượt làm nóng và đo heap.
+
+Báo trung vị, p95 nearest rank từ 20 lượt, mức giảm so với gốc, để trống tỷ lệ khi gốc bằng 0. Giữ cả lượt lỗi. PASS chỉ phản ánh các kiểm tra đã khai báo, chưa kết luận nhanh hơn. Khi bất kỳ lượt nào FAIL (mã 1) hoặc thiếu bằng chứng NOT_RUN (mã 2 khi không có FAIL), loại kết luận tối ưu. Chỉ dùng `state=N/A` nếu ngoài phạm vi cả hai bên.
 
 ## Đối soát CSV theo khóa
 

@@ -1,0 +1,5 @@
+{
+  "dataset": "retail-net-vnd",
+  "key": ["day", "channel"],
+  "columns": {"day": "text", "channel": "text", "net_vnd": "integer"}
+}

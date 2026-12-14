@@ -21,9 +21,10 @@ FILES = {
     "playbooks": "ai-dlc.md business.md git-github.md non-functional.md review.md performance.md",
     "domains": "README.md product.md market.md defi.md",
     "templates": "spec.md goal-plan.md case-study.md benchmark.md dev-review.md handoff.md",
-    "tools": "README.md reconcile.py",
-    "examples/retail": "README.md aggregate.py events.csv expected.csv correct.csv wrong.csv evidence.md",
-    "tests": "test_reconcile.py test_retail.py",
+    "tools": "README.md reconcile.py contract.py benchmark.py route.py mutation.py replay.py",
+    "examples/retail": "README.md aggregate.py events.csv expected.csv correct.csv wrong.csv evidence.md contract.json",
+    "examples/contracts": "candles.json events.json",
+    "tests": "test_reconcile.py test_retail.py test_contract.py test_benchmark.py test_replay.py",
     ".github": "pull_request_template.md",
 }
 SKILLS = ("git", "plan", "code", "context", "pipeline", "performance",
