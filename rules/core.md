@@ -15,6 +15,8 @@
 
 ## Chọn đường đi
 
+Chọn một skill chính. Với việc đi qua nhiều bước, dùng [AI-DLC](../playbooks/ai-dlc.md) để chọn mức kiểm chứng. Giữ cùng mã AC từ Spec đến test và review. Khi đổi agent, chuyển bằng chứng và câu hỏi còn mở qua [mẫu bàn giao](../templates/handoff.md).
+
 | Nhu cầu | Đọc khi cần |
 |---|---|
 | Nhánh, commit, PR, xung đột, hoàn tác | [de-git](../skills/de-git/SKILL.md) |
@@ -23,6 +25,7 @@
 | Chuyển goal thành Spec và bước làm | [de-plan](../skills/de-plan/SKILL.md) |
 | Viết, sửa lỗi hoặc đơn giản hóa code | [de-code](../skills/de-code/SKILL.md) |
 | Ingestion, CDC, SQL, dbt, publication | [de-pipeline](../skills/de-pipeline/SKILL.md) · [Checklist pipeline](../templates/dev-review.md#checklist-pipeline) |
+| Test, mô phỏng lỗi, kiểm chứng phục hồi | [de-evidence-review](../skills/de-evidence-review/SKILL.md) · [Ca phi chức năng](../playbooks/non-functional.md) |
 | Context dài, tốn token, đổi agent | [de-context](../skills/de-context/SKILL.md) |
 | Giảm runtime, RAM hoặc chi phí | [de-performance](../skills/de-performance/SKILL.md) |
 | Dev cần duyệt diff AI hoặc tái kiểm chứng | [de-evidence-review](../skills/de-evidence-review/SKILL.md) |

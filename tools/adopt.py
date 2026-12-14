@@ -39,10 +39,14 @@ Khi bàn giao, ghi phiên bản, kiểm tra thực tế và phần chưa chạy.
 """
 
 
-def package():
+def package_paths():
     names = [Path(folder) / name for folder, files in FILES.items() for name in files.split()]
     names.extend(Path(f"skills/de-{skill}/SKILL.md") for skill in SKILLS)
-    for name in names:
+    return names
+
+
+def package():
+    for name in package_paths():
         source = ROOT / name
         if source.resolve() != source:
             raise ValueError(f"Linked source: {name}")
@@ -105,7 +109,7 @@ def warn_ignored(root, agents, copy_pack):
     """A local installation may work while a fresh clone loses its fixtures."""
     if not (root / ".git").exists():
         return
-    names = [name.as_posix() for name, _ in package()] if copy_pack else []
+    names = [f".de-foundation/{name.as_posix()}" for name in package_paths()] if copy_pack else []
     names.extend(ENTRIES[agent] for agent in agents)
     try:
         result = subprocess.run(
@@ -120,15 +124,34 @@ def warn_ignored(root, agents, copy_pack):
         print(f"WARN: ignored by Git: {path}", file=sys.stderr)
 
 
-def uses_snapshot(root, agents):
-    modes = set()
+def installed_modes(root, agents):
+    modes = {}
     for agent in agents:
         data = existing(root, Path(ENTRIES[agent])) or b""
         if MARKER.encode() in data:
-            modes.add(INSTRUCTION.strip().encode() in data.replace(b"\r\n", b"\n"))
+            modes[agent] = INSTRUCTION.strip().encode() in data.replace(b"\r\n", b"\n")
+    return modes
+
+
+def selection_for(root, args):
+    selected = args.agent or ENTRIES
+    if args.mode == "copy":
+        return selected, True
+    if args.mode == "link" and (args.agent or args.all_agents):
+        return selected, False
+    installed = installed_modes(root, selected)
+    if args.mode == "link":
+        return list(installed) or ["agents"], False
+    # A new adapter inherits the active mode, even if an old snapshot was retained.
+    if args.agent and not installed:
+        installed = installed_modes(root, ENTRIES)
+    modes = set(installed.values())
     if len(modes) > 1:
         raise ValueError("Mixed installations. Select --mode and --agent explicitly.")
-    return modes.pop() if modes else (root / ".de-foundation").exists()
+    copy_pack = modes.pop() if modes else (root / ".de-foundation").exists()
+    if not (args.agent or args.all_agents or copy_pack):
+        selected = list(installed) or ["agents"]
+    return selected, copy_pack
 
 
 def replace_instructions(path, content):
@@ -160,12 +183,7 @@ def main():
     root = args.target.resolve()
     if not root.is_dir() or (root.is_relative_to(ROOT) and not root.is_relative_to(ROOT / "tmp")):
         parser.error("Use an existing project outside Foundation, or a test folder under tmp")
-    agents = args.agent or ENTRIES
-    copy_pack = uses_snapshot(root, agents) if args.mode is None else args.mode == "copy"
-    if not (args.agent or args.all_agents or copy_pack):
-        # Keep checking existing adapters without adding unrelated files.
-        agents = [key for key, name in ENTRIES.items()
-                  if MARKER.encode() in (existing(root, Path(name)) or b"")] or ["agents"]
+    agents, copy_pack = selection_for(root, args)
     changes = list(plan(root, agents, copy_pack))
     warn_ignored(root, agents, copy_pack)
     if not copy_pack and (root / ".de-foundation").exists():

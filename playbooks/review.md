@@ -4,6 +4,8 @@
 
 ## Khi agent vừa trả code, dev làm gì trước?
 
+Với thay đổi pipeline, chọn ca theo [checklist R1–R9](../templates/dev-review.md#checklist-pipeline) và theo một khóa tới nơi người dùng đọc. Với tối ưu, kiểm cả lô có dữ liệu mới trong [bảng đo](../templates/benchmark.md). Khi cần kết luận nhanh, ưu tiên rủi ro có thể đổi quyết định của người dùng.
+
 1. **Yêu cầu bàn giao ngắn.** “Giữ nguyên code. Liệt kê file đã sửa, đường đi của một bản ghi, giả định tự chọn, lệnh đã chạy với mã thoát, test bị bỏ qua và rủi ro lớn nhất. Chỉ ra test nào sẽ thất bại nếu đảo điều kiện quan trọng nhất.” Dùng [mẫu bàn giao](../templates/handoff.md).
 2. **Tự xem thay đổi.** Đọc `git status --short`, `git diff --stat`, `git diff`, `git diff --cached`. Mở riêng file chưa theo dõi. Nếu review PR đã commit, xác định base và head rồi xem `git diff <base>...<head>`. Tách diff PR khỏi working tree. Kiểm tra lệnh agent đề nghị trước khi chạy, nhất là script có side effect.
 3. **Tự tính trước khi xem đáp án.** Với [bài bán lẻ](../examples/retail/README.md), tìm đơn gốc của r1 và quy đổi giờ p3. Đọc [phép tổng hợp](../examples/retail/aggregate.py) ở ba điểm chọn kênh, lọc thời gian và loại bản trùng. Hỏi agent giải thích khi cùng ID có số tiền khác. Tự kiểm tra test thực sự đi qua nhánh đó.

@@ -10,3 +10,4 @@ description: Dùng khi chuẩn bị nhánh, tách commit, xử lý conflict, ki�
 3. Tách commit theo hành vi có thể kiểm chứng. Gắn test với thay đổi logic. Tách refactor, migration và thay đổi dữ liệu khi có ranh giới triển khai an toàn. Đọc staged diff, kiểm tra whitespace, secrets, artifact, sample thật và lock. Stage theo path hoặc hunk khi được giao commit.
 4. Xung đột SQL cần so grain, logic incremental và kỳ vọng hai phía, chạy lại test chịu ảnh hưởng. Trên lịch sử dùng chung, đề xuất revert có kế hoạch phục hồi dữ liệu riêng. Không force push hoặc xóa thay đổi để có cây sạch.
 5. Trả nhánh/base, nhóm file, lệnh kiểm tra và rủi ro. Nếu cần PR, điền [mẫu](../../.github/pull_request_template.md) dưới dạng bản nháp. Chỉ tạo từ xa khi được giao.
+6. Khi được giao merge hoặc đồng bộ, làm theo [kiểm tra trước và sau merge](../../playbooks/git-github.md#kiểm-tra-trước-và-sau-merge). Báo SHA đã kiểm, SHA đã merge và nhánh còn lệch.

@@ -40,4 +40,10 @@ git commit -m "docs: add refund reconciliation review case"
 - Khi xung đột, đối chiếu lại Spec và test của cả hai phía. Tránh tự chọn toàn bộ một phía cho logic nghiệp vụ.
 - Không đưa secrets, file môi trường, log thô, dữ liệu khách hàng hoặc sách tham khảo vào PR. Nếu lộ bí mật, báo chủ sở hữu để xử lý và thay khóa theo quy trình của đội.
 
-Đây là quy ước đề xuất. Mẫu PR nằm trong kho cục bộ. Chưa cấu hình branch protection, CI hay remote cho Foundation.
+## Kiểm tra trước và sau merge
+
+1. Đối chiếu repo, nhánh đích và SHA mới nhất với mã đã review. Xem từng job, số test và bước bị bỏ qua. Nếu CI chưa chạy hoặc không có quyền xem, ghi NOT_RUN. Khi head thay đổi, kiểm lại trên SHA mới.
+2. Khi được giao merge, kiểm yêu cầu của repo và chỉ merge đúng head đã xác minh. Sau đó kiểm trạng thái PR, fetch và pull nhánh đích bằng `--ff-only` khi working tree an toàn. Xem riêng CI sau merge nếu có.
+3. Khi được giao đồng bộ nhiều nhánh, liệt kê nhánh, upstream và worktree. Chỉ fast-forward nhánh đã nằm trong lịch sử đích. Báo riêng nhánh có commit độc lập, nhánh bot và nhánh thiếu upstream. Chỉ push những ref được giao.
+
+Trong kho DE_Foundation, CI kiểm bộ công cụ và hướng dẫn trên Linux và Windows. Với dự án đích, đọc workflow và quy định bảo vệ nhánh thực tế của dự án.
