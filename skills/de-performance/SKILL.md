@@ -7,4 +7,5 @@ description: Đo và tối ưu thời gian chạy, RAM, I/O hoặc chi phí pipe
 2. Cố định phiên bản gốc, snapshot, khoảng, số worker, cache, tải đồng thời và cách đo. Tách cold/warm. Dùng [mẫu đo](../../templates/benchmark.md). Nếu thiếu baseline, ghi rõ chưa thể kết luận.
 3. Đọc kế hoạch truy vấn hoặc profile và xác định bước chiếm tài nguyên. Chọn một giả thuyết theo [hướng dẫn](../../playbooks/performance.md), đổi một yếu tố, đo lại với cùng điều kiện và tính cả lỗi.
 4. So dữ liệu hai chiều, null, precision, nhóm hiếm, bản đến muộn, replay và phạm vi ghi. Nếu sai, loại phương án dù nhanh hơn. Nếu chỉ đạt trên fixture, báo phạm vi đó.
-5. Bàn giao số đo gốc/mới, chênh lệch, chi phí chuyển đổi, điều kiện giữ hoặc bỏ thay đổi và rollback. Không tự tăng tài nguyên dùng chung.
+5. Với pipeline, đo riêng khởi tạo, replay không đổi, incremental có dữ liệu mới và backfill. Đo chi phí kiểm nguồn, merge, audit, thời gian giữ khóa và commit khi có thể. Nếu tối ưu cache, chạy [R8](../../templates/dev-review.md#checklist-pipeline) trước khi chấp nhận kết quả.
+6. Bàn giao số đo gốc/mới, chênh lệch, chi phí chuyển đổi, điều kiện giữ hoặc bỏ thay đổi và rollback. Nêu rõ phần chậm hơn, nguồn biến thiên và giới hạn phép đo. Không tự tăng tài nguyên dùng chung.

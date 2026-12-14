@@ -6,7 +6,7 @@
 
 Đọc [kết quả thử nghiệm trên LapLapTech](docs/validation/2026-12-13-laplaptech.md) để xem cách đối chiếu tốc độ, độ đúng dữ liệu và khả năng cài lại trên máy khác.
 
-Với dự án mới, [công cụ cài đặt](ADOPTION.md) mặc định chỉ tạo chỉ dẫn trỏ về kho chung. Dùng `--agent agents` để chỉ thêm `AGENTS.md` cho Codex hoặc `--mode copy` khi cần bản độc lập.
+Với dự án mới, [công cụ cài đặt](ADOPTION.md) mặc định chỉ tạo hoặc nối `AGENTS.md` trỏ về kho chung. Dùng `--all-agents` để cài cả năm adapter. [Checklist pipeline](templates/dev-review.md#checklist-pipeline) và [bảng benchmark](templates/benchmark.md) dùng trực tiếp tại đây. Chỉ chọn `--mode copy` khi cần bản độc lập.
 
 | Mục tiêu | Bắt đầu ở đây |
 |---|---|

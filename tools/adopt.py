@@ -147,7 +147,10 @@ def replace_instructions(path, content):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("target", type=Path)
-    parser.add_argument("--agent", choices=ENTRIES, action="append")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--agent", choices=ENTRIES, action="append")
+    selection.add_argument("--all-agents", action="store_true",
+                           help="Install or check all five adapters. New links default to AGENTS.md.")
     parser.add_argument("--mode", choices=("link", "copy"),
                         help="Use shared rules (default for new projects) or copy a portable snapshot")
     mode = parser.add_mutually_exclusive_group()
@@ -159,6 +162,10 @@ def main():
         parser.error("Use an existing project outside Foundation, or a test folder under tmp")
     agents = args.agent or ENTRIES
     copy_pack = uses_snapshot(root, agents) if args.mode is None else args.mode == "copy"
+    if not (args.agent or args.all_agents or copy_pack):
+        # Keep checking existing adapters without adding unrelated files.
+        agents = [key for key, name in ENTRIES.items()
+                  if MARKER.encode() in (existing(root, Path(name)) or b"")] or ["agents"]
     changes = list(plan(root, agents, copy_pack))
     warn_ignored(root, agents, copy_pack)
     if not copy_pack and (root / ".de-foundation").exists():

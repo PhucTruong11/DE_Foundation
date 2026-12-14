@@ -19,6 +19,16 @@ Dùng như danh sách chọn theo lớp thực sự thay đổi. Không suy di�
 - Trước publish, so tập khóa hai chiều, duplicate/null, số bản bị loại, tổng kiểm soát theo ngày × nhóm, min/max thời gian và vùng ngoài phạm vi. Với tỷ lệ, đối soát cả tử và mẫu. Ghi tolerance theo đơn vị đã chốt.
 - Mô phỏng lỗi trước và sau publish, kể cả mất ACK khi dữ liệu đã hiện nhưng trạng thái chưa cập nhật. Xác định ID phiên bản, cách retry và ai được khôi phục. Không hứa atomic nhiều bảng nếu chỉ từng bảng có transaction.
 
+## Từ Raw đến checkpoint
+
+Áp dụng theo hợp đồng của nguồn. Với luồng không có Raw, dùng thông tin định danh tương đương từ queue, CDC hoặc file đầu vào. Xem [checklist để kiểm chứng](../templates/dev-review.md#checklist-pipeline).
+
+1. **Đúng nguồn trước khi ghi.** Checksum xác nhận nội dung. Đối chiếu thêm nguồn dự kiến, tenant hoặc instrument, endpoint hoặc topic, cửa sổ, schema, ID lượt chạy và phiên bản mapping giữa yêu cầu, manifest và dữ liệu gốc. Đổi nhãn nhưng giữ body phải bị phát hiện. Giữ dấu vết retry và chỉ chọn phản hồi hợp lệ theo hợp đồng. Replay từ Raw dùng cấu hình lịch sử và không gọi nguồn ngoài.
+2. **Đúng phiên bản.** Phân biệt event time, bản sửa do nguồn cấp và thời điểm nhận. Chỉ dùng thời điểm nhận để phân xử khi hợp đồng cho phép. Cùng khóa và cùng phiên bản có giá trị mâu thuẫn thì áp dụng quy tắc phân xử đã chốt. Nếu chưa có, cách ly cả nhóm, giữ bản tốt đã công bố và chặn checkpoint vượt lỗi. Kết quả phải độc lập với thứ tự nhận.
+3. **Ghi đúng mức.** Replay giống hệt phải giữ nguyên dữ liệu nghiệp vụ. Với đích hỗ trợ bỏ qua ghi, kiểm cả file hoặc transaction thực tế. Nếu receipt quyết định thứ tự, cùng giá trị với receipt mới hơn vẫn cần lưu mốc mới để chặn bản cũ đến muộn. Tách số dòng nhận, bị loại, thêm, sửa, chỉ cập nhật metadata, bỏ qua và chưa ghi do lỗi. Chỉ cộng ghi thành công sau khi đích xác nhận.
+4. **Tiến checkpoint có điều kiện.** Kiểm độ phủ, khóa và partition trước khi tiến mốc theo đơn vị commit. Với luồng yêu cầu liên tục, giữ mốc cuối đã xác nhận khi có khoảng trống. Backfill cũ không làm lùi mốc hoặc tự nhảy qua khoảng thiếu. Đối chiếu state với đích thật theo từng khóa. Xác định người đọc thấy gì khi file đã thay nhưng transaction state thất bại.
+5. **Tách độ mới khỏi trạng thái job.** Báo riêng độ trễ theo kỳ đã đóng, tuổi snapshot theo lúc nhận, độ phủ nguồn và kết quả thực thi. Đối chiếu danh mục kỳ vọng với danh mục thực có. Phân biệt kỳ rỗng hợp lệ, thiếu cả dataset và thiếu từng khóa. Với kiểm tra bắt buộc, sai phải trả lỗi cho caller hoặc scheduler.
+
 ## Fixture tối thiểu để phản biện
 
 Giả lập A v1 = 100, B v1 = 50, A v2 = 80, A v2 lặp, B v2 bị xóa. Với hợp đồng lấy phiên bản cao nhất và loại khóa đã xóa, kỳ vọng một A = 80. Đảo thứ tự, chèn lại B v1 sau tombstone, chạy hai lần. Kết quả đọc vẫn một A, không có B. Nếu cùng A v2 có hai số khác nhau, cần quy tắc xử lý xung đột. Đây là mẫu thảo luận, không tự gán quy tắc này cho mọi nguồn.

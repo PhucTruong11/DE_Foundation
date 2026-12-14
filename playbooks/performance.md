@@ -12,6 +12,13 @@ Chốt một mục tiêu có giá trị với người dùng, chẳng hạn báo
 | Worker mất cân bằng | Thời lượng task và kích thước từng nhóm | Thử phân phối lại theo khóa phù hợp | Mất thứ tự cần thiết cho window hoặc CDC |
 | DAG chờ lâu | Tách queue time, execution time và pool | Giảm công việc dư và phụ thuộc không cần | Thay giới hạn dùng chung ảnh hưởng dự án khác |
 
+## Khi replay hoặc audit chậm
+
+- Đếm số phản hồi, số lần xác minh, số byte đọc và số partition giải mã. Nếu cùng body được kiểm nhiều lần, thử tái sử dụng trong một lượt với giới hạn bộ nhớ và kiểm lại khi vượt giới hạn. Lập chỉ mục theo nguồn và khóa tra cứu khi chi phí duyệt lặp đã đáng kể.
+- Với cache audit, ghi rõ điều kiện hợp lệ gồm danh sách partition, định danh nội dung, phiên bản schema, quy tắc kiểm tra và cách chuẩn hóa hash. Đổi một điều kiện phải dẫn tới kiểm lại phần bị ảnh hưởng. Thiếu bằng chứng hoặc cache lỗi thì quay về full audit. Giữ đường kiểm độc lập bỏ qua cache.
+- Đổi metadata có thể giữ giá trị nghiệp vụ. Chỉ tái sử dụng kết quả khi kiểm chứng được cả khóa và dữ liệu thuộc phép kiểm đó. Hash ghép từ từng ngày có thể khác SHA-256 trên toàn bộ dòng theo khóa. Giữ thứ tự và precision của hợp đồng cũ, kiểm cả thay đổi ngoài luồng.
+- Đọc từng partition hoặc batch nếu RAM tăng theo lịch sử. Đo thêm I/O và dung lượng tạm khi sort trên đĩa. Ghi đúng phạm vi đo bộ nhớ, chẳng hạn heap Python, RSS hoặc đỉnh container. Phân biệt giảm parse với giảm byte đọc.
+
 ## Ví dụ quyết định trên số liệu giả lập
 
 Chọn p95 theo hạng làm tròn lên. Với 20 lần hoàn tất, dùng giá trị thứ 19 sau khi xếp tăng dần. Báo cả số lần timeout và quy tắc xử lý đã chốt. Chạy xen kẽ bản gốc/mới với cùng điều kiện, không trộn cache nóng và lạnh.

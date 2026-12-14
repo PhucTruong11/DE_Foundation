@@ -1,6 +1,6 @@
 # Công cụ DE Foundation
 
-Tại kho nguồn, `tools/adopt.py` tạo bản sao bộ hướng dẫn cho dự án khác. Xem `ADOPTION.md` ở gốc DE_Foundation để biết cách kiểm tra trước khi cài. Bản xuất chỉ có công cụ đối soát bên dưới.
+Tại kho nguồn, `tools/adopt.py` mặc định nối hoặc tạo `AGENTS.md` cho dự án mới để đọc hướng dẫn chung. Xem `ADOPTION.md` ở gốc DE_Foundation để chọn thêm agent hoặc xuất bản sao bằng `--mode copy`. Bản xuất chỉ có công cụ đối soát bên dưới.
 
 ## Đối soát CSV theo khóa
 

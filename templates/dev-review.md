@@ -14,6 +14,22 @@
 
 Nếu không có lỗi xác nhận được, bỏ bảng trống. Nêu riêng các giả thuyết chưa kiểm chứng.
 
+## Checklist pipeline
+
+Chọn mục có liên quan. Ghi PASS, FAIL hoặc NOT_RUN kèm lý do và bằng chứng vào PR hoặc runbook. Với mục ngoài phạm vi, bỏ dòng và nêu phạm vi đã kiểm. Dùng fixture tách biệt, tự tính kỳ vọng trước khi đọc output của agent.
+
+| ID | Ca kiểm tra | Bằng chứng cần thấy |
+|---|---|---|
+| R1 | Tráo nhãn hai nguồn nhưng giữ nguyên checksum. Thử thêm retry lỗi rồi thành công | Chặn sai định danh trước ghi. Retry hợp lệ chỉ công bố một lần |
+| R2 | Cùng khóa và phiên bản có giá 100, 100, 105. Đảo thứ tự, thêm khóa tốt bên cạnh | Khi chưa có quy tắc phân xử, cách ly cả ba, giữ giá cũ nếu có. Khóa tốt xử lý theo ranh giới commit |
+| R3 | Nếu receipt quyết định thứ tự, nhận 100 lúc 10:00, 100 lúc 10:10, rồi 105 lúc 10:05 | Giữ 100 và mốc 10:10. Phân biệt cập nhật metadata với sửa giá |
+| R4 | Chạy lại cùng archive hai lần khi chặn HTTP | Khóa, giá trị, NULL và precision khớp hai chiều. Kiểm cả số ghi thực và số ghi báo cáo, giải thích mọi lần ghi lại |
+| R5 | Thêm 3 kỳ cho 5 mã, đọc chồng 4 kỳ mỗi mã, sau đó bù 24 kỳ cũ còn thiếu trước đầu lịch sử | Với 1 dòng/mã/kỳ, thêm 15, đọc lại 20 và bù 120. Kiểm mốc từng mã tiến đúng 3 kỳ rồi giữ nguyên |
+| R6 | Thiếu cả dataset, thiếu một kỳ ở giữa, sai partition, khóa trùng và kỳ rỗng hợp lệ | Kiểm mã thoát hoặc trạng thái orchestrator. So với tập kỳ vọng độc lập, kiểm cả trường hợp MAX vẫn đúng |
+| R7 | Ngắt sau ghi đích trước commit state, rồi retry. Thử hai writer | Đối chiếu phần đã công bố, trạng thái lock, bản ghi task và checkpoint. Retry không tạo trùng hoặc mất dữ liệu |
+| R8 | Cache thiếu, hỏng, thay file ngoài luồng, chỉ đổi metadata rồi sửa giá | Audit có cache khớp full audit độc lập. Đo cả lần đầu và khi cache dùng lại |
+| R9 | Replay lịch sử thành công nhưng nguồn thiếu chỉ số hoặc đã trễ | Báo độ mới và độ phủ riêng. Kiểm đầu ra downstream theo điều kiện người dùng cần |
+
 ## Bằng chứng dev tự kiểm tra
 
 - Lệnh, mã thoát, phiên bản, nguồn dữ liệu, cửa sổ <…>. Ca nào cố ý sai và test có đỏ không?

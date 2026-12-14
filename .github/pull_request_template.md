@@ -16,6 +16,7 @@ Ghi SHA, môi trường, snapshot, lệnh tái hiện và nguồn kỳ vọng đ
 - Đối soát số dòng, khóa thiếu/thừa/trùng, tổng theo nhóm, chênh lệch và nguyên nhân.
 - Ca phản chứng nào khiến kiểm tra thất bại? Khi chạy lại hoặc lỗi giữa chừng, người đọc thấy gì?
 - NFR, chi phí, quyền truy cập, rủi ro tồn dư và người xử lý phần chưa chạy.
+- Nếu có replay hoặc backfill, ghi ca đã kiểm theo [checklist pipeline](../templates/dev-review.md#checklist-pipeline), số ghi thực và checkpoint trước/sau. Khi tối ưu, điền [bảng đo](../templates/benchmark.md) ngay trong PR, gồm cả trường hợp chậm hơn.
 
 ## Phát hành và phục hồi
 
