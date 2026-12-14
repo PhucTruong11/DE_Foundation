@@ -43,6 +43,26 @@ class AdoptionTests(unittest.TestCase):
         self.run_tool("--agent", "agents", "--check", mode=None)
         self.assertEqual(first, project.read_bytes())
 
+    def test_new_link_defaults_to_one_file_and_expands_only_on_request(self):
+        self.run_tool("--check", mode=None, expected=1)
+        self.assertEqual(list(self.target.iterdir()), [])
+        self.run_tool("--apply", mode=None)
+        self.assertEqual(list(self.target.iterdir()), [self.target / "AGENTS.md"])
+        self.run_tool("--check", mode="link")
+        self.run_tool("--agent", "claude", "--apply", mode="link")
+        self.run_tool("--check", mode=None)
+        self.assertEqual({p.name for p in self.target.iterdir()}, set(ENTRY[:2]))
+        self.run_tool("--all-agents", "--apply", mode="link")
+        self.run_tool("--check", mode=None)
+        self.assertTrue(all((self.target / path).is_file() for path in ENTRY))
+        self.assertFalse((self.target / ".de-foundation").exists())
+
+    def test_link_check_catches_drift_in_existing_secondary_adapter(self):
+        self.run_tool("--agent", "agents", "--agent", "gemini", "--apply", mode="link")
+        path = self.target / "GEMINI.md"
+        path.write_bytes(path.read_bytes().replace(b"rules/core.md", b"custom.md"))
+        self.run_tool("--check", mode=None, expected=2)
+
     def test_copy_migration_preserves_user_text_and_leaves_files_for_review(self):
         self.run_tool("--apply")
         self.run_tool("--check", mode=None)
