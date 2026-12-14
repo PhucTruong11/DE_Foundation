@@ -24,6 +24,15 @@ Nếu một thay đổi nhỏ về code có thể làm sai báo cáo đã chốt
 
 ## Bốn bước
 
+Với một thay đổi xuyên nhiều lớp, giữ một dòng bằng chứng cho mỗi tiêu chí trong PR hoặc runbook. Chọn ca thử theo [checklist pipeline](../templates/dev-review.md#checklist-pipeline). Giữ ID của Spec khi dùng lại một ca như R5 cho nhiều tiêu chí.
+
+| AC minh họa | Giả định và input | Kỳ vọng độc lập | Dev xác minh thế nào |
+|---|---|---|---|
+| AC-01 · Incremental | 5 mã, mỗi mã 3 kỳ mới và 4 kỳ chồng, mỗi kỳ một dòng | 15 khóa mới, 20 khóa cũ, checkpoint từng mã tiến 3 kỳ | So tập khóa trước/sau và mốc từng mã. Kiểm log ghi thực cho 20 khóa cũ |
+| AC-02 · Backfill | 24 kỳ còn thiếu trước đầu lịch sử với cùng 5 mã | 120 khóa thêm, checkpoint không lùi | So hai chiều theo mã và kỳ. Chạy lại lô, kiểm cả dữ liệu lẫn state |
+
+Các số trên là kỳ vọng giả lập. Ghi NOT_RUN đến khi có bằng chứng thực thi đúng phiên bản và môi trường.
+
 1. **Chốt ý định.** Người phụ trách nghiệp vụ đưa ra một quyết định và hai ví dụ trái ngược. Lead cùng AI rà [câu hỏi](business.md), chọn thuật toán, ghi vào [Spec](../templates/spec.md). Lead xác nhận phiên bản, người duyệt, tiêu chí bắt buộc. Khi chưa rõ “đơn hoàn nằm ở ngày nào”, ghi hai cách tính và chênh lệch trên một đơn.
 2. **Triển khai đúng phạm vi.** Người thực hiện chia theo từng tiêu chí, ghi file đích và lệnh kiểm tra. Viết trước ví dụ chuẩn độc lập. Xử lý trường hợp bình thường, ca biên rồi rủi ro ghi. Nếu phát hiện mâu thuẫn làm đổi kết quả, tách phần đó để người có trách nhiệm quyết định và cập nhật Spec. Giữ nguyên các phần đã thống nhất.
 3. **Lập bằng chứng.** Gắn từng mã AC/NFR với input, kỳ vọng, thực tế và lần chạy trong [PR](../.github/pull_request_template.md). Chỉ ra số dòng, tập khóa, tổng theo lát cắt và mẫu sai đã ẩn danh. Ghi rõ môi trường, cửa sổ, phiên bản code và những gì chưa chạy.

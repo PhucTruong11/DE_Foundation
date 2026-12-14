@@ -83,6 +83,17 @@ class AdoptionTests(unittest.TestCase):
         self.assertTrue(project.read_bytes().endswith(user_text))
         self.assertIn(b".de-foundation/rules", project.read_bytes())
 
+    def test_new_agent_follows_active_link_after_copy_migration(self):
+        self.run_tool("--agent", "agents", "--apply", mode="copy")
+        self.run_tool("--agent", "agents", "--apply", mode="link")
+        saved = self.target / ".de-foundation/rules/core.md"
+        saved.write_bytes(b"archived local changes")
+        self.run_tool("--agent", "claude", "--apply", mode=None)
+        self.run_tool("--check", mode=None)
+        self.assertEqual((self.target / "CLAUDE.md").read_bytes(),
+                         (self.target / "AGENTS.md").read_bytes())
+        self.assertEqual(saved.read_bytes(), b"archived local changes")
+
     def test_migration_does_not_replace_customized_block(self):
         self.run_tool("--apply")
         project = self.target / "AGENTS.md"

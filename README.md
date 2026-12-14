@@ -30,6 +30,10 @@ python -m unittest discover -s tests -v
 
 Lệnh đầu cố ý trả mã 1. Lệnh sau phải trả 0. Đây là phép so hai đầu ra mẫu. [Hướng dẫn công cụ](tools/README.md) nêu giới hạn và cách dùng CSV của bạn.
 
+## Kiểm tra Foundation trước khi dùng chung
+
+[Foundation CI](.github/workflows/ci.yml) chạy bộ unittest trên Linux với Python 3.10 và Windows với Python 3.13 khi mở hoặc cập nhật PR và khi push vào `main`. Bộ test kiểm liên kết Markdown nội bộ, đường dẫn đến skill, cài lại adapter, gói copy độc lập, đối soát và bài bán lẻ. CI này chỉ kiểm Foundation. Khi áp dụng sang dự án khác, chạy test của dự án đó theo [AI-DLC](playbooks/ai-dlc.md).
+
 ## Dùng cho một thay đổi thực tế
 
 | Lúc nào | Việc cần làm | Đầu ra |

@@ -36,6 +36,13 @@ Với bản cũ, công cụ giữ chế độ copy nếu không truyền `--mode
 
 ## Khi thêm agent mới
 
+Ví dụ, sau khi đã chuyển `AGENTS.md` từ copy sang link, chạy hai lệnh dưới đây. Agent mới kế thừa chế độ đang dùng dù thư mục snapshot cũ vẫn còn. Nếu đang dùng cả hai chế độ, thêm `--mode link` hoặc `--mode copy` để chọn rõ. Giữ nguyên các chỉ dẫn riêng.
+
+```powershell
+python tools/adopt.py "$target" --agent claude --apply
+python tools/adopt.py "$target" --mode link --agent agents --agent claude --check
+```
+
 Tìm nơi agent nhận chỉ dẫn của dự án. Dùng mẫu dưới đây nếu chưa có adapter. Với agent không đọc được file, cung cấp nội dung quy tắc và đúng một skill liên quan qua kênh được phép. Với `link` thay `.de-foundation/` bằng đường dẫn tương đối đến kho nguồn, ví dụ `../DE_Foundation/`. Nếu đang ở chính kho nguồn, bỏ tiền tố này.
 
 > Đọc `.de-foundation/rules/core.md` từ gốc dự án. Chọn skill theo nhiệm vụ, tôn trọng chỉ dẫn riêng, giữ phạm vi quyền hiện tại và trả lời tiếng Việt. Báo điều đã kiểm chứng, mục chưa chạy và lý do. Khi chuyển agent, bàn giao bằng `.de-foundation/templates/handoff.md`.
