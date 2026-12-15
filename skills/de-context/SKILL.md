@@ -13,7 +13,7 @@ description: Giảm lượng context và token khi repo lớn, log dài hoặc k
 | Xác minh | Diff hoặc test đích | Ca biên và hồi quy | Đối soát, lỗi giữa chừng, retry, replay khi có tác động ghi |
 | Đầu ra | 1–3 dòng nếu đủ | Thay đổi và bằng chứng | Kết quả theo AC và rủi ro còn lại |
 
-2. **Kiểm liên kết nội bộ tối thiểu:** Link nội bộ rõ đích thì chỉ kiểm tồn tại file và đường dẫn tương đối, không mở đọc toàn bộ file đích. Có `#anchor` thì chỉ kiểm heading tương ứng ở file đích. Nếu nhiều đích cùng tên, chỉ đọc tiêu đề hoặc đoạn ngắn đủ phân biệt. Không tự tải nội dung bên ngoài.
+2. Với Fast, gộp đọc đúng dòng hoặc hàm và kiểm đích. Xét tác động trước bản vá đầu. Gộp kiểm diff với test đích sau sửa, không đọc lại file khi diff đã đủ. **Kiểm liên kết nội bộ tối thiểu:** Link nội bộ rõ đích thì chỉ kiểm tồn tại file và đường dẫn tương đối, không mở đọc toàn bộ file đích. Có `#anchor` thì chỉ kiểm heading tương ứng ở file đích. Nếu nhiều đích cùng tên, chỉ đọc tiêu đề hoặc đoạn ngắn đủ phân biệt. Không tự tải nội dung bên ngoài.
 3. Với PDF đọc mục lục và trang liên quan. Với log giữ run ID, lỗi đầu tiên có nguyên nhân, vài dòng quanh lỗi, mã thoát và số ca bị bỏ qua. Với warehouse chọn cột, khoảng thời gian và nhóm nhỏ. Tránh in payload hoặc môi trường.
 4. Không nạp cả thư viện skill. Dùng một skill chính, thêm phần bổ trợ có lý do. Tái sử dụng thông tin đã xác minh trong phiên (gắn SHA hoặc dấu thời gian), chỉ đọc lại khi file thay đổi. Không đặt giới hạn token cứng làm bỏ sót phụ thuộc hoặc hướng dẫn bắt buộc.
 5. Khi bàn giao, dùng [mẫu ngắn](../../templates/handoff.md). Giữ đường dẫn tới bằng chứng thay vì chép log. Đừng bỏ thất bại, bước cần quyền và giả định chưa chốt. Việc nhỏ chỉ cần trả kết quả 1–3 dòng.

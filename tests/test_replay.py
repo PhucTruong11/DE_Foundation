@@ -5,6 +5,89 @@ from tools import mutation, replay, route
 
 
 class RouterTests(unittest.TestCase):
+    def test_bilingual_holdout(self):
+        cases = {
+            "fast": (
+                "Sửa lỗi đánh máy trong README của dbt.",
+                "Fix spelling in the Airflow guide.",
+                "Sửa link tài liệu ClickHouse ở docs/setup.md",
+                "Restore broken links in Postgres documentation",
+                "Sửa chính tả mô tả backfill trong README",
+                "Fix typo in docs/runbook.md about production",
+                "Sửa liên kết trong hướng dẫn dbt",
+                "Rename local variable in src/parser.py",
+            ),
+            "standard": (
+                "Add a dbt model for customer segments",
+                "Review ClickHouse query performance",
+                "Thêm test kiểm tra null trong staging",
+                "Fix typo in README and change logic in metrics.sql",
+            ),
+            "critical": (
+                "Sửa typo README và đổi lịch Airflow",
+                "Document the new command `TRUNCATE TABLE events` in the operations guide",
+                "Fix typo in docs and migrate Postgres state",
+                "Đổi điều kiện watermark của ClickHouse",
+                "Change primary key in dbt snapshot",
+                "Sửa lệnh `DROP TABLE staging` trong runbook",
+                "Fix broken link in docs and delete from sales",
+                "Reschedule Airflow DAG in production",
+            ),
+        }
+        for mode, tasks in cases.items():
+            for task in tasks:
+                with self.subTest(task=task):
+                    self.assertEqual(route.route(task)["mode"], mode)
+
+    def test_fresh_cross_domain_cases(self):
+        groups = {
+            "fast": [
+                "Sửa typo trong hướng dẫn Kafka docs/consumer.md",
+                "Chỉnh lỗi chính tả ở tiêu đề README về SCD2",
+                "Fix spelling in the Markdown title of the recovery guide",
+                "Sửa liên kết README về quyền truy cập",
+                "Update internal link in the Delta guide",
+                "Fix typo in docs/schema/README.md about migration",
+                "Đổi tên biến cục bộ trong src/adapter.py",
+                "Sửa lỗi đánh máy tài liệu về PII",
+            ],
+            "standard": [
+                "Add a test for missing order identifiers",
+                "Review query plan for daily event statistics",
+                "Sửa tiêu đề báo cáo và đổi công thức baseline",
+                "Đối soát tổng phí theo từng phòng ban",
+            ],
+            "critical": [
+                "Replace partition key on the event stream",
+                "Remove unique key from the billing dataset",
+                "Đổi grain khi tổng hợp doanh thu tuần",
+                "Sửa typo tài liệu và chạy backfill hai kỳ cũ",
+                "Update the operations guide with `DELETE FROM invoices`",
+                "Sửa chính tả README và phân quyền tài khoản",
+                "Rollback a failed data load",
+                "Chuyển checkpoint sang bảng lưu trạng thái mới",
+            ],
+        }
+        for mode, tasks in groups.items():
+            for task in tasks:
+                with self.subTest(task=task):
+                    self.assertEqual(route.route(task)["mode"], mode)
+
+    def test_private_input_stays_out_of_all_routes(self):
+        marker = "private_z82314"
+        for topic in route.TOPICS:
+            for signals in [None, *([code] for code in route.OBSERVED_ALL)]:
+                result = route.route("README " + marker, topic=topic, observed=signals)
+                self.assertNotIn(marker, result["reason"] + result["prompt"])
+
+    def test_minimal_verification(self):
+        for hint in (route.FAST, route.TEXT_CHECK):
+            self.assertLess(len(hint), 300)
+            self.assertIn("trước sửa", hint.casefold())
+            self.assertIn("diff", hint)
+        for cue in ("heading", "tồn tại", "dòng", "anchor"):
+            self.assertIn(cue, route.TEXT_CHECK)
+
     def test_editorial_fast_path_skips_unrelated_work(self):
         for task in ("fix typo", "Sửa typo README pipeline", "fix typo in dbt docs", "sửa link README",
                      "sửa chính tả trong tài liệu", "sửa liên kết trong README.md"):
@@ -22,7 +105,8 @@ class RouterTests(unittest.TestCase):
         for task in ("sửa typo README và sửa công thức", "đổi nhãn và đổi logic",
                      "sửa link README và đổi schema", "review typo README", "fix typo, sửa logic"):
             self.assertEqual(route.route(task)["mode"], "standard", task)
-        for task in ("sửa typo README và đổi điều kiện watermark", "sửa lệnh rollback trong README",
+        for task in ("Fix typo in runbook command `DROP TABLE staging`",
+                     "Change the primary key on users", "sửa typo README và đổi điều kiện watermark", "sửa lệnh rollback trong README",
                      "fix typo và migration"):
             self.assertEqual(route.route(task, mode="fast")["mode"], "critical", task)
 

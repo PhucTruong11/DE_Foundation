@@ -55,3 +55,7 @@ Fast chỉ cần nêu phạm vi thay đổi và kết quả kiểm đích nếu 
 - [ ] Với join, ghi grain hai phía và kỳ vọng 0/1/n. Kiểm ID lặp qua hai kỳ, khóa mồ côi, hai thực thể cùng số đo và mẫu số 0. So khóa lẫn tổng theo nhóm.
 - [ ] Với lịch sử, kiểm thời điểm biết trước khi chọn phiên bản. Thử đúng hai biên, khoảng trống, rời/vào lại, bản cũ xung đột rồi được sửa. Hoán vị input nếu không phụ thuộc thứ tự.
 - [ ] Dùng đáp án tính tay kiểm cả chuẩn và từng biến thể. Nếu chuẩn hoặc đối chứng lỗi, giữ kết quả gốc và chấm lại cùng đầu ra sau khi sửa. Xem [API kiểm chứng](../tools/README.md#đối-chứng-trước-khi-chấm).
+
+## Chỉ số do dev xác nhận
+
+Mỗi PR đã merge một dòng ẩn danh, cùng phạm vi và thời hạn theo dõi. Dev điền hoặc xác nhận phạm vi mẫu số, phút thực sự review, số vòng yêu cầu sửa, chấp nhận lần đầu (yes/no), số lỗi lọt sau merge và mô tả ngắn nếu có. Ghi NOT_RUN khi thiếu dữ liệu hoặc chưa hết hạn theo dõi. Không dùng thời gian agent thay cho dev. Tổng hợp bằng [review-summary](../tools/README.md#chi-phí-dev-review).

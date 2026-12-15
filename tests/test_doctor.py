@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -43,6 +45,37 @@ class ProjectTests(unittest.TestCase):
         self.assertEqual(status["agents"]["agents"], "copy")
         self.assertEqual(status["status"], "FAIL")
         self.assertTrue(any("expected.csv" in m for m in status["warnings"]))
+
+    def test_lesson_lifecycle(self):
+        row = memory.lessons()[0]
+        for field, bad in (("status", "ok"), ("risk", "water mark"), ("counterexample", " "),
+                           ("revision", "HEAD"), ("test", "../bad"), ("evidence", "D:/bad")):
+            path = self.root / "invalid.json"
+            path.write_text(json.dumps([{**row, field: bad}]))
+            with self.assertRaises(ValueError):
+                memory.lessons(path)
+        records = [dict(row, status=s, id=s) for s in memory.STATUSES]
+        self.assertEqual(list(memory.find(records)), [row for row in records if row["status"] == "verified"])
+        self.assertEqual(len(list(memory.find(records, status=None))), 3)
+        for status in memory.STATUSES:
+            self.assertEqual([r["id"] for r in memory.find(records, status=status)], [status])
+        (self.root / "README.md").write_text("OHLCV")
+        with patch.object(memory, "lessons", return_value=records):
+            result = doctor.diagnose(self.root)
+        self.assertEqual(result["lessons"], ["verified"])
+        self.assertEqual(result["lesson_conditions"]["verified"]["exclude"], row["exclude"])
+
+    def test_memory_cli(self):
+        cmd = [sys.executable, str(adopt.ROOT / "tools/memory.py")]
+        records = memory.lessons()
+        for flags, expected in [
+            (["--risk", "watermark_regression"], list(memory.find(records, risk="watermark_regression"))),
+            (["--status", "deprecated"], list(memory.find(records, status="deprecated"))),
+            (["--all"], records),
+        ]:
+            result = subprocess.run(cmd + flags, capture_output=True)
+            self.assertEqual(result.returncode, int(not expected))
+            self.assertEqual(json.loads(result.stdout), expected)
 
     def test_lesson_search_and_validation(self):
         records = memory.lessons()

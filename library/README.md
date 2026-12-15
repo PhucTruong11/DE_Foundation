@@ -2,7 +2,7 @@
 
 [Bài học đã chọn lọc](lessons.json) lưu tập trung tại Foundation. Tìm bằng `python tools/memory.py replay`. Khi tổng kết dự án, đối chiếu lại bằng chứng và test ở đúng revision trước khi thêm một bản ghi qua review. Ghi rõ lỗi, cách xử lý, điều kiện áp dụng, ngoại lệ và số đo kể cả phần chậm hơn. Dùng đường dẫn tương đối trong repo nguồn, không chép dữ liệu, log thô, đường dẫn cá nhân hoặc bí mật. Tách bài học đã hết hiệu lực khỏi khuyến nghị hiện tại.
 
-Kho đọc cục bộ `thu_vien_cua_xom_data/` ở nhánh `dev-personal-library`. Nguồn ban đầu [Xóm Data · 25c0a20](https://github.com/tunguyenn99/thu_vien_cua_xom_data/tree/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c). Các đường dẫn sách là gợi ý đọc theo chủ đề. Ghi chú áp dụng và ví dụ là của bộ Foundation.
+Kho đọc cục bộ `data_engineering_reference/` ở nhánh `dev-personal-library`. Nguồn ban đầu [Xóm Data · 25c0a20](https://github.com/tunguyenn99/thu_vien_cua_xom_data/tree/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c). Các đường dẫn sách là gợi ý đọc theo chủ đề. Ghi chú áp dụng và ví dụ là của bộ Foundation.
 
 | Khi gặp vấn đề | Chọn một tài liệu | Phải làm được sau khi đọc |
 |---|---|---|
@@ -23,3 +23,7 @@ Nguồn là SOP trang 2–3. Quy tắc áp dụng ở đây là tính đáp án 
 Mỗi lần học hoặc gặp bug, lưu một ghi chú ngắn trong `library/` gồm nguồn và trang, câu hỏi dự án, nhận định, phản ví dụ, test hoặc lệnh kiểm chứng và điều kiện áp dụng. Chỉ đưa thành rule dùng chung khi đã nêu được ngoại lệ. Nội dung gắn riêng với một dự án ở lại dự án đó. Không mặc định mọi bài học cần cài thêm plugin.
 
 Ghi chú và case do bạn quản lý ở kho gốc. Trang chào thư viện nằm ở nhánh cá nhân trong kho con, cần lưu riêng nếu chuyển máy. Xem [cách cập nhật](../playbooks/git-github.md).
+
+## Vòng đời bài học
+
+Dùng proposed cho giả thuyết. Ghi risk bằng mã ngắn dạng snake_case, counterexample bằng ca phản chứng đã lọc dữ liệu. Chỉ chuyển verified khi đã review kết quả tại revision với test và evidence tương đối trong repo nguồn. Khi luật hết phù hợp, chuyển deprecated và giữ bằng chứng để tra cứu. Xác minh lại applies và exclude trước khi chuyển sang dự án khác. Xem [bộ lọc](../tools/README.md#trạng-thái-bài-học).

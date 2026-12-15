@@ -1,6 +1,9 @@
 [
   {
     "id": "stock-watermark",
+    "status": "verified",
+    "risk": "watermark_regression",
+    "counterexample": "Nạp lại kỳ cũ sau kỳ mới, mốc từng mã và dataset phải giữ nguyên.",
     "project": "Stock_Prediction",
     "revision": "b8279f8",
     "tags": ["backfill", "watermark", "replay", "market"],
@@ -14,6 +17,9 @@
   },
   {
     "id": "lap-noop",
+    "status": "verified",
+    "risk": "replay_noop_write",
+    "counterexample": "Gửi lại cùng ID, phiên bản và payload, số ghi vật lý phải bằng 0.",
     "project": "laplaptech_pipeline",
     "revision": "88400db",
     "tags": ["replay", "postgres", "events", "performance"],
@@ -27,6 +33,9 @@
   },
   {
     "id": "retail-grain",
+    "status": "verified",
+    "risk": "grain_misallocation",
+    "counterexample": "Chuyển hoàn tiền sang kênh tiếp nhận, tổng không đổi nhưng hai kênh lệch.",
     "project": "DE_Foundation",
     "revision": "3d5bdcd",
     "tags": ["reconcile", "retail", "kpi", "events"],

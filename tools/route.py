@@ -92,17 +92,24 @@ MATRIX = {
     ("high", "high"): "critical",
 }
 
+# Tác động lên khóa định danh, kể cả chỉ thay một cột trong khóa ghép.
+KEY_CHANGES = tuple(
+    f"{verb} {article}{key}"
+    for verb in ("change", "replace", "drop", "modify", "alter", "remove")
+    for article in ("", "the ")
+    for key in ("primary key", "partition key", "unique key", "merge key")
+)
 HIGH = (
     "migration", "migrate", "đổi grain", "thay đổi grain", "đổi khóa", "checkpoint",
     "publish", "công bố", "production", "pii", "ghi đè", "xóa dữ liệu", "phân quyền",
     "drop table", "truncate", "phân vùng ghi", "đổi lịch", "thanh toán", "thay khóa chính",
     "ghi dở", "rollback", "breaking change", "delete from", "overwrite", "phục hồi dữ liệu",
     "khôi phục dữ liệu", "alter table",
-)
+) + KEY_CHANGES
 HIGH_ALL = HIGH + TOPICS["replay"] + RISKS["time"][0]
 DESTRUCTIVE_QUOTED = (
     "drop table", "truncate", "delete from", "alter table", "overwrite", "--apply", "--force",
-    "rm -rf", "grant ", "revoke ",
+    "rm -rf", "grant", "revoke",
 )
 LOCAL = (
     "đổi nhãn", "sửa nhãn", "rename label", "thông báo lỗi", "error message",
@@ -163,9 +170,9 @@ VERIFY_ONLY_RE = re.compile(
 )
 
 TEXT_CHECK = (
-    "Fast · Gộp đọc đoạn sửa và kiểm đích link trong 1 lượt. Link rõ đích chỉ kiểm tồn tại đường dẫn "
-    "(không đọc cả file); có anchor chỉ kiểm heading; trùng tên đọc tiêu đề phân biệt. "
-    'Đổi lệnh/hành vi thì ghi "Fast → Standard/Critical vì ..." trước sửa. Sửa, gộp kiểm diff rồi dừng, báo 1–3 dòng.'
+    "Fast · Gộp đọc đúng dòng với kiểm link tương đối tồn tại, anchor xem heading, trùng tên xem tiêu đề. "
+    "Không đọc cả file. Trước sửa nếu đổi lệnh/hành vi, báo Fast → Standard/Critical vì sao. "
+    "An toàn thì sửa và kiểm diff cùng lượt, không đọc lại khi đủ, báo gọn."
 )
 CRITICAL = (
     "Critical · Đọc skill. Chốt Spec, phạm vi được phép, khóa, mốc thời gian, người đọc và điểm công bố. "
@@ -174,10 +181,9 @@ CRITICAL = (
     "Báo PASS/FAIL/NOT_RUN từng bước. Không tự phát hành."
 )
 FAST = (
-    "Fast · Gộp đọc đoạn đích và test gần nhất cùng lượt. Trước sửa, xét tác động: "
-    'chạm hành vi/state/SQL/công bố thì ghi "Fast → Standard/Critical vì ...", '
-    "giữ nguyên code rủi ro (không comment/alias giả), kiểm lớp hiển thị hoặc báo chặn. "
-    "An toàn thì sửa, gộp test đích+diff, báo 1–3 dòng."
+    "Fast · Gộp đọc hàm đích và test liên quan. Trước sửa, nếu ảnh hưởng hành vi/state/SQL/công bố, "
+    "báo Fast → Standard/Critical vì sao. State/SQL vật lý là Critical, giữ nguyên, không comment/alias giả, "
+    "tìm lớp hiển thị hoặc báo chặn. An toàn thì sửa, gộp test đích và diff, dừng."
 )
 STANDARD = (
     "Standard · Gộp đọc đoạn hàm, caller, test và chạy test đỏ trong một lượt khi độc lập. "
@@ -188,6 +194,7 @@ STANDARD = (
 READ_ONLY_NOTE = "Chỉ đọc, không sửa file hoặc tạo diff."
 
 
+# Chuẩn hóa văn bản trước khi nhận diện từng hành động.
 def contains(task, words):
     return any(re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", task) for word in words)
 
@@ -260,6 +267,11 @@ def _is_constraint(clause):
     return False
 
 
+# Phân loại từng mệnh đề trước khi tổng hợp mức rủi ro của cả yêu cầu.
+TOPIC_WORDS = tuple(w for words in TOPICS.values() for w in words)
+NON_PIPELINE_WORDS = tuple(w for name, words in TOPICS.items() if name != "pipeline" for w in words)
+
+
 def _analyze(task, topic_arg):
     text, doc_paths, code_paths, read_only = _preprocess(task)
     clauses = _split_clauses(text)
@@ -274,10 +286,50 @@ def _analyze(task, topic_arg):
     )
     has_review = any(contains(c, TOPICS["review"]) for c in active) or (topic_arg == "review")
 
+    kinds, high_risk, medium_risk = _classify_clauses(
+        active, has_doc_target, has_code_path, has_editorial_action, has_local_action
+    )
+    pure_editorial = bool(kinds) and all(k == "editorial" for k in kinds) and not has_review and not read_only
+    pure_local = bool(kinds) and all(k == "local_code" for k in kinds) and not has_review and not read_only
+    doc_only_prose = (
+        has_doc_target and not has_code_path and not high_risk and not medium_risk and not has_review
+    )
+
+    if high_risk or topic_arg == "replay":
+        risk = "high"
+    elif pure_editorial or pure_local or doc_only_prose:
+        risk = "low"
+    else:
+        risk = "medium"
+
+    if pure_editorial or pure_local:
+        complexity = "low"
+    elif contains(text, COMPLEX_CUES) or len(active) >= 3:
+        complexity = "high"
+    else:
+        complexity = "medium"
+
+    return dict(
+        text=text,
+        active=active,
+        read_only=read_only,
+        pure_editorial=pure_editorial,
+        pure_local=pure_local,
+        risk=risk,
+        complexity=complexity,
+    )
+
+
+def _classify_clauses(active, has_doc_target, has_code_path, has_editorial_action, has_local_action):
     kinds = []
     high_risk = False
     medium_risk = False
     for clause in active:
+        # Từ khóa tài liệu không được che thao tác phá hủy trong cùng mệnh đề.
+        if contains(clause, DESTRUCTIVE_QUOTED + KEY_CHANGES):
+            high_risk = True
+            kinds.append("high_risk")
+            continue
         if contains(clause, OPS_OR_CODE_EDIT):
             kinds.append("behavior")
             if contains(clause, HIGH_ALL):
@@ -310,9 +362,7 @@ def _analyze(task, topic_arg):
             if contains(clause, HIGH_ALL):
                 high_risk = True
                 kinds.append("high_risk")
-            elif contains(clause, tuple(
-                w for k, ws in TOPICS.items() if k not in ("code", "pipeline") for w in ws
-            )):
+            elif contains(clause, NON_PIPELINE_WORDS):
                 medium_risk = True
                 kinds.append("behavior")
             else:
@@ -326,18 +376,14 @@ def _analyze(task, topic_arg):
             if contains(clause, HIGH_ALL):
                 high_risk = True
                 kinds.append("high_risk")
-            elif contains(clause, tuple(
-                w for k, ws in TOPICS.items() if k != "code" for w in ws
-            )):
+            elif contains(clause, TOPIC_WORDS):
                 medium_risk = True
                 kinds.append("behavior")
             else:
                 kinds.append("local_code")
             continue
         if has_local_action and LOCAL_DETAIL_RE.search(clause):
-            if not contains(clause, HIGH_ALL) and not contains(clause, OPS_OR_CODE_EDIT) and not contains(clause, tuple(
-                w for k, ws in TOPICS.items() if k != "code" for w in ws
-            )):
+            if not contains(clause, HIGH_ALL) and not contains(clause, OPS_OR_CODE_EDIT) and not contains(clause, TOPIC_WORDS):
                 kinds.append("local_code")
                 continue
         if contains(clause, HIGH_ALL):
@@ -345,44 +391,15 @@ def _analyze(task, topic_arg):
             kinds.append("high_risk")
         else:
             kinds.append("other")
-            if has_doc_target and not has_code_path and not contains(clause, tuple(
-                w for k, ws in TOPICS.items() if k not in ("code", "pipeline") for w in ws
-            )):
+            if has_doc_target and not has_code_path and not contains(clause, NON_PIPELINE_WORDS):
                 # Cập nhật nội dung tài liệu dài ít rủi ro: complexity medium, risk low -> Standard.
                 continue
             medium_risk = True
 
-    pure_editorial = bool(kinds) and all(k == "editorial" for k in kinds) and not has_review and not read_only
-    pure_local = bool(kinds) and all(k == "local_code" for k in kinds) and not has_review and not read_only
-    doc_only_prose = (
-        has_doc_target and not has_code_path and not high_risk and not medium_risk and not has_review
-    )
-
-    if high_risk or topic_arg == "replay":
-        risk = "high"
-    elif pure_editorial or pure_local or doc_only_prose:
-        risk = "low"
-    else:
-        risk = "medium"
-
-    if pure_editorial or pure_local:
-        complexity = "low"
-    elif contains(text, COMPLEX_CUES) or len(active) >= 3:
-        complexity = "high"
-    else:
-        complexity = "medium"
-
-    return dict(
-        text=text,
-        active=active,
-        read_only=read_only,
-        pure_editorial=pure_editorial,
-        pure_local=pure_local,
-        risk=risk,
-        complexity=complexity,
-    )
+    return kinds, high_risk, medium_risk
 
 
+# Ma trận quyết định và mức do người dùng yêu cầu.
 def choose_mode(task, matches, topic, mode, analysis=None):
     if mode not in MODES:
         raise ValueError("Mức kiểm chứng không hợp lệ")
@@ -429,6 +446,12 @@ def _normalize_observed(observed):
     return cleaned
 
 
+# Chỉ dựng prompt từ mẫu cố định và tín hiệu đã kiểm tra.
+def _skill_path(topic):
+    name = {"replay": "pipeline", "review": "evidence-review"}.get(topic, topic)
+    return f"skills/de-{name}/SKILL.md"
+
+
 def _build_prompt(chosen_mode, chosen_topic, clean, matches, analysis, kind):
     hints = []
     if chosen_mode == "standard":
@@ -470,7 +493,7 @@ def _build_prompt(chosen_mode, chosen_topic, clean, matches, analysis, kind):
     return "\n".join(hints)
 
 
-def route(task, topic=None, kind=None, mode="auto", observed=None):
+def _initial(task, topic, kind, mode):
     raw = " ".join(task.casefold().split())
     analysis = _analyze(raw, topic)
     clean = analysis["text"]
@@ -484,7 +507,7 @@ def route(task, topic=None, kind=None, mode="auto", observed=None):
 
     result = dict(
         topic=chosen_topic,
-        skill=f"skills/de-{ {'replay': 'pipeline', 'review': 'evidence-review'}.get(chosen_topic, chosen_topic) }/SKILL.md",
+        skill=_skill_path(chosen_topic),
         prompt=_build_prompt(chosen_mode, chosen_topic, clean, matches, analysis, kind),
         mode=chosen_mode,
         load_skill=chosen_mode == "critical",
@@ -492,22 +515,20 @@ def route(task, topic=None, kind=None, mode="auto", observed=None):
         complexity=complexity,
         reason=_reason_code(chosen_mode, analysis, mode),
     )
-    if observed is not None:
-        return reassess(task, observed=observed, initial_mode=chosen_mode, topic=topic, kind=kind, mode=mode, _base=(result, raw, analysis, clean, matches))
-    return result
+    return result, raw, analysis, clean, matches
+
+
+def route(task, topic=None, kind=None, mode="auto", observed=None):
+    context = _initial(task, topic, kind, mode)
+    if observed is None:
+        return context[0]
+    return reassess(task, observed=observed, mode=mode, kind=kind, _base=context)
 
 
 def reassess(task, observed=(), initial_mode=None, topic=None, kind=None, mode="auto", _base=None):
     """Đánh giá lại mức sau khi đọc source bằng tín hiệu quan sát được (không tự đọc repo)."""
     signals = _normalize_observed(observed)
-    if _base is None:
-        base = route(task, topic=topic, kind=kind, mode=mode)
-        raw = " ".join(task.casefold().split())
-        analysis = _analyze(raw, topic)
-        clean = analysis["text"]
-        matches = [name for name, words in TOPICS.items() if contains(clean, words)]
-    else:
-        base, raw, analysis, clean, matches = _base
+    base, _, analysis, clean, matches = _base or _initial(task, topic, kind, mode)
 
     start_mode = initial_mode or base["mode"]
     if start_mode not in LEVELS:
@@ -550,7 +571,6 @@ def reassess(task, observed=(), initial_mode=None, topic=None, kind=None, mode="
 
     changed = final_mode != start_mode
     transition = f"{start_mode}->{final_mode}" if changed else None
-    skill_name = {"replay": "pipeline", "review": "evidence-review"}.get(chosen_topic, chosen_topic)
     prompt = _build_prompt(final_mode, chosen_topic, clean, matches, eff_analysis, kind)
     if changed and LEVELS[final_mode] > LEVELS[start_mode]:
         notice = (
@@ -560,7 +580,7 @@ def reassess(task, observed=(), initial_mode=None, topic=None, kind=None, mode="
         prompt = notice + "\n" + prompt
     return dict(
         topic=chosen_topic,
-        skill=f"skills/de-{skill_name}/SKILL.md",
+        skill=_skill_path(chosen_topic),
         prompt=prompt,
         mode=final_mode,
         load_skill=final_mode == "critical",

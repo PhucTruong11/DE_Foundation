@@ -13,9 +13,17 @@
 
 Chọn mức theo **ma trận độ phức tạp × rủi ro** trước khi nạp thêm tài liệu. Độ phức tạp dựa trên số ranh giới phụ thuộc, độ rõ hợp đồng và cách kiểm; rủi ro dựa trên hậu quả nếu sai, khả năng hoàn tác, dữ liệu đã công bố và người dùng bị ảnh hưởng (không suy từ số dòng diff hay tên file). Giữ mức tối thiểu do người dùng hoặc dự án quy định; yêu cầu chỉ đọc luôn giữ nguyên. Ghi kết quả vào PR, runbook hiện có hoặc câu trả lời.
 
-- **Fast** (đơn giản × rủi ro thấp) cho sửa cục bộ không đổi hành vi dữ liệu. Gộp đọc đoạn đích và kiểm tra đích/test gần nhất cùng lượt. Với link nội bộ rõ đích, kiểm tồn tại file và đường dẫn tương đối (không đọc cả file); có anchor chỉ kiểm heading đích; trùng tên mới đọc tiêu đề phân biệt; không tải nội dung ngoài. Bỏ router, Spec, skill tùy chọn và test không liên quan. Báo gọn 1–3 dòng theo kết quả thực tế.
+- **Fast** (đơn giản × rủi ro thấp) cho sửa cục bộ không đổi hành vi dữ liệu. Gộp đọc đúng dòng tiêu đề hoặc hàm đích với kiểm link hoặc test gần nhất. Xét tác động trước sửa. Khi an toàn, gộp sửa và kiểm diff cùng lượt nếu được, giữ kết quả từng kiểm tra, dừng khi đủ bằng chứng. Với link nội bộ rõ đích, kiểm tồn tại file và đường dẫn tương đối (không đọc cả file); có anchor chỉ kiểm heading đích; trùng tên mới đọc tiêu đề phân biệt; không tải nội dung ngoài. Bỏ router, Spec, skill tùy chọn và test không liên quan. Báo gọn 1–3 dòng theo kết quả thực tế.
 - **Standard** (mặc định khi chưa đủ thông tin, độ phức tạp trung bình/phức tạp với rủi ro thấp–trung bình). Đọc hàm, caller, test và chạy ca đỏ cùng lượt khi độc lập. Chốt hợp đồng và kỳ vọng tính tay. Sửa code và test cùng lượt khi đủ bằng chứng, gom kiểm lại, hồi quy đích và rà diff. Có thể hạ từ Standard tạm chọn xuống Fast chỉ khi đã đọc source xác nhận thuần hiển thị/văn bản, không còn tín hiệu rủi ro và người dùng không ép Standard.
 - **Critical** (mọi độ phức tạp có rủi ro cao: lịch sử, state, watermark, quyền, lịch chạy, hợp đồng SQL vật lý hoặc dữ liệu đã công bố). Đọc skill và [AI-DLC](../playbooks/ai-dlc.md), giữ đối soát, kiểm lỗi giữa chừng, retry, replay và phục hồi. Sửa hướng dẫn vận hành có thể đổi lệnh thực tế không coi là Fast.
+
+| Độ phức tạp / rủi ro | Thấp | Trung bình | Cao |
+|---|---|---|---|
+| Thấp | Fast | Standard | Critical |
+| Trung bình | Standard | Standard | Critical |
+| Cao | Standard | Standard | Critical |
+
+Các mã [`--observed`](../tools/README.md) mô tả tác động đã kiểm tra, mức cao hơn được ưu tiên nếu có nhiều tín hiệu.
 
 **Đánh giá lại sau khi đọc source** · Kiểm ngay trước bản vá đầu tiên, khi phát hiện consumer mới, khi test cho thấy hợp đồng khác dự kiến hoặc khi phạm vi ghi thay đổi (không gọi lại vô điều kiện sau mỗi lệnh). Cho phép nâng thẳng **Fast → Critical**. Khi chuyển mức, ghi một dòng rõ nguyên nhân (ví dụ: `Fast → Critical vì status quyết định ghi watermark. Giữ nguyên điều kiện, tìm lớp hiển thị.`). Nếu phát hiện ngoài phạm vi, dừng đúng nhánh đó, giữ nguyên phần rủi ro, **không thêm comment hoặc alias giả chỉ để tạo diff**, kiểm lớp hiển thị được phép hoặc báo chặn cụ thể. Không chạy backfill hay đổi state thật chỉ để chứng minh đã nâng mức.
 
