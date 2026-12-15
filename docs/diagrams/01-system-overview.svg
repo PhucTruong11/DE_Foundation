@@ -1,0 +1,740 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="2148" viewBox="0 0 2240 2148" role="img" aria-labelledby="t d">
+<title id="t">Data Engineering Agent Toolkit: System Overview</title>
+<desc id="d">Light-mode C4 Editorial Architecture Poster for Data Engineering Agent Toolkit (DE_Foundation).</desc>
+<defs>
+<marker id="arr-green" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M1.2,1.6 L8.4,5 L1.2,8.4" fill="none" stroke="#15803D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arr-blue" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M1.2,1.6 L8.4,5 L1.2,8.4" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arr-orange" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M1.2,1.6 L8.4,5 L1.2,8.4" fill="none" stroke="#EA580C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arr-purple" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M1.2,1.6 L8.4,5 L1.2,8.4" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arr-teal" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M1.2,1.6 L8.4,5 L1.2,8.4" fill="none" stroke="#0D9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arr-brown" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M1.2,1.6 L8.4,5 L1.2,8.4" fill="none" stroke="#92400E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arr-crimson" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M1.2,1.6 L8.4,5 L1.2,8.4" fill="none" stroke="#BE123C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="arr-slate" viewBox="0 0 10 10" refX="8.2" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto"><path d="M1.2,1.6 L8.4,5 L1.2,8.4" fill="none" stroke="#475569" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<filter id="sh" x="-2%" y="-2%" width="104%" height="106%"><feDropShadow dx="0" dy="1" stdDeviation="1.6" flood-color="#0F172A" flood-opacity="0.04"/></filter>
+</defs>
+<rect x="0" y="0" width="2240" height="2148" fill="#F7F8FA"/>
+<rect x="34.0" y="164.0" width="2172.0" height="728.0" rx="12" fill="#EFF2F6" stroke="#D0D7E2" stroke-width="1.15"/>
+<text x="50.0" y="185.0" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="800" fill="#334155" text-anchor="start" letter-spacing="0.7px">LAYER 1  ·  ADAPTIVE AGENT EXECUTION &amp; RISK ROUTING</text>
+<text x="417.0" y="185.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#64748B" text-anchor="start">  routes tasks from target repos through intent classification, post-read reassessment, and evidence-gated handoff</text>
+<rect x="1984.6" y="171.0" width="183.3" height="18.0" rx="9.0" fill="#0D9488" stroke="#0D9488" stroke-width="0.9"/>
+<text x="2076.2" y="183.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">V3 · 4/4 HIDDEN-RISK ESCALATION</text>
+<rect x="34.0" y="934.0" width="1062.0" height="706.0" rx="12" fill="#F3F5F8" stroke="#D0D7E2" stroke-width="1.15"/>
+<text x="50.0" y="955.0" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="800" fill="#334155" text-anchor="start" letter-spacing="0.7px">LAYER 2  ·  RULES, SKILLS, MEMORY &amp; ADOPTION</text>
+<text x="368.0" y="955.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#64748B" text-anchor="start">  portable Markdown governance &amp; lifecycle-tracked lessons</text>
+<rect x="990.6" y="941.0" width="80.7" height="18.0" rx="9.0" fill="#4338CA" stroke="#4338CA" stroke-width="0.9"/>
+<text x="1030.9" y="953.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">52 PACK FILES</text>
+<rect x="1132.0" y="934.0" width="1074.0" height="706.0" rx="12" fill="#F3F5F8" stroke="#D0D7E2" stroke-width="1.15"/>
+<text x="1148.0" y="955.0" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="800" fill="#334155" text-anchor="start" letter-spacing="0.7px">LAYER 3  ·  VERIFICATION TOOLCHAIN, BENCHMARKS &amp; CI</text>
+<text x="1515.0" y="955.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#64748B" text-anchor="start">  stdlib Python oracles, A/P/B empirical measurements &amp; cross-OS CI</text>
+<rect x="2048.4" y="941.0" width="126.9" height="18.0" rx="9.0" fill="#0D9488" stroke="#0D9488" stroke-width="0.9"/>
+<text x="2111.8" y="953.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#FFFFFF" text-anchor="middle">80 TESTS · STDLIB ONLY</text>
+<rect x="34.0" y="1664.0" width="2172.0" height="210.0" rx="12" fill="#FFFFFF" stroke="#D0D7E2" stroke-width="1.15"/>
+<text x="50.0" y="1685.0" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="800" fill="#334155" text-anchor="start" letter-spacing="0.7px">SHARED GUARANTEES</text>
+<text x="179.0" y="1685.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="11.0" font-weight="400" fill="#64748B" text-anchor="start">  guidance applied by agents and reviewers across target repositories</text>
+<rect x="34.0" y="1896.0" width="2172.0" height="232.0" rx="12" fill="#FFFFFF" stroke="#D0D7E2" stroke-width="1.15"/>
+<text x="50.0" y="1917.0" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="10.8" font-weight="800" fill="#334155" text-anchor="start" letter-spacing="0.7px">FLOWS  ·  the colour &amp; code of each arrow shows which execution path it belongs to</text>
+<text x="32.0" y="26.0" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="10.5" font-weight="800" fill="#0D9488" text-anchor="start" letter-spacing="0.9px">DATA ENGINEERING AGENT TOOLKIT  ·  SYSTEM OVERVIEW  ·  STDLIB PYTHON</text>
+<text x="32.0" y="56.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="28" font-weight="800" fill="#111827" text-anchor="start">Data Engineering Agent Toolkit: overview</text>
+<text x="32.0" y="78.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#475569" text-anchor="start">Light-touch governance, impact-adaptive routing, and stdlib Python verification for AI-assisted Data Engineering across target repos.</text>
+<text x="32.0" y="96.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="12.2" font-weight="400" fill="#475569" text-anchor="start">Layer 1 routes work by intent &amp; post-read risk; Layer 2 supplies rules, skills &amp; verified lessons; Layer 3 proves contracts, replays &amp; CI gates.</text>
+<rect x="1450.0" y="16.0" width="756.0" height="96.0" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1" filter="url(#sh)"/>
+<text x="1464.0" y="34.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="12.0" font-weight="700" fill="#111827" text-anchor="start">What the toolkit does</text>
+<circle cx="1468" cy="48.7" r="2.0" fill="#0D9488"/>
+<text x="1477.0" y="52.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Links 5 AI adapters (AGENTS, CLAUDE, GEMINI, Copilot, Cursor) via 1-file link or 52-file portable copy</text>
+<circle cx="1468" cy="66.2" r="2.0" fill="#0D9488"/>
+<text x="1477.0" y="69.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Routes tasks into Fast / Standard / Critical via complexity x risk matrix + mandatory post-read gate</text>
+<circle cx="1468" cy="83.7" r="2.0" fill="#0D9488"/>
+<text x="1477.0" y="87.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Verifies data contracts, 2-way key reconciliation, 9-fault replay mutation &amp; session/review metrics</text>
+<circle cx="1468" cy="101.2" r="2.0" fill="#0D9488"/>
+<text x="1477.0" y="104.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Validated on isolated Stock_Prediction &amp; LapLapTech copies: 4/4 (100%) hidden-risk escalation, 80/80 CI tests</text>
+<rect x="34.0" y="128.0" width="95.8" height="20.0" rx="5" fill="#F9FAFB" stroke="#94A3B8" stroke-width="1.0" stroke-dasharray="4 2"/>
+<text x="81.9" y="141.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#475569" text-anchor="middle">outside / repo</text>
+<rect x="137.8" y="128.0" width="112.9" height="20.0" rx="5" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.0"/>
+<text x="194.2" y="141.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#14532D" text-anchor="middle">workflow pipeline</text>
+<rect x="258.7" y="128.0" width="95.8" height="20.0" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0"/>
+<text x="306.6" y="141.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#111827" text-anchor="middle">toolkit module</text>
+<rect x="362.5" y="128.0" width="95.8" height="20.0" rx="5" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.0"/>
+<text x="410.4" y="141.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#1E3A8A" text-anchor="middle">oracle / store</text>
+<rect x="466.3" y="128.0" width="95.8" height="20.0" rx="5" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.0"/>
+<text x="514.2" y="141.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#4C1D95" text-anchor="middle">rules &amp; skills</text>
+<rect x="570.1" y="128.0" width="95.8" height="20.0" rx="5" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.0"/>
+<text x="618.0" y="141.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#115E59" text-anchor="middle">memory / guard</text>
+<rect x="673.9" y="128.0" width="101.5" height="20.0" rx="5" fill="#FFF5F5" stroke="#FCA5A5" stroke-width="1.0"/>
+<text x="724.6" y="141.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#9F1239" text-anchor="middle">critical / warn</text>
+<polygon points="792.4,128 858.4,128 865.4,138 858.4,148 792.4,148 785.4,138" fill="#FFFFFF" stroke="#64748B" stroke-width="1.1"/>
+<text x="825.4" y="141.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.2" font-weight="600" fill="#111827" text-anchor="middle">gate / check</text>
+<rect x="875.4" y="129.0" width="64.2" height="18.0" rx="9.0" fill="#BE123C" stroke="#BE123C" stroke-width="0.9"/>
+<text x="907.5" y="141.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">KEY DESIGN</text>
+<rect x="946.6" y="129.0" width="89.2" height="18.0" rx="9.0" fill="#0D9488" stroke="#0D9488" stroke-width="0.9"/>
+<text x="991.2" y="141.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">LIVE · 80 TESTS</text>
+<rect x="1042.8" y="129.0" width="99.3" height="18.0" rx="9.0" fill="#4338CA" stroke="#4338CA" stroke-width="0.9"/>
+<text x="1092.4" y="141.6" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">NOT_RUN · REAL PR</text>
+<text x="1154.1" y="141.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#64748B" text-anchor="start">Arrow colour = flow family · solid = execution / CI · dashed = risk escalation / knowledge / audit</text>
+<rect x="346.0" y="204.0" width="992.0" height="102.0" rx="9" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(358.0 212.0) scale(0.8750)"><circle cx="12" cy="12" r="9.5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.7"/><path d="M12 5.2 L13.8 10.2 L18.8 12 L13.8 13.8 L12 18.8 L10.2 13.8 L5.2 12 L10.2 10.2 Z" fill="#7C3AED"/></g>
+<text x="385.0" y="227.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">AI Coding Agents &amp; Project Adapter Boundary</text>
+<rect x="1258.0" y="214.0" width="64.2" height="17.0" rx="8.5" fill="#4338CA" stroke="#4338CA" stroke-width="0.9"/>
+<text x="1290.1" y="225.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">5 ADAPTERS</text>
+<text x="385.0" y="242.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">Codex · Antigravity · Claude · Gemini · Copilot · Cursor — reads repo instructions first</text>
+<line x1="358.0" y1="253.0" x2="1326.0" y2="253.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="363.0" cy="265.2" r="1.9" fill="#64748B"/>
+<text x="371.0" y="268.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Adopts shared governance via AGENTS.md (--mode link default) or standalone .de-foundation/ (--mode copy)</text>
+<circle cx="363.0" cy="281.2" r="1.9" fill="#64748B"/>
+<text x="371.0" y="284.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Preserves project-specific rules; never infers DB writes, backfills, schedule changes, push, or PR rights from a Spec</text>
+<circle cx="363.0" cy="297.2" r="1.9" fill="#64748B"/>
+<text x="371.0" y="300.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Excludes raw logs, secrets, private notes, PDFs, and data_engineering_reference/ from target repos &amp; PR diffs</text>
+<rect x="1374.0" y="204.0" width="812.0" height="102.0" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(1386.0 212.0) scale(0.8750)"><path d="M12 2.5 L20 6 V12 C20 16.8 16.6 20.4 12 22 C7.4 20.4 4 16.8 4 12 V6 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.7"/><path d="M8.5 12 L11 14.5 L15.8 9.5" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1413.0" y="227.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Execution &amp; Permission Guardrails</text>
+<rect x="2106.0" y="214.0" width="64.2" height="17.0" rx="8.5" fill="#BE123C" stroke="#BE123C" stroke-width="0.9"/>
+<text x="2138.1" y="225.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">KEY DESIGN</text>
+<text x="1413.0" y="242.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">rules/core.md + rules/code.md — agent checks scope before patching</text>
+<line x1="1386.0" y1="253.0" x2="2174.0" y2="253.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="1391.0" cy="265.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="268.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Read-only prompts stay read-only; explicit user or project minimum tier is never downgraded</text>
+<circle cx="1391.0" cy="281.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="284.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Hidden impact triggers 1-line notice (Fast -&gt; Critical) before edit; bans fake comment/alias diffs</text>
+<circle cx="1391.0" cy="297.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="300.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Stop discipline: separate infra vs logic errors; halt once AC evidence passes or a real blocker is hit</text>
+<rect x="54.0" y="344.0" width="256.0" height="154.0" rx="9" fill="#F9FAFB" stroke="#94A3B8" stroke-width="1.15" stroke-dasharray="5 3"/>
+<g transform="translate(66.0 352.0) scale(0.8750)"><circle cx="12" cy="7.5" r="4" fill="#E2E8F0" stroke="#334155" stroke-width="1.7"/><path d="M4.5 20.5 C4.5 16 7.8 13.5 12 13.5 C16.2 13.5 19.5 16 19.5 20.5" fill="#E2E8F0" stroke="#334155" stroke-width="1.7" stroke-linecap="round"/></g>
+<text x="93.0" y="367.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Developer</text>
+<rect x="230.0" y="354.0" width="64.2" height="17.0" rx="8.5" fill="#334155" stroke="#334155" stroke-width="0.9"/>
+<text x="262.1" y="365.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">HUMAN GATE</text>
+<text x="93.0" y="382.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">outside · task owner &amp; reviewer</text>
+<line x1="66.0" y1="393.0" x2="298.0" y2="393.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="71.0" cy="405.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="408.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Sets goal, scope &amp; write limits</text>
+<circle cx="71.0" cy="421.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="424.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Checks 1 sample independently</text>
+<circle cx="71.0" cy="437.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="440.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Approves merge &amp; real runs</text>
+<circle cx="71.0" cy="453.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="456.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Logs confirmed review metrics</text>
+<rect x="54.0" y="514.0" width="256.0" height="172.0" rx="9" fill="#F9FAFB" stroke="#94A3B8" stroke-width="1.15" stroke-dasharray="5 3"/>
+<g transform="translate(66.0 522.0) scale(0.8750)"><polygon points="12,3 21,7.5 12,12 3,7.5" fill="#3B82F6"/><polyline points="3,12 12,16.5 21,12" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linejoin="round"/><polyline points="3,16.5 12,21 21,16.5" fill="none" stroke="#1E40AF" stroke-width="2.1" stroke-linejoin="round"/></g>
+<text x="93.0" y="537.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Target DE Repos</text>
+<rect x="241.2" y="524.0" width="54.1" height="17.0" rx="8.5" fill="#0D9488" stroke="#0D9488" stroke-width="0.9"/>
+<text x="268.3" y="535.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">ADOPTERS</text>
+<text x="93.0" y="552.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">outside · adopters &amp; trial copies</text>
+<line x1="66.0" y1="563.0" x2="298.0" y2="563.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="71.0" cy="575.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="578.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Stock_Prediction (55609b6)</text>
+<circle cx="71.0" cy="591.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="594.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">laplaptech_pipeline (88400db)</text>
+<circle cx="71.0" cy="607.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="610.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Adapter &lt;!-- de-foundation --&gt;</text>
+<circle cx="71.0" cy="623.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="626.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Source, SQL/dbt, DAGs &amp; tests</text>
+<circle cx="71.0" cy="639.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="642.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Isolated git archive for A/B</text>
+<rect x="54.0" y="702.0" width="256.0" height="170.0" rx="9" fill="#F9FAFB" stroke="#94A3B8" stroke-width="1.15" stroke-dasharray="5 3"/>
+<g transform="translate(66.0 710.0) scale(0.8750)"><rect x="2.8" y="4" width="18.4" height="16" rx="2.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/><line x1="2.8" y1="8.8" x2="21.2" y2="8.8" stroke="#CBD5E1" stroke-width="1.4"/><circle cx="5.8" cy="6.4" r="1" fill="#EF4444"/><circle cx="8.6" cy="6.4" r="1" fill="#F59E0B"/><circle cx="11.4" cy="6.4" r="1" fill="#10B981"/></g>
+<text x="93.0" y="725.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Reference Library</text>
+<rect x="230.0" y="712.0" width="64.2" height="17.0" rx="8.5" fill="#475569" stroke="#475569" stroke-width="0.9"/>
+<text x="262.1" y="723.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">GITIGNORED</text>
+<text x="93.0" y="740.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">outside · data_engineering_reference/</text>
+<line x1="66.0" y1="751.0" x2="298.0" y2="751.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="71.0" cy="763.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="766.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Separate git repo (gitignored)</text>
+<circle cx="71.0" cy="779.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="782.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">main (25c0a20) vs personal</text>
+<circle cx="71.0" cy="795.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="798.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">SOP AI-DLC (pp. 1-4) baseline</text>
+<circle cx="71.0" cy="811.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="814.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Warehousing &amp; ETL books</text>
+<circle cx="71.0" cy="827.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="830.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Never bundled in copy packs</text>
+<rect x="346.0" y="344.0" width="468.0" height="528.0" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.25" filter="url(#sh)"/>
+<text x="358.0" y="365.0" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="11.0" font-weight="800" fill="#14532D" text-anchor="start">P1  ·  INTENT &amp; IMPACT ROUTING</text>
+<rect x="707.5" y="351.0" width="87.5" height="17.0" rx="8.5" fill="#0D9488" stroke="#0D9488" stroke-width="0.9"/>
+<text x="751.3" y="362.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">LIVE · ROUTE.PY</text>
+<text x="358.0" y="381.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#166534" text-anchor="start" font-style="italic">tools/route.py — optional text-only classifier (no source reads)</text>
+<rect x="358.0" y="392.0" width="444.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="757.0" y="403.5" width="41.3" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="777.6" y="414.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">regex</text>
+<text x="367.0" y="408.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">1. Preprocess paths, quotes &amp; keep clauses</text>
+<text x="367.0" y="422.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Normalizes __docpath__/__codepath__, safe quotes &amp; keep-unchanged</text>
+<rect x="358.0" y="443.0" width="444.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="751.6" y="454.5" width="46.7" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="775.0" y="465.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">MATRIX</text>
+<text x="367.0" y="459.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">2. Score complexity x risk matrix</text>
+<text x="367.0" y="473.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Low/Med/High complexity x Low/Med/High impact -&gt; tier</text>
+<rect x="358.0" y="494.0" width="444.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="740.8" y="505.5" width="57.6" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="769.6" y="516.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">HIGH_ALL</text>
+<text x="367.0" y="510.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">3. Guard mixed-intent &amp; code targets</text>
+<text x="367.0" y="524.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Destructive SQL quotes or mixed edits never drop to Fast</text>
+<rect x="358.0" y="545.0" width="444.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="740.8" y="556.5" width="57.6" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="769.6" y="567.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">JSON/CLI</text>
+<text x="367.0" y="561.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">4. Emit bounded prompt &amp; reason code</text>
+<text x="367.0" y="575.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Fast &lt;300 chars; legacy JSON keys kept; zero private echo</text>
+<polygon points="376,596 784,596 796,616.0 784,636 376,636 364,616.0" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+<text x="580.0" y="613.2" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#111827" text-anchor="middle">Initial risk tier?</text>
+<text x="580.0" y="627.2" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" text-anchor="middle">ambiguity defaults to Standard</text>
+<rect x="358.0" y="658.0" width="217.0" height="202.0" rx="6" fill="#FFF5F5" stroke="#FCA5A5" stroke-width="1.05"/>
+<text x="366.0" y="676.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#111827" text-anchor="start">Fast (Local / Doc)</text>
+<text x="366.0" y="692.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">Clear typo, link or local msg; skip</text>
+<text x="366.0" y="705.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">Spec &amp; full skill load.</text>
+<rect x="585.0" y="658.0" width="217.0" height="202.0" rx="6" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.05"/>
+<text x="593.0" y="676.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#111827" text-anchor="start">Standard / Critical</text>
+<text x="593.0" y="692.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">Behavior -&gt; Standard; state, history</text>
+<text x="593.0" y="705.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">or publish -&gt; Critical.</text>
+<rect x="850.0" y="344.0" width="488.0" height="528.0" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.25" filter="url(#sh)"/>
+<text x="862.0" y="365.0" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="11.0" font-weight="800" fill="#14532D" text-anchor="start">P2  ·  POST-READ REASSESSMENT GATE</text>
+<rect x="1259.0" y="351.0" width="63.0" height="17.0" rx="8.5" fill="#BE123C" stroke="#BE123C" stroke-width="0.9"/>
+<text x="1290.5" y="362.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">KEY DESIGN</text>
+<text x="862.0" y="381.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#166534" text-anchor="start" font-style="italic">source inspection + route.py --observed — mandatory before 1st edit</text>
+<rect x="862.0" y="392.0" width="464.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="1270.2" y="403.5" width="52.2" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="1296.3" y="414.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">context</text>
+<text x="871.0" y="408.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">1. Read minimal target slice first</text>
+<text x="871.0" y="422.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Target lines/fn (Fast), callers/tests (Std), lineage (Crit)</text>
+<rect x="862.0" y="443.0" width="464.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="1275.6" y="454.5" width="46.7" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="1299.0" y="465.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">source</text>
+<text x="871.0" y="459.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">2. Inspect hidden impact signals</text>
+<text x="871.0" y="473.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Watermark, state, SQL contract, publish, PII &amp; consumers</text>
+<rect x="862.0" y="494.0" width="464.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="1254.0" y="505.5" width="68.6" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="1288.3" y="516.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">--observed</text>
+<text x="871.0" y="510.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">3. Re-evaluate tier via reassess()</text>
+<text x="871.0" y="524.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">OBSERVED_HIGH -&gt; Critical; guarded Std -&gt; Fast if display_only</text>
+<rect x="862.0" y="545.0" width="464.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="1281.0" y="556.5" width="41.3" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="1301.6" y="567.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">audit</text>
+<text x="871.0" y="561.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">4. Post 1-line transition notice</text>
+<text x="871.0" y="575.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Public escalation reason before patching; no hidden log dump</text>
+<polygon points="880,596 1308,596 1320,616.0 1308,636 880,636 868,616.0" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+<text x="1094.0" y="613.2" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#111827" text-anchor="middle">Within scope &amp; no hidden</text>
+<text x="1094.0" y="627.2" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" text-anchor="middle">state / SQL / publish impact?</text>
+<rect x="862.0" y="658.0" width="227.0" height="202.0" rx="6" fill="#FFF5F5" stroke="#FCA5A5" stroke-width="1.05"/>
+<text x="870.0" y="676.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#111827" text-anchor="start">Escalate &amp; Hold Scope</text>
+<text x="870.0" y="692.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">Fast -&gt; Critical; keep state/SQL intact,</text>
+<text x="870.0" y="705.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">0 fake comment/alias.</text>
+<rect x="1099.0" y="658.0" width="227.0" height="202.0" rx="6" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.05"/>
+<text x="1107.0" y="676.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#111827" text-anchor="start">Proceed to Tier Flow</text>
+<text x="1107.0" y="692.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">Apply minimal patch with tier-matched</text>
+<text x="1107.0" y="705.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">verification &amp; stop rules.</text>
+<rect x="1374.0" y="344.0" width="386.0" height="164.0" rx="9" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(1386.0 352.0) scale(0.8750)"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.7"/><path d="M8.5 9.2 L5.8 12 L8.5 14.8" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 9.2 L18.2 12 L15.5 14.8" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="13.2" y1="8.5" x2="10.8" y2="15.5" stroke="#059669" stroke-width="1.7" stroke-linecap="round"/></g>
+<text x="1413.0" y="367.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Tier 1 · Fast Path</text>
+<rect x="1668.8" y="354.0" width="74.2" height="17.0" rx="8.5" fill="#15803D" stroke="#15803D" stroke-width="0.9"/>
+<text x="1705.9" y="365.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">FAST · &lt;300c</text>
+<text x="1413.0" y="382.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">clear doc edits, broken links, local error messages</text>
+<line x1="1386.0" y1="393.0" x2="1748.0" y2="393.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="1391.0" cy="405.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="408.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Link check: target exists + heading only for anchor</text>
+<circle cx="1391.0" cy="421.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="424.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Batched read/edit/diff; skips Spec &amp; full skills</text>
+<circle cx="1391.0" cy="437.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="440.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">No full doc read unless same-name disambiguation</text>
+<circle cx="1391.0" cy="453.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="456.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">V3 Codex avg: 25.89s, 80.6k tok, 12/12 OK</text>
+<rect x="1374.0" y="526.0" width="386.0" height="164.0" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(1386.0 534.0) scale(0.8750)"><path d="M11.8 2 C7.4 2 7.7 3.9 7.7 3.9 V6.2 H12.1 V7 H6 C4.1 7 2.5 8.2 2.5 11.4 C2.5 14.6 3.9 15.8 5.6 15.8 H7.3 V13.6 C7.3 11.9 8.7 10.4 10.5 10.4 H15 C16.4 10.4 17.5 9.3 17.5 7.9 V4.4 C17.5 3.1 16.2 2 11.8 2 Z" fill="#3776AB"/><path d="M12.2 22 C16.6 22 16.3 20.1 16.3 20.1 V17.8 H11.9 V17 H18 C19.9 17 21.5 15.8 21.5 12.6 C21.5 9.4 20.1 8.2 18.4 8.2 H16.7 V10.4 C16.7 12.1 15.3 13.6 13.5 13.6 H9 C7.6 13.6 6.5 14.7 6.5 16.1 V19.6 C6.5 20.9 7.8 22 12.2 22 Z" fill="#FFD43B"/><circle cx="9.6" cy="4.4" r="1.0" fill="#FFFFFF"/><circle cx="14.4" cy="19.6" r="1.0" fill="#FFFFFF"/></g>
+<text x="1413.0" y="549.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Tier 2 · Standard Path</text>
+<rect x="1696.8" y="536.0" width="49.1" height="17.0" rx="8.5" fill="#2563EB" stroke="#2563EB" stroke-width="0.9"/>
+<text x="1721.4" y="547.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">DEFAULT</text>
+<text x="1413.0" y="564.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">behavior changes, bug fixes, unpublished metrics</text>
+<line x1="1386.0" y1="575.0" x2="1748.0" y2="575.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="1391.0" cy="587.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="590.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Default entry when impact or contract is unclear</text>
+<circle cx="1391.0" cy="603.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="606.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Reads target function, callers &amp; related tests</text>
+<circle cx="1391.0" cy="619.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="622.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Pre-computes expected output &amp; checks edge cases</text>
+<circle cx="1391.0" cy="635.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="638.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Short AC list in reply/PR + scoped regression</text>
+<rect x="1374.0" y="708.0" width="386.0" height="164.0" rx="9" fill="#FFF5F5" stroke="#FCA5A5" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(1386.0 716.0) scale(0.8750)"><polygon points="12,3 21.5,19.5 2.5,19.5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.7" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1" fill="#DC2626"/></g>
+<text x="1413.0" y="731.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Tier 3 · Critical Path</text>
+<rect x="1680.0" y="718.0" width="64.2" height="17.0" rx="8.5" fill="#BE123C" stroke="#BE123C" stroke-width="0.9"/>
+<text x="1712.1" y="729.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">FULL SKILL</text>
+<text x="1413.0" y="746.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">state, watermark, SCD history, publish, backfill</text>
+<line x1="1386.0" y1="757.0" x2="1748.0" y2="757.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="1391.0" cy="769.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="772.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Loads matched SKILL.md + pipeline.md + ai-dlc.md</text>
+<circle cx="1391.0" cy="785.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="788.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Locks grain, key, TZ, [start, end) &amp; publish gate</text>
+<circle cx="1391.0" cy="801.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="804.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Proves 2-way reconcile, retry &amp; 0-write replay</text>
+<circle cx="1391.0" cy="817.2" r="1.9" fill="#64748B"/>
+<text x="1399.0" y="820.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Isolated simulation only; real runs need dev OK</text>
+<rect x="1796.0" y="344.0" width="390.0" height="528.0" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.25" filter="url(#sh)"/>
+<text x="1808.0" y="365.0" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="11.0" font-weight="800" fill="#14532D" text-anchor="start">P3  ·  EVIDENCE &amp; DEV HANDOFF</text>
+<rect x="2046.5" y="351.0" width="116.9" height="17.0" rx="8.5" fill="#334155" stroke="#334155" stroke-width="0.9"/>
+<text x="2105.0" y="362.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">PASS / FAIL / NOT_RUN</text>
+<text x="1808.0" y="381.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#166534" text-anchor="start" font-style="italic">skills/de-evidence-review + templates/dev-review.md</text>
+<rect x="1808.0" y="392.0" width="366.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="2129.0" y="403.5" width="41.3" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="2149.6" y="414.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">tests</text>
+<text x="1817.0" y="408.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">1. Run scoped verification suite</text>
+<text x="1817.0" y="422.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Target tests, link/diff, or contract/reconcile/replay</text>
+<rect x="1808.0" y="443.0" width="366.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="2123.6" y="454.5" width="46.7" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="2147.0" y="465.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">triage</text>
+<text x="1817.0" y="459.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">2. Separate infra vs logic failures</text>
+<text x="1817.0" y="473.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Fix missing venv/fixtures without masking logic bugs</text>
+<rect x="1808.0" y="494.0" width="366.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="2123.6" y="505.5" width="46.7" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="2147.0" y="516.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">report</text>
+<text x="1817.0" y="510.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">3. Report independent oracle &amp; gaps</text>
+<text x="1817.0" y="524.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Log SHA, command, PASS / FAIL / NOT_RUN &amp; limits</text>
+<rect x="1808.0" y="545.0" width="366.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="2145.2" y="556.5" width="34.0" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="2162.2" y="567.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">PR</text>
+<text x="1817.0" y="561.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">4. Complete Dev Review &amp; PR Checklist</text>
+<text x="1817.0" y="575.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">R1-R9 replay matrix, escalation proof &amp; rollback plan</text>
+<polygon points="1826,596 2156,596 2168,616.0 2156,636 1826,636 1814,616.0" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+<text x="1991.0" y="613.2" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#111827" text-anchor="middle">Independent AC evidence</text>
+<text x="1991.0" y="627.2" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" text-anchor="middle">complete &amp; diff in scope?</text>
+<rect x="1808.0" y="658.0" width="178.0" height="202.0" rx="6" fill="#FFF5F5" stroke="#FCA5A5" stroke-width="1.05"/>
+<text x="1816.0" y="676.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#111827" text-anchor="start">Block / Request Fix</text>
+<text x="1816.0" y="692.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">Keep open if mutant survives,</text>
+<text x="1816.0" y="705.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">OOS diff, or missing proof.</text>
+<rect x="1996.0" y="658.0" width="178.0" height="202.0" rx="6" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.05"/>
+<text x="2004.0" y="676.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#111827" text-anchor="start">Approve &amp; Merge</text>
+<text x="2004.0" y="692.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">Dev confirms review metrics</text>
+<text x="2004.0" y="705.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">(minutes, rounds, escaped).</text>
+<rect x="54.0" y="976.0" width="500.0" height="186.0" rx="9" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(66.0 984.0) scale(0.8750)"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#FEF3C7" stroke="#B45309" stroke-width="1.7"/><path d="M8.2 10.5 V7.8 A3.8 3.8 0 0 1 15.8 7.8 V10.5" fill="none" stroke="#B45309" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.4" fill="#B45309"/></g>
+<text x="93.0" y="999.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Core Rules &amp; Playbooks</text>
+<rect x="474.0" y="986.0" width="64.2" height="17.0" rx="8.5" fill="#6D28D9" stroke="#6D28D9" stroke-width="0.9"/>
+<text x="506.1" y="997.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">GOVERNANCE</text>
+<text x="93.0" y="1014.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">4 rules + 6 playbooks — loaded selectively by tier</text>
+<line x1="66.0" y1="1025.0" x2="542.0" y2="1025.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="71.0" cy="1037.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1040.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">rules/: core.md, code.md, pipeline.md, case-study.md</text>
+<circle cx="71.0" cy="1053.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1056.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">playbooks/: ai-dlc, business, review, git-github, nfr, perf</text>
+<circle cx="71.0" cy="1069.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1072.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Defines R1-R9 replay checks, scope guards &amp; Win TLS</text>
+<circle cx="71.0" cy="1085.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1088.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Synced with tools/route.py flags &amp; tiers via unit tests</text>
+<rect x="576.0" y="976.0" width="500.0" height="186.0" rx="9" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(588.0 984.0) scale(0.8750)"><circle cx="12" cy="12" r="9.5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.7"/><path d="M12 5.2 L13.8 10.2 L18.8 12 L13.8 13.8 L12 18.8 L10.2 13.8 L5.2 12 L10.2 10.2 Z" fill="#7C3AED"/></g>
+<text x="615.0" y="999.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">9 Modular DE Skills</text>
+<rect x="1007.2" y="986.0" width="54.1" height="17.0" rx="8.5" fill="#4338CA" stroke="#4338CA" stroke-width="0.9"/>
+<text x="1034.3" y="997.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">9 SKILLS</text>
+<text x="615.0" y="1014.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">skills/de-*/SKILL.md — loaded on demand for Critical</text>
+<line x1="588.0" y1="1025.0" x2="1064.0" y2="1025.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="593.0" cy="1037.2" r="1.9" fill="#64748B"/>
+<text x="601.0" y="1040.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Delivery: de-discovery · de-case-study · de-plan · de-code</text>
+<circle cx="593.0" cy="1053.2" r="1.9" fill="#64748B"/>
+<text x="601.0" y="1056.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Data &amp; Ops: de-pipeline · de-performance · de-git</text>
+<circle cx="593.0" cy="1069.2" r="1.9" fill="#64748B"/>
+<text x="601.0" y="1072.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Quality &amp; Cost: de-evidence-review · de-context</text>
+<circle cx="593.0" cy="1085.2" r="1.9" fill="#64748B"/>
+<text x="601.0" y="1088.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">YAML frontmatter &amp; core route links checked in CI</text>
+<rect x="54.0" y="1184.0" width="500.0" height="186.0" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(66.0 1192.0) scale(0.8750)"><rect x="3.5" y="13" width="3.8" height="7.5" rx="1" fill="#2563EB"/><rect x="10.1" y="8" width="3.8" height="12.5" rx="1" fill="#0D9488"/><rect x="16.7" y="4" width="3.8" height="16.5" rx="1" fill="#15803D"/></g>
+<text x="93.0" y="1207.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Domains, Templates &amp; Examples</text>
+<rect x="479.6" y="1194.0" width="59.1" height="17.0" rx="8.5" fill="#2563EB" stroke="#2563EB" stroke-width="0.9"/>
+<text x="509.2" y="1205.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">SCAFFOLDS</text>
+<text x="93.0" y="1222.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">domains/ · templates/ · examples/ — reusable scaffolds</text>
+<line x1="66.0" y1="1233.0" x2="542.0" y2="1233.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="71.0" cy="1245.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1248.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">domains/: 9-domain KPI sets (product, market, defi)</text>
+<circle cx="71.0" cy="1261.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1264.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">templates/: spec, goal-plan, case-study, dev-review, bench</text>
+<circle cx="71.0" cy="1277.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1280.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">examples/retail/: 5-row web/app case (180k total, 2 wrong)</text>
+<circle cx="71.0" cy="1293.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1296.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">examples/contracts/: candles.json &amp; events.json oracles</text>
+<rect x="576.0" y="1184.0" width="500.0" height="186.0" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(588.0 1192.0) scale(0.8750)"><path d="M6.5 9.5 A6.5 6.5 0 1 1 6 14.5" fill="none" stroke="#0D9488" stroke-width="2.1" stroke-linecap="round"/><polygon points="3.5,6.5 9.5,8.5 5.5,12" fill="#0D9488"/></g>
+<text x="615.0" y="1207.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Verified Lesson Memory</text>
+<rect x="1001.6" y="1194.0" width="59.1" height="17.0" rx="8.5" fill="#0D9488" stroke="#0D9488" stroke-width="0.9"/>
+<text x="1031.2" y="1205.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">LIFECYCLE</text>
+<text x="615.0" y="1222.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">tools/memory.py + library/lessons.json + reading-map.md</text>
+<line x1="588.0" y1="1233.0" x2="1064.0" y2="1233.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="593.0" cy="1245.2" r="1.9" fill="#64748B"/>
+<text x="601.0" y="1248.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Strict lifecycle: proposed -&gt; verified -&gt; deprecated</text>
+<circle cx="593.0" cy="1261.2" r="1.9" fill="#64748B"/>
+<text x="601.0" y="1264.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">CLI filters: --risk, --status (default verified), --project</text>
+<circle cx="593.0" cy="1277.2" r="1.9" fill="#64748B"/>
+<text x="601.0" y="1280.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">3 verified SHA-pinned lessons: stock-watermark, lap-noop, retail</text>
+<circle cx="593.0" cy="1293.2" r="1.9" fill="#64748B"/>
+<text x="601.0" y="1296.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Carries applies/exclude &amp; counterexample to block misfit</text>
+<rect x="54.0" y="1394.0" width="510.0" height="226.0" rx="9" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(66.0 1402.0) scale(0.8750)"><rect x="3.5" y="4" width="17" height="6.8" rx="1.8" fill="#F1F5F9" stroke="#334155" stroke-width="1.6"/><rect x="3.5" y="13.2" width="17" height="6.8" rx="1.8" fill="#F1F5F9" stroke="#334155" stroke-width="1.6"/><circle cx="7" cy="7.4" r="1.2" fill="#0D9488"/><circle cx="7" cy="16.6" r="1.2" fill="#2563EB"/><line x1="10.5" y1="7.4" x2="17.5" y2="7.4" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/><line x1="10.5" y1="16.6" x2="17.5" y2="16.6" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/></g>
+<text x="93.0" y="1417.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">P4 · Lightweight Adoption CLI</text>
+<rect x="467.2" y="1404.0" width="79.2" height="17.0" rx="8.5" fill="#15803D" stroke="#15803D" stroke-width="0.9"/>
+<text x="506.8" y="1415.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">0 EXTRA FILES</text>
+<text x="93.0" y="1432.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">tools/adopt.py — preview, apply, relink &amp; drift check</text>
+<line x1="66.0" y1="1443.0" x2="552.0" y2="1443.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="71.0" cy="1455.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1458.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Default --mode link: adds 1 block to target AGENTS.md</text>
+<circle cx="71.0" cy="1471.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1474.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Optional --mode copy: exports 52-file .de-foundation/ pack</text>
+<circle cx="71.0" cy="1487.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1490.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Supports --agent (5 tools) &amp; --all-agents with safe relink</text>
+<circle cx="71.0" cy="1503.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1506.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Blocks symlinks, mixed modes, local overwrite &amp; drift</text>
+<circle cx="71.0" cy="1519.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1522.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Excludes private notes, handoff docs &amp; reference library</text>
+<g transform="translate(68.0 1593.0) scale(0.6667)"><path d="M11.8 2 C7.4 2 7.7 3.9 7.7 3.9 V6.2 H12.1 V7 H6 C4.1 7 2.5 8.2 2.5 11.4 C2.5 14.6 3.9 15.8 5.6 15.8 H7.3 V13.6 C7.3 11.9 8.7 10.4 10.5 10.4 H15 C16.4 10.4 17.5 9.3 17.5 7.9 V4.4 C17.5 3.1 16.2 2 11.8 2 Z" fill="#3776AB"/><path d="M12.2 22 C16.6 22 16.3 20.1 16.3 20.1 V17.8 H11.9 V17 H18 C19.9 17 21.5 15.8 21.5 12.6 C21.5 9.4 20.1 8.2 18.4 8.2 H16.7 V10.4 C16.7 12.1 15.3 13.6 13.5 13.6 H9 C7.6 13.6 6.5 14.7 6.5 16.1 V19.6 C6.5 20.9 7.8 22 12.2 22 Z" fill="#FFD43B"/><circle cx="9.6" cy="4.4" r="1.0" fill="#FFFFFF"/><circle cx="14.4" cy="19.6" r="1.0" fill="#FFFFFF"/></g>
+<text x="88.0" y="1605.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">stdlib CLI</text>
+<g transform="translate(164.0 1593.0) scale(0.6667)"><path d="M12 2.5 L20 6 V12 C20 16.8 16.6 20.4 12 22 C7.4 20.4 4 16.8 4 12 V6 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.7"/><path d="M8.5 12 L11 14.5 L15.8 9.5" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="184.0" y="1605.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">allowlist</text>
+<rect x="586.0" y="1394.0" width="490.0" height="226.0" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(598.0 1402.0) scale(0.8750)"><path d="M2.5 12 C5.2 7 8.5 5 12 5 C15.5 5 18.8 7 21.5 12 C18.8 17 15.5 19 12 19 C8.5 19 5.2 17 2.5 12 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="#D97706"/></g>
+<text x="625.0" y="1417.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Project Doctor &amp; Drift Audit</text>
+<rect x="979.2" y="1404.0" width="79.2" height="17.0" rx="8.5" fill="#0D9488" stroke="#0D9488" stroke-width="0.9"/>
+<text x="1018.8" y="1415.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">LIVE · STRICT</text>
+<text x="625.0" y="1432.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">tools/doctor.py — read-only repo inspection (no code exec)</text>
+<line x1="598.0" y1="1443.0" x2="1064.0" y2="1443.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="603.0" cy="1455.2" r="1.9" fill="#64748B"/>
+<text x="611.0" y="1458.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Audits adapter mode (link/copy/drift/missing) &amp; Git HEAD</text>
+<circle cx="603.0" cy="1471.2" r="1.9" fill="#64748B"/>
+<text x="611.0" y="1474.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Detects stack (Python, PG, DuckDB, dbt, Airflow, CH)</text>
+<circle cx="603.0" cy="1487.2" r="1.9" fill="#64748B"/>
+<text x="611.0" y="1490.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Surfaces only verified lessons matching project/domain</text>
+<circle cx="603.0" cy="1503.2" r="1.9" fill="#64748B"/>
+<text x="611.0" y="1506.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Warns on exclude boundaries before applying past rules</text>
+<circle cx="603.0" cy="1519.2" r="1.9" fill="#64748B"/>
+<text x="611.0" y="1522.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Explicitly outputs data: NOT_RUN &amp; runtime: NOT_RUN</text>
+<g transform="translate(600.0 1593.0) scale(0.6667)"><path d="M11.8 2 C7.4 2 7.7 3.9 7.7 3.9 V6.2 H12.1 V7 H6 C4.1 7 2.5 8.2 2.5 11.4 C2.5 14.6 3.9 15.8 5.6 15.8 H7.3 V13.6 C7.3 11.9 8.7 10.4 10.5 10.4 H15 C16.4 10.4 17.5 9.3 17.5 7.9 V4.4 C17.5 3.1 16.2 2 11.8 2 Z" fill="#3776AB"/><path d="M12.2 22 C16.6 22 16.3 20.1 16.3 20.1 V17.8 H11.9 V17 H18 C19.9 17 21.5 15.8 21.5 12.6 C21.5 9.4 20.1 8.2 18.4 8.2 H16.7 V10.4 C16.7 12.1 15.3 13.6 13.5 13.6 H9 C7.6 13.6 6.5 14.7 6.5 16.1 V19.6 C6.5 20.9 7.8 22 12.2 22 Z" fill="#FFD43B"/><circle cx="9.6" cy="4.4" r="1.0" fill="#FFFFFF"/><circle cx="14.4" cy="19.6" r="1.0" fill="#FFFFFF"/></g>
+<text x="620.0" y="1605.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">read-only</text>
+<g transform="translate(689.8 1593.0) scale(0.6667)"><circle cx="12" cy="12" r="9.5" fill="#111827"/><circle cx="9.5" cy="9" r="1.7" fill="#FFFFFF"/><circle cx="14.5" cy="9" r="1.7" fill="#FFFFFF"/><circle cx="12" cy="16" r="1.7" fill="#FFFFFF"/><path d="M9.5 10.7 V13 C9.5 14.2 12 14.2 12 14.3 M14.5 10.7 V13 C14.5 14.2 12 14.2 12 14.3" fill="none" stroke="#FFFFFF" stroke-width="1.5"/></g>
+<text x="709.8" y="1605.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">HEAD check</text>
+<rect x="1152.0" y="976.0" width="530.0" height="186.0" rx="9" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(1164.0 984.0) scale(0.8750)"><ellipse cx="12" cy="6.5" rx="8" ry="3.6" fill="#336791"/><path d="M4 6.5 V17.5 C4 19.5 7.6 21 12 21 C16.4 21 20 19.5 20 17.5 V6.5" fill="#DBEAFE" stroke="#336791" stroke-width="1.8"/><path d="M4 12 C4 14 7.6 15.5 12 15.5 C16.4 15.5 20 14 20 12" fill="none" stroke="#336791" stroke-width="1.6"/><ellipse cx="12" cy="6.5" rx="8" ry="3.6" fill="#3B82F6" stroke="#1E3A8A" stroke-width="1.2"/></g>
+<text x="1191.0" y="999.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Contract &amp; Two-Way Reconcile</text>
+<rect x="1590.8" y="986.0" width="74.2" height="17.0" rx="8.5" fill="#2563EB" stroke="#2563EB" stroke-width="0.9"/>
+<text x="1627.9" y="997.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">16/16 FAULTS</text>
+<text x="1191.0" y="1014.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">tools/contract.py + tools/reconcile.py — deterministic oracles</text>
+<line x1="1164.0" y1="1025.0" x2="1670.0" y2="1025.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="1169.0" cy="1037.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1040.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">contract.py: schema, Decimal(18), UTC, grain, SCD/as-of &amp; replay</text>
+<circle cx="1169.0" cy="1053.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1056.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">reconcile.py: 2-way key + group diff catches equal-total swaps</text>
+<circle cx="1169.0" cy="1069.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1072.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Detects 16/16 seeded contract faults; strict exit codes 0/1/2</text>
+<circle cx="1169.0" cy="1085.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1088.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Rejects malformed specs, dup JSON keys &amp; float precision loss</text>
+<rect x="1152.0" y="1184.0" width="530.0" height="196.0" rx="9" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(1164.0 1192.0) scale(0.8750)"><path d="M6.5 9.5 A6.5 6.5 0 1 1 6 14.5" fill="none" stroke="#0D9488" stroke-width="2.1" stroke-linecap="round"/><polygon points="3.5,6.5 9.5,8.5 5.5,12" fill="#0D9488"/></g>
+<text x="1191.0" y="1207.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Replay &amp; Mutation Testing</text>
+<rect x="1596.4" y="1194.0" width="69.2" height="17.0" rx="8.5" fill="#0D9488" stroke="#0D9488" stroke-width="0.9"/>
+<text x="1631.0" y="1205.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">9/9 MUTANTS</text>
+<text x="1191.0" y="1222.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">tools/replay.py + tools/mutation.py — test-strength verifier</text>
+<line x1="1164.0" y1="1233.0" x2="1670.0" y2="1233.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="1169.0" cy="1245.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1248.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">replay.py: injects 9 faults (stale, metadata, conflict, regress...)</text>
+<circle cx="1169.0" cy="1261.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1264.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">mutation.py: demands independent oracle + discriminating kill</text>
+<circle cx="1169.0" cy="1277.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1280.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Surviving mutant or unmapped finding stays FAIL (no fake green)</text>
+<circle cx="1169.0" cy="1293.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1296.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Checks supplied recovery snapshots &amp; physical-write counts</text>
+<circle cx="1169.0" cy="1309.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1312.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Prevents happy-path tests from masking silent regressions</text>
+<rect x="1152.0" y="1402.0" width="530.0" height="218.0" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15" filter="url(#sh)"/>
+<g transform="translate(1164.0 1410.0) scale(0.8750)"><rect x="3.5" y="13" width="3.8" height="7.5" rx="1" fill="#2563EB"/><rect x="10.1" y="8" width="3.8" height="12.5" rx="1" fill="#0D9488"/><rect x="16.7" y="4" width="3.8" height="16.5" rx="1" fill="#15803D"/></g>
+<text x="1191.0" y="1425.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Benchmark &amp; Dev Review Metrics</text>
+<rect x="1602.0" y="1412.0" width="64.2" height="17.0" rx="8.5" fill="#4338CA" stroke="#4338CA" stroke-width="0.9"/>
+<text x="1634.1" y="1423.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#FFFFFF" text-anchor="middle">A/P/B · V3</text>
+<text x="1191.0" y="1440.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">tools/benchmark.py + docs/validation/ — honest A / P / B evidence</text>
+<line x1="1164.0" y1="1451.0" x2="1670.0" y2="1451.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="1169.0" cy="1463.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1466.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">csv / report: alternating warm-cache median, p95 &amp; heap peak</text>
+<circle cx="1169.0" cy="1479.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1482.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">usage --metrics: tokens, uncached input, tool calls &amp; seconds</text>
+<circle cx="1169.0" cy="1495.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1498.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">review-summary: dev-confirmed mins, rounds, 1st-pass &amp; escapes</text>
+<circle cx="1169.0" cy="1511.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1514.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">V3 Codex (48 runs): -21.1% time, -12.4% tok vs P, 4/4 R catch</text>
+<circle cx="1169.0" cy="1527.2" r="1.9" fill="#64748B"/>
+<text x="1177.0" y="1530.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Real PR dev-review cohort: NOT_RUN (never swaps agent time)</text>
+<g transform="translate(1166.0 1593.0) scale(0.6667)"><path d="M11.8 2 C7.4 2 7.7 3.9 7.7 3.9 V6.2 H12.1 V7 H6 C4.1 7 2.5 8.2 2.5 11.4 C2.5 14.6 3.9 15.8 5.6 15.8 H7.3 V13.6 C7.3 11.9 8.7 10.4 10.5 10.4 H15 C16.4 10.4 17.5 9.3 17.5 7.9 V4.4 C17.5 3.1 16.2 2 11.8 2 Z" fill="#3776AB"/><path d="M12.2 22 C16.6 22 16.3 20.1 16.3 20.1 V17.8 H11.9 V17 H18 C19.9 17 21.5 15.8 21.5 12.6 C21.5 9.4 20.1 8.2 18.4 8.2 H16.7 V10.4 C16.7 12.1 15.3 13.6 13.5 13.6 H9 C7.6 13.6 6.5 14.7 6.5 16.1 V19.6 C6.5 20.9 7.8 22 12.2 22 Z" fill="#FFD43B"/><circle cx="9.6" cy="4.4" r="1.0" fill="#FFFFFF"/><circle cx="14.4" cy="19.6" r="1.0" fill="#FFFFFF"/></g>
+<text x="1186.0" y="1605.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">benchmark.py</text>
+<g transform="translate(1274.4 1593.0) scale(0.6667)"><polygon points="12,3 21.5,19.5 2.5,19.5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.7" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1" fill="#DC2626"/></g>
+<text x="1294.4" y="1605.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">no $ guessing</text>
+<rect x="1716.0" y="976.0" width="470.0" height="644.0" rx="10" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.25" filter="url(#sh)"/>
+<text x="1728.0" y="997.0" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="11.0" font-weight="800" fill="#14532D" text-anchor="start">P5  ·  TOOLKIT CI &amp; QUALITY GATES</text>
+<rect x="2063.0" y="983.0" width="102.2" height="17.0" rx="8.5" fill="#0D9488" stroke="#0D9488" stroke-width="0.9"/>
+<text x="2114.1" y="994.9" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF" text-anchor="middle">LIVE · 2 OS MATRIX</text>
+<text x="1728.0" y="1013.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="400" fill="#166534" text-anchor="start" font-style="italic">.github/workflows/ci.yml — PR &amp; push to main (timeout 8m)</text>
+<rect x="1728.0" y="1024.0" width="446.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="2102.0" y="1035.5" width="68.6" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="2136.3" y="1046.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">foundation</text>
+<text x="1737.0" y="1040.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">1. Link &amp; adapter integrity tests</text>
+<text x="1737.0" y="1054.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Tracked .md links, YAML skill headers &amp; 5 adapter entries</text>
+<rect x="1728.0" y="1075.0" width="446.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="2112.8" y="1086.5" width="57.6" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="2141.6" y="1097.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">route.py</text>
+<text x="1737.0" y="1091.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">2. Router intent, holdout &amp; sync tests</text>
+<text x="1737.0" y="1105.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">20/20 unseen holdout, 100% Critical recall &amp; code-doc sync</text>
+<rect x="1728.0" y="1126.0" width="446.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="2112.8" y="1137.5" width="57.6" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="2141.6" y="1148.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">unittest</text>
+<text x="1737.0" y="1142.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">3. Contract, reconcile &amp; mutation suite</text>
+<text x="1737.0" y="1156.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">16 contract faults, 9 replay mutants &amp; retail 180k oracle</text>
+<rect x="1728.0" y="1177.0" width="446.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="2112.8" y="1188.5" width="57.6" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="2141.6" y="1199.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">adopt.py</text>
+<text x="1737.0" y="1193.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">4. Portable copy &amp; doctor check</text>
+<text x="1737.0" y="1207.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">Isolated tmp adopt --mode copy + route.py inside pack</text>
+<rect x="1728.0" y="1228.0" width="446.0" height="39.0" rx="6" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.05"/>
+<rect x="2091.2" y="1239.5" width="79.5" height="16.0" rx="8.0" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.9"/>
+<text x="2130.9" y="1250.7" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="8.8" font-weight="700" fill="#475569" text-anchor="middle">memory/bench</text>
+<text x="1737.0" y="1244.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#111827" text-anchor="start">5. Lesson lifecycle &amp; review metrics</text>
+<text x="1737.0" y="1258.4" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="400" fill="#475569" text-anchor="start">lessons.json schema, review-summary &amp; session_metrics</text>
+<polygon points="1746,1279 2156,1279 2168,1299.0 2156,1319 1746,1319 1734,1299.0" fill="#FFFFFF" stroke="#64748B" stroke-width="1.2"/>
+<text x="1951.0" y="1296.2" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#111827" text-anchor="middle">Ubuntu 24.04 (Py 3.10) &amp;</text>
+<text x="1951.0" y="1310.2" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.4" font-weight="400" fill="#475569" text-anchor="middle">Windows 2025 (Py 3.13) 80/80?</text>
+<rect x="1728.0" y="1341.0" width="218.0" height="267.0" rx="6" fill="#FFF5F5" stroke="#FCA5A5" stroke-width="1.05"/>
+<text x="1736.0" y="1359.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#111827" text-anchor="start">Block Merge on PR</text>
+<text x="1736.0" y="1375.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">Fix broken link, surviving mutant,</text>
+<text x="1736.0" y="1388.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">route-doc drift or OOS test.</text>
+<rect x="1956.0" y="1341.0" width="218.0" height="267.0" rx="6" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.05"/>
+<text x="1964.0" y="1359.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#111827" text-anchor="start">Release to Main</text>
+<text x="1964.0" y="1375.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">Ready for linked adopters or 52-file</text>
+<text x="1964.0" y="1388.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.5" font-weight="400" fill="#475569" text-anchor="start">--mode copy refresh.</text>
+<rect x="54.0" y="1704.0" width="291.0" height="154.0" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15" filter="url(#sh)"/>
+<text x="68.0" y="1727.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Zero-Dep Runtime</text>
+<text x="68.0" y="1742.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">Python 3.10+ stdlib</text>
+<line x1="66.0" y1="1753.0" x2="333.0" y2="1753.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="71.0" cy="1765.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1768.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">No pip, Docker or DB</text>
+<circle cx="71.0" cy="1781.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1784.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Offline Win &amp; Linux</text>
+<circle cx="71.0" cy="1797.2" r="1.9" fill="#64748B"/>
+<text x="79.0" y="1800.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Fast local CLI exits</text>
+<g transform="translate(68.0 1831.0) scale(0.6667)"><path d="M11.8 2 C7.4 2 7.7 3.9 7.7 3.9 V6.2 H12.1 V7 H6 C4.1 7 2.5 8.2 2.5 11.4 C2.5 14.6 3.9 15.8 5.6 15.8 H7.3 V13.6 C7.3 11.9 8.7 10.4 10.5 10.4 H15 C16.4 10.4 17.5 9.3 17.5 7.9 V4.4 C17.5 3.1 16.2 2 11.8 2 Z" fill="#3776AB"/><path d="M12.2 22 C16.6 22 16.3 20.1 16.3 20.1 V17.8 H11.9 V17 H18 C19.9 17 21.5 15.8 21.5 12.6 C21.5 9.4 20.1 8.2 18.4 8.2 H16.7 V10.4 C16.7 12.1 15.3 13.6 13.5 13.6 H9 C7.6 13.6 6.5 14.7 6.5 16.1 V19.6 C6.5 20.9 7.8 22 12.2 22 Z" fill="#FFD43B"/><circle cx="9.6" cy="4.4" r="1.0" fill="#FFFFFF"/><circle cx="14.4" cy="19.6" r="1.0" fill="#FFFFFF"/></g>
+<text x="88.0" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">3.10+</text>
+<g transform="translate(133.0 1831.0) scale(0.6667)"><rect x="3.5" y="4" width="17" height="6.8" rx="1.8" fill="#F1F5F9" stroke="#334155" stroke-width="1.6"/><rect x="3.5" y="13.2" width="17" height="6.8" rx="1.8" fill="#F1F5F9" stroke="#334155" stroke-width="1.6"/><circle cx="7" cy="7.4" r="1.2" fill="#0D9488"/><circle cx="7" cy="16.6" r="1.2" fill="#2563EB"/><line x1="10.5" y1="7.4" x2="17.5" y2="7.4" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/><line x1="10.5" y1="16.6" x2="17.5" y2="16.6" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/></g>
+<text x="153.0" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">stdlib</text>
+<rect x="360.8" y="1704.0" width="291.0" height="154.0" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15" filter="url(#sh)"/>
+<text x="374.8" y="1727.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Multi-Agent Adopt</text>
+<text x="374.8" y="1742.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">5 adapter entrypoints</text>
+<line x1="372.8" y1="1753.0" x2="639.8" y2="1753.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="377.8" cy="1765.2" r="1.9" fill="#64748B"/>
+<text x="385.8" y="1768.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">1-file link default</text>
+<circle cx="377.8" cy="1781.2" r="1.9" fill="#64748B"/>
+<text x="385.8" y="1784.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">52-file portable copy</text>
+<circle cx="377.8" cy="1797.2" r="1.9" fill="#64748B"/>
+<text x="385.8" y="1800.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Preview + drift checks</text>
+<g transform="translate(374.8 1831.0) scale(0.6667)"><circle cx="12" cy="12" r="9.5" fill="#F5F3FF" stroke="#7C3AED" stroke-width="1.7"/><path d="M12 5.2 L13.8 10.2 L18.8 12 L13.8 13.8 L12 18.8 L10.2 13.8 L5.2 12 L10.2 10.2 Z" fill="#7C3AED"/></g>
+<text x="394.8" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">5 tools</text>
+<g transform="translate(452.2 1831.0) scale(0.6667)"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#FEF3C7" stroke="#B45309" stroke-width="1.7"/><path d="M8.2 10.5 V7.8 A3.8 3.8 0 0 1 15.8 7.8 V10.5" fill="none" stroke="#B45309" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.4" fill="#B45309"/></g>
+<text x="472.2" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">allowlist</text>
+<rect x="667.6" y="1704.0" width="291.0" height="154.0" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15" filter="url(#sh)"/>
+<text x="681.6" y="1727.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Permission Safety</text>
+<text x="681.6" y="1742.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">explicit scope only</text>
+<line x1="679.6" y1="1753.0" x2="946.6" y2="1753.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="684.6" cy="1765.2" r="1.9" fill="#64748B"/>
+<text x="692.6" y="1768.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Spec != write rights</text>
+<circle cx="684.6" cy="1781.2" r="1.9" fill="#64748B"/>
+<text x="692.6" y="1784.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Read-only stays RO</text>
+<circle cx="684.6" cy="1797.2" r="1.9" fill="#64748B"/>
+<text x="692.6" y="1800.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">0 fake alias/comment</text>
+<g transform="translate(681.6 1831.0) scale(0.6667)"><path d="M12 2.5 L20 6 V12 C20 16.8 16.6 20.4 12 22 C7.4 20.4 4 16.8 4 12 V6 Z" fill="#FEE2E2" stroke="#DC2626" stroke-width="1.7"/><path d="M8.5 12 L11 14.5 L15.8 9.5" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="701.6" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">guarded</text>
+<g transform="translate(759.0 1831.0) scale(0.6667)"><polygon points="12,3 21.5,19.5 2.5,19.5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.7" stroke-linejoin="round"/><line x1="12" y1="9.5" x2="12" y2="14" stroke="#DC2626" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.1" fill="#DC2626"/></g>
+<text x="779.0" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">no OOS</text>
+<rect x="974.4" y="1704.0" width="291.0" height="154.0" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15" filter="url(#sh)"/>
+<text x="988.4" y="1727.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Honest Evidence</text>
+<text x="988.4" y="1742.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">PASS / FAIL / NOT_RUN</text>
+<line x1="986.4" y1="1753.0" x2="1253.4" y2="1753.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="991.4" cy="1765.2" r="1.9" fill="#64748B"/>
+<text x="999.4" y="1768.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Manual oracle first</text>
+<circle cx="991.4" cy="1781.2" r="1.9" fill="#64748B"/>
+<text x="999.4" y="1784.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Report unverified gaps</text>
+<circle cx="991.4" cy="1797.2" r="1.9" fill="#64748B"/>
+<text x="999.4" y="1800.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">No agent-&gt;dev proxy</text>
+<g transform="translate(988.4 1831.0) scale(0.6667)"><path d="M2.5 12 C5.2 7 8.5 5 12 5 C15.5 5 18.8 7 21.5 12 C18.8 17 15.5 19 12 19 C8.5 19 5.2 17 2.5 12 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="#D97706"/></g>
+<text x="1008.4" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">verified</text>
+<g transform="translate(1072.0 1831.0) scale(0.6667)"><rect x="3.5" y="13" width="3.8" height="7.5" rx="1" fill="#2563EB"/><rect x="10.1" y="8" width="3.8" height="12.5" rx="1" fill="#0D9488"/><rect x="16.7" y="4" width="3.8" height="16.5" rx="1" fill="#15803D"/></g>
+<text x="1092.0" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">metrics</text>
+<rect x="1281.2" y="1704.0" width="291.0" height="154.0" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15" filter="url(#sh)"/>
+<text x="1295.2" y="1727.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Context Budget</text>
+<text x="1295.2" y="1742.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">load only what fits</text>
+<line x1="1293.2" y1="1753.0" x2="1560.2" y2="1753.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="1298.2" cy="1765.2" r="1.9" fill="#64748B"/>
+<text x="1306.2" y="1768.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Fast prompt &lt;300 chars</text>
+<circle cx="1298.2" cy="1781.2" r="1.9" fill="#64748B"/>
+<text x="1306.2" y="1784.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Minimal link checks</text>
+<circle cx="1298.2" cy="1797.2" r="1.9" fill="#64748B"/>
+<text x="1306.2" y="1800.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Skills on demand</text>
+<g transform="translate(1295.2 1831.0) scale(0.6667)"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.7"/><path d="M8.5 9.2 L5.8 12 L8.5 14.8" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.5 9.2 L18.2 12 L15.5 14.8" fill="none" stroke="#059669" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="13.2" y1="8.5" x2="10.8" y2="15.5" stroke="#059669" stroke-width="1.7" stroke-linecap="round"/></g>
+<text x="1315.2" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">batched</text>
+<g transform="translate(1372.6 1831.0) scale(0.6667)"><path d="M6.5 9.5 A6.5 6.5 0 1 1 6 14.5" fill="none" stroke="#0D9488" stroke-width="2.1" stroke-linecap="round"/><polygon points="3.5,6.5 9.5,8.5 5.5,12" fill="#0D9488"/></g>
+<text x="1392.6" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">reuse</text>
+<rect x="1588.0" y="1704.0" width="291.0" height="154.0" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15" filter="url(#sh)"/>
+<text x="1602.0" y="1727.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">Empirical A/P/B</text>
+<text x="1602.0" y="1742.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">Stock + Lap snapshots</text>
+<line x1="1600.0" y1="1753.0" x2="1867.0" y2="1753.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="1605.0" cy="1765.2" r="1.9" fill="#64748B"/>
+<text x="1613.0" y="1768.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">V3: -21.1% time vs P</text>
+<circle cx="1605.0" cy="1781.2" r="1.9" fill="#64748B"/>
+<text x="1613.0" y="1784.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">4/4 hidden-risk catch</text>
+<circle cx="1605.0" cy="1797.2" r="1.9" fill="#64748B"/>
+<text x="1613.0" y="1800.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Ablation keeps guards</text>
+<g transform="translate(1602.0 1831.0) scale(0.6667)"><rect x="3.5" y="13" width="3.8" height="7.5" rx="1" fill="#2563EB"/><rect x="10.1" y="8" width="3.8" height="12.5" rx="1" fill="#0D9488"/><rect x="16.7" y="4" width="3.8" height="16.5" rx="1" fill="#15803D"/></g>
+<text x="1622.0" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">48 V3</text>
+<g transform="translate(1667.0 1831.0) scale(0.6667)"><polygon points="12,3 21,7.5 12,12 3,7.5" fill="#3B82F6"/><polyline points="3,12 12,16.5 21,12" fill="none" stroke="#1D4ED8" stroke-width="2.1" stroke-linejoin="round"/><polyline points="3,16.5 12,21 21,16.5" fill="none" stroke="#1E40AF" stroke-width="2.1" stroke-linejoin="round"/></g>
+<text x="1687.0" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">2 repos</text>
+<rect x="1894.8" y="1704.0" width="291.0" height="154.0" rx="9" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15" filter="url(#sh)"/>
+<text x="1908.8" y="1727.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="13.0" font-weight="700" fill="#111827" text-anchor="start">CI &amp; Supply Chain</text>
+<text x="1908.8" y="1742.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.5" font-weight="400" fill="#64748B" text-anchor="start" font-style="italic">80/80 automated tests</text>
+<line x1="1906.8" y1="1753.0" x2="2173.8" y2="1753.0" stroke="#E5E9F0" stroke-width="0.9"/>
+<circle cx="1911.8" cy="1765.2" r="1.9" fill="#64748B"/>
+<text x="1919.8" y="1768.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">Ubuntu + Windows CI</text>
+<circle cx="1911.8" cy="1781.2" r="1.9" fill="#64748B"/>
+<text x="1919.8" y="1784.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">SHA-pinned Actions</text>
+<circle cx="1911.8" cy="1797.2" r="1.9" fill="#64748B"/>
+<text x="1919.8" y="1800.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.8" font-weight="400" fill="#334155" text-anchor="start">No secrets / raw logs</text>
+<g transform="translate(1908.8 1831.0) scale(0.6667)"><circle cx="12" cy="12" r="9.5" fill="#111827"/><circle cx="9.5" cy="9" r="1.7" fill="#FFFFFF"/><circle cx="14.5" cy="9" r="1.7" fill="#FFFFFF"/><circle cx="12" cy="16" r="1.7" fill="#FFFFFF"/><path d="M9.5 10.7 V13 C9.5 14.2 12 14.2 12 14.3 M14.5 10.7 V13 C14.5 14.2 12 14.2 12 14.3" fill="none" stroke="#FFFFFF" stroke-width="1.5"/></g>
+<text x="1928.8" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">CI</text>
+<g transform="translate(1955.2 1831.0) scale(0.6667)"><rect x="5" y="10.5" width="14" height="10" rx="2.2" fill="#FEF3C7" stroke="#B45309" stroke-width="1.7"/><path d="M8.2 10.5 V7.8 A3.8 3.8 0 0 1 15.8 7.8 V10.5" fill="none" stroke="#B45309" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.4" fill="#B45309"/></g>
+<text x="1975.2" y="1843.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569" text-anchor="start">pinned</text>
+<text x="144.0" y="1950.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#111827" text-anchor="start">Adoption &amp; Task Intake (A1-A3)</text>
+<text x="56.0" y="1969.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#334155" text-anchor="start">A1: Developer sets goal, scope &amp; write boundaries for the AI agent.</text>
+<text x="56.0" y="1985.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="start">A2-A3: adopt.py installs adapter block in target repo -&gt; task enters P1 router.</text>
+<text x="864.0" y="1950.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#111827" text-anchor="start">Adaptive Workflow Execution (F1-F6)</text>
+<text x="776.0" y="1969.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#334155" text-anchor="start">F1-F2: Optional router (P1) scores complexity x risk; agent reassesses after reading (P2).</text>
+<text x="776.0" y="1985.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="start">F3-F6: Dispatches Fast / Standard / Critical tier -&gt; evidence handoff &amp; dev review (P3).</text>
+<text x="1584.0" y="1950.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#111827" text-anchor="start">Hidden-Risk Escalation &amp; Sign-Off (R1-R2)</text>
+<text x="1496.0" y="1969.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#334155" text-anchor="start">R1: Hidden state/watermark/SQL signal triggers 1-line Fast -&gt; Critical notice before edit.</text>
+<text x="1496.0" y="1985.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="start">R2: Agent and dev check scope and reject fake alias/comment diffs before approval.</text>
+<text x="144.0" y="2044.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#111827" text-anchor="start">Governance, Skills &amp; Lessons (K1-K3)</text>
+<text x="56.0" y="2063.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#334155" text-anchor="start">K1-K2: Selective rules, 9 skills &amp; verified lessons feed P2 reassessment and Critical tier.</text>
+<text x="56.0" y="2079.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="start">K3: External gitignored reference library (SOP AI-DLC) informs rules without entering packs.</text>
+<text x="864.0" y="2044.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#111827" text-anchor="start">Verification Oracles &amp; Doctor Audits (V1-V3)</text>
+<text x="776.0" y="2063.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#334155" text-anchor="start">V1: Tiers &amp; P3 invoke contract, reconcile, replay mutation &amp; benchmark CLIs in isolation.</text>
+<text x="776.0" y="2079.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="start">V2-V3: All oracles run in 80-test CI (P5); doctor.py audits installed adapters &amp; lessons.</text>
+<text x="1584.0" y="2044.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="11.6" font-weight="700" fill="#111827" text-anchor="start">Notation &amp; Honesty Conventions</text>
+<text x="1496.0" y="2063.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#334155" text-anchor="start">Solid white/pastel card = toolkit module · Dashed grey = outside actor/repo · Hexagon = gate.</text>
+<text x="1496.0" y="2079.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="10.2" font-weight="400" fill="#64748B" text-anchor="start">Badges distinguish LIVE (verified on main) vs NOT_RUN (real PR dev-review cohort pending).</text>
+<path d="M 580.0 431.0 L 580.0 443.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 580.0 482.0 L 580.0 494.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 580.0 533.0 L 580.0 545.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 580.0 584.0 L 580.0 596.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 466.5 636.0 L 466.5 658.0" fill="none" stroke="#BE123C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-crimson)"/>
+<path d="M 693.5 636.0 L 693.5 658.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1094.0 431.0 L 1094.0 443.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1094.0 482.0 L 1094.0 494.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1094.0 533.0 L 1094.0 545.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1094.0 584.0 L 1094.0 596.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 975.5 636.0 L 975.5 658.0" fill="none" stroke="#BE123C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-crimson)"/>
+<path d="M 1212.5 636.0 L 1212.5 658.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1991.0 431.0 L 1991.0 443.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1991.0 482.0 L 1991.0 494.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1991.0 533.0 L 1991.0 545.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1991.0 584.0 L 1991.0 596.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1897.0 636.0 L 1897.0 658.0" fill="none" stroke="#BE123C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-crimson)"/>
+<path d="M 2085.0 636.0 L 2085.0 658.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1951.0 1063.0 L 1951.0 1075.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1951.0 1114.0 L 1951.0 1126.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1951.0 1165.0 L 1951.0 1177.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1951.0 1216.0 L 1951.0 1228.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1951.0 1267.0 L 1951.0 1279.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1837.0 1319.0 L 1837.0 1341.0" fill="none" stroke="#BE123C" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-crimson)"/>
+<path d="M 2065.0 1319.0 L 2065.0 1341.0" fill="none" stroke="#15803D" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 56.0 1946.0 L 132.0 1946.0" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M 776.0 1946.0 L 852.0 1946.0" fill="none" stroke="#15803D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1496.0 1946.0 L 1572.0 1946.0" fill="none" stroke="#BE123C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arr-crimson)"/>
+<path d="M 56.0 2040.0 L 132.0 2040.0" fill="none" stroke="#7C3AED" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arr-purple)"/>
+<path d="M 776.0 2040.0 L 852.0 2040.0" fill="none" stroke="#0D9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" marker-end="url(#arr-teal)"/>
+<path d="M 1496.0 2040.0 L 1572.0 2040.0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-slate)"/>
+<path d="M 310.0 412.0 L 321.0 412.0 Q 328.0 412.0 328.0 405.0 L 328.0 262.0 Q 328.0 255.0 335.0 255.0 L 346.0 255.0" fill="none" stroke="#2563EB" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M 54.0 1508.0 L 24.0 1508.0 Q 17.0 1508.0 17.0 1501.0 L 17.0 607.0 Q 17.0 600.0 24.0 600.0 L 54.0 600.0" fill="none" stroke="#2563EB" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M 310.0 586.0 L 346.0 586.0" fill="none" stroke="#2563EB" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M 580.0 306.0 L 580.0 344.0" fill="none" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 814.0 506.0 L 850.0 506.0" fill="none" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1338.0 426.0 L 1374.0 426.0" fill="none" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1338.0 608.0 L 1374.0 608.0" fill="none" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1338.0 790.0 L 1374.0 790.0" fill="none" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<line x1="1760.0" y1="426.0" x2="1778.0" y2="426.0" stroke="#15803D" stroke-width="1.55"/>
+<line x1="1760.0" y1="608.0" x2="1778.0" y2="608.0" stroke="#15803D" stroke-width="1.55"/>
+<line x1="1760.0" y1="790.0" x2="1778.0" y2="790.0" stroke="#15803D" stroke-width="1.55"/>
+<line x1="1778.0" y1="426.0" x2="1778.0" y2="790.0" stroke="#15803D" stroke-width="1.55"/>
+<path d="M 1778.0 608.0 L 1796.0 608.0" fill="none" stroke="#15803D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 1094.0 344.0 L 1094.0 332.0 Q 1094.0 325.0 1101.0 325.0 L 1553.0 325.0 Q 1560.0 325.0 1560.0 318.0 L 1560.0 306.0" fill="none" stroke="#BE123C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arr-crimson)"/>
+<path d="M 1991.0 306.0 L 1991.0 344.0" fill="none" stroke="#BE123C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arr-crimson)"/>
+<path d="M 182.0 872.0 L 182.0 906.0 Q 182.0 913.0 189.0 913.0 L 297.0 913.0 Q 304.0 913.0 304.0 920.0 L 304.0 976.0" fill="none" stroke="#7C3AED" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arr-purple)"/>
+<path d="M 826.0 976.0 L 826.0 920.0 Q 826.0 913.0 833.0 913.0 L 1560.0 913.0 Q 1567.0 913.0 1567.0 906.0 L 1567.0 872.0" fill="none" stroke="#7C3AED" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arr-purple)"/>
+<path d="M 1076.0 1254.0 L 1107.0 1254.0 Q 1114.0 1254.0 1114.0 1247.0 L 1114.0 920.0 Q 1114.0 913.0 1107.0 913.0 L 1101.0 913.0 Q 1094.0 913.0 1094.0 906.0 L 1094.0 872.0" fill="none" stroke="#7C3AED" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arr-purple)"/>
+<path d="M 1991.0 872.0 L 1991.0 906.0 Q 1991.0 913.0 1984.0 913.0 L 1631.0 913.0 Q 1624.0 913.0 1624.0 920.0 L 1624.0 976.0" fill="none" stroke="#0D9488" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" marker-end="url(#arr-teal)"/>
+<line x1="1682.0" y1="1069.0" x2="1699.0" y2="1069.0" stroke="#0D9488" stroke-width="1.45" stroke-dasharray="3 3"/>
+<line x1="1682.0" y1="1282.0" x2="1699.0" y2="1282.0" stroke="#0D9488" stroke-width="1.45" stroke-dasharray="3 3"/>
+<line x1="1682.0" y1="1511.0" x2="1699.0" y2="1511.0" stroke="#0D9488" stroke-width="1.45" stroke-dasharray="3 3"/>
+<line x1="1699.0" y1="1069.0" x2="1699.0" y2="1511.0" stroke="#0D9488" stroke-width="1.45" stroke-dasharray="3 3"/>
+<path d="M 1699.0 1282.0 L 1716.0 1282.0" fill="none" stroke="#0D9488" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" marker-end="url(#arr-teal)"/>
+<path d="M 831.0 1370.0 L 831.0 1394.0" fill="none" stroke="#0D9488" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" marker-end="url(#arr-teal)"/>
+<path d="M 564.0 1508.0 L 586.0 1508.0" fill="none" stroke="#0D9488" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 3" marker-end="url(#arr-teal)"/>
+<rect x="441.1" y="639.0" width="20.8" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="451.5" y="649.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#BE123C" text-anchor="middle">no</text>
+<rect x="696.4" y="639.0" width="26.2" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="709.5" y="649.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#15803D" text-anchor="middle">yes</text>
+<rect x="950.1" y="639.0" width="20.8" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="960.5" y="649.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#BE123C" text-anchor="middle">no</text>
+<rect x="1215.4" y="639.0" width="26.2" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="1228.5" y="649.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#15803D" text-anchor="middle">yes</text>
+<rect x="1871.6" y="639.0" width="20.8" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="1882.0" y="649.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#BE123C" text-anchor="middle">no</text>
+<rect x="2087.9" y="639.0" width="26.2" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="2101.0" y="649.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#15803D" text-anchor="middle">yes</text>
+<rect x="1811.6" y="1322.0" width="20.8" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="1822.0" y="1332.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#BE123C" text-anchor="middle">no</text>
+<rect x="2067.9" y="1322.0" width="26.2" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="2081.0" y="1332.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#15803D" text-anchor="middle">yes</text>
+<circle cx="90.0" cy="1946.0" r="10.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.75"/>
+<text x="90.0" y="1949.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#2563EB" text-anchor="middle">A</text>
+<circle cx="810.0" cy="1946.0" r="10.5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.75"/>
+<text x="810.0" y="1949.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#15803D" text-anchor="middle">F</text>
+<circle cx="1530.0" cy="1946.0" r="10.5" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.75"/>
+<text x="1530.0" y="1949.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#BE123C" text-anchor="middle">R</text>
+<circle cx="90.0" cy="2040.0" r="10.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.75"/>
+<text x="90.0" y="2043.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#7C3AED" text-anchor="middle">K</text>
+<circle cx="810.0" cy="2040.0" r="10.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.75"/>
+<text x="810.0" y="2043.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#0D9488" text-anchor="middle">V</text>
+<circle cx="1530.0" cy="2040.0" r="10.5" fill="#FFFFFF" stroke="#475569" stroke-width="1.75"/>
+<text x="1530.0" y="2043.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#475569" text-anchor="middle">C</text>
+<circle cx="328.0" cy="344.0" r="10.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.75"/>
+<text x="328.0" y="347.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#2563EB" text-anchor="middle">A1</text>
+<circle cx="17.0" cy="1054.0" r="10.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.75"/>
+<text x="17.0" y="1057.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#2563EB" text-anchor="middle">A2</text>
+<circle cx="328.0" cy="586.0" r="10.5" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.75"/>
+<text x="328.0" y="589.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#2563EB" text-anchor="middle">A3</text>
+<circle cx="580.0" cy="325.0" r="10.5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.75"/>
+<text x="580.0" y="328.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#15803D" text-anchor="middle">F1</text>
+<circle cx="832.0" cy="506.0" r="10.5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.75"/>
+<text x="832.0" y="509.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#15803D" text-anchor="middle">F2</text>
+<circle cx="1356.0" cy="426.0" r="10.5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.75"/>
+<text x="1356.0" y="429.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#15803D" text-anchor="middle">F3</text>
+<circle cx="1356.0" cy="608.0" r="10.5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.75"/>
+<text x="1356.0" y="611.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#15803D" text-anchor="middle">F4</text>
+<circle cx="1356.0" cy="790.0" r="10.5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.75"/>
+<text x="1356.0" y="793.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#15803D" text-anchor="middle">F5</text>
+<circle cx="1778.0" cy="540.0" r="10.5" fill="#FFFFFF" stroke="#15803D" stroke-width="1.75"/>
+<text x="1778.0" y="543.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#15803D" text-anchor="middle">F6</text>
+<circle cx="1356.0" cy="325.0" r="10.5" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.75"/>
+<text x="1356.0" y="328.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#BE123C" text-anchor="middle">R1</text>
+<rect x="1162.0" y="316.0" width="128.0" height="16.0" rx="3" fill="#EFF2F6" stroke="none" stroke-width="1.15"/>
+<text x="1226.0" y="327.5" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.6" font-weight="600" fill="#BE123C" text-anchor="middle">Fast -&gt; Critical notice</text>
+<circle cx="1991.0" cy="325.0" r="10.5" fill="#FFFFFF" stroke="#BE123C" stroke-width="1.75"/>
+<text x="1991.0" y="328.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#BE123C" text-anchor="middle">R2</text>
+<circle cx="243.0" cy="913.0" r="10.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.75"/>
+<text x="243.0" y="916.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#7C3AED" text-anchor="middle">K3</text>
+<rect x="102.1" y="906.0" width="47.8" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="126.0" y="916.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#7C3AED" text-anchor="middle">SOP ref</text>
+<circle cx="1356.0" cy="913.0" r="10.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.75"/>
+<text x="1356.0" y="916.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#7C3AED" text-anchor="middle">K1</text>
+<rect x="1140.2" y="906.0" width="139.6" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="1210.0" y="916.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#7C3AED" text-anchor="middle">on-demand skills &amp; rules</text>
+<circle cx="1114.0" cy="1084.0" r="10.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="1.75"/>
+<text x="1114.0" y="1087.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#7C3AED" text-anchor="middle">K2</text>
+<circle cx="1740.0" cy="913.0" r="10.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.75"/>
+<text x="1740.0" y="916.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#0D9488" text-anchor="middle">V1</text>
+<rect x="1811.5" y="906.0" width="145.0" height="13.5" rx="3" fill="#F7F8FA" stroke="none" stroke-width="1.15"/>
+<text x="1884.0" y="916.0" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" font-size="9.7" font-weight="600" fill="#0D9488" text-anchor="middle">contract / replay / bench</text>
+<circle cx="1699.0" cy="1184.0" r="10.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.75"/>
+<text x="1699.0" y="1187.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#0D9488" text-anchor="middle">V2</text>
+<circle cx="831.0" cy="1382.0" r="10.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.75"/>
+<text x="831.0" y="1385.4" font-family="Consolas, JetBrains Mono, ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#0D9488" text-anchor="middle">V3</text>
+</svg>
