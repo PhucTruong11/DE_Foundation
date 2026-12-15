@@ -1,4 +1,5 @@
 """Check the instructions an agent can actually follow in both delivery modes."""
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -6,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from tools import adopt
+from tools import adopt, route
 
 
 ROOT = adopt.ROOT
@@ -41,6 +42,27 @@ class FoundationTests(unittest.TestCase):
         paths = subprocess.check_output(["git", "ls-files", "-z", "*.md"], cwd=ROOT)
         self.assertTrue(paths)
         self.check_links(ROOT, (ROOT / p for p in paths.decode().split("\0") if p))
+
+    def test_router_documentation(self):
+        guide = (ROOT / "tools/README.md").read_text(encoding="utf-8")
+        core = (ROOT / "rules/core.md").read_text(encoding="utf-8")
+        help_text = subprocess.check_output(
+            [sys.executable, "tools/route.py", "--help"], cwd=ROOT, encoding="utf-8",
+            env={**os.environ, "PYTHONUTF8": "1"},
+        )
+        for flag in ("--topic", "--kind", "--mode", "--observed", "--json"):
+            self.assertIn(flag, help_text)
+            self.assertIn(flag, guide)
+        for label, codes in (("fast -> critical", route.OBSERVED_HIGH),
+                             ("fast -> standard", route.OBSERVED_MEDIUM),
+                             ("standard -> fast", route.OBSERVED_LOW)):
+            match = re.search(rf"^\| {label} \| (.+) \|$", guide, re.M)
+            self.assertIsNotNone(match, label)
+            self.assertEqual(set(re.findall(r"`(\w+)`", match[1])), codes)
+        levels = {"low": "Thấp", "medium": "Trung bình", "high": "Cao"}
+        for complexity, title in levels.items():
+            modes = [route.MATRIX[complexity, risk].title() for risk in levels]
+            self.assertIn("| " + " | ".join([title, *modes]) + " |", core)
 
     def test_skill_routes_and_adapter_entrypoints(self):
         routes = (ROOT / "rules/core.md").read_text(encoding="utf-8")
