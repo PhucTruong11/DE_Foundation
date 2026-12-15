@@ -12,3 +12,5 @@ Gắn mã như `[stale]` vào từng phát hiện. Đối chiếu [báo cáo mut
 3. Đọc đường đi từ nguồn đến nơi công bố, kể cả nhánh lỗi và người gọi. Chọn [NFR](../../playbooks/non-functional.md) liên quan. Kiểm tra một phản ví dụ cô lập nếu có thể.
 4. Với pipeline, chọn [phản ví dụ theo rủi ro](../../templates/dev-review.md#checklist-pipeline). Theo một khóa qua nguồn → đích → state. Nếu agent báo replay ghi 0, kiểm cả thay đổi vật lý và số ghi trong DB. Nếu báo nhanh hơn, kiểm riêng lượt đầu, lượt lặp và lô có dữ liệu mới. Ghi rõ giới hạn khi chỉ có log hoặc mock.
 5. Báo lỗi theo mức độ và vị trí, điều kiện tái hiện, tác động, bằng chứng và cách kiểm lại. Tách lỗi cũ, mục chưa chạy và ý kiến tùy chọn. Kết luận riêng cho merge và phát hành. Không tự gửi review lên GitHub.
+
+6. Tách miền được bảo đảm khỏi ca lỗi phải xử lý. Cô lập từng điều kiện bằng cặp đúng/sai. Dùng `check_pair` với dict phẳng và `audit(..., controls=...)` với đối chứng độc lập khi có thể. Nếu chuẩn sai, giữ kết quả gốc, xác minh hợp đồng rồi chấm lại mọi bên trên cùng đầu ra.

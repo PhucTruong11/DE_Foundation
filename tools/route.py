@@ -4,9 +4,33 @@ import argparse
 import json
 import re
 
+RISKS = {
+    "schema": (
+        ("schema drift", "schema evolution", "schema_version", "đổi schema"),
+        "Thử lệch cấu trúc, biên kiểu/precision, version lạ với mọi đường dẫn hợp lệ nếu có. "
+        "Đổi từng điều kiện riêng, kiểm cả dòng tốt và state theo đề.",
+    ),
+    "grain": (
+        ("join", "cardinality", "fanout", "nhân bản", "phép nối"),
+        "Chốt 0/1/n kết quả mỗi khóa. Thử cùng ID khác kỳ, hai thực thể cùng số đo, "
+        "khóa thiếu đối ứng, tỷ lệ lẻ và mẫu 0. Đối soát từng nhóm trước/sau nối.",
+    ),
+    "time": (
+        ("scd", "scd2", "point-in-time", "as-of", "as of", "hiệu lực"),
+        "Tách lúc biết và lúc hiệu lực. Nếu chọn phiên bản thắng, lọc trước, chỉ xét "
+        "xung đột ở bản thắng. Đảo thứ tự cả khi bản cũ mâu thuẫn. Thử hai biên, khoảng trống và vào lại.",
+    ),
+}
+CHECKS = (
+    "[contract] Chỉ code và test trong miền đề cho. Không thêm chính sách cho đầu vào đã bị loại trừ.",
+    "[isolate] Từ mẫu đúng, mỗi ca âm chỉ đổi một điều kiện. Với từng luật, bỏ riêng luật đó "
+    "phải làm assertion đỏ. Dùng bảng ca để phủ nhiều luật.",
+    "[oracle] Tính tay kỳ vọng độc lập, kiểm cả ca đúng và phản ví dụ trên bản chuẩn trước khi chấm.",
+)
 TOPICS = {
     "replay": ("replay", "backfill", "watermark", "upsert", "dedup", "chạy lại", "cdc"),
-    "pipeline": ("ingestion", "dbt", "pipeline", "etl", "bronze"),
+    "pipeline": ("ingestion", "dbt", "pipeline", "etl", "bronze", "đối soát")
+    + tuple(word for words, _ in RISKS.values() for word in words),
     "performance": ("benchmark", "tối ưu", "latency", "hiệu năng"),
     "review": ("review", "kiểm chứng", "duyệt"),
     "discovery": ("kpi", "nghiệp vụ", "insight", "dashboard"),
@@ -49,11 +73,64 @@ def contains(task, words):
     return any(re.search(r"(?<!\w)" + re.escape(word) + r"(?!\w)", task) for word in words)
 
 
-def route(task, topic=None, kind=None):
-    task = task.casefold()
+MODES = ("auto", "fast", "standard", "critical")
+LOCAL = ("typo", "chính tả", "đổi nhãn", "đổi tên biến cục bộ", "thông báo lỗi",
+         "giới hạn mẫu hiển thị", "sửa link", "sửa liên kết", "format sql")
+EDITORIAL = re.compile(
+    r"(?:(?:chỉ |only )?(?:sửa |fix )?(?:typo|chính tả)|sửa (?:link|liên kết))"
+    r"(?: (?:trong |in )?(?:dbt |pipeline )?(?:readme(?:\.md)?|docs|tài liệu)(?: dbt| pipeline)?)?\.?"
+)
+TEXT_CHECK = ("Fast · Sửa đúng chỗ, kiểm tra diff và mở đích nếu sửa liên kết. "
+              "Dừng khi đúng yêu cầu. Nếu ảnh hưởng hành vi, đánh giá lại mức trước khi sửa.")
+HIGH = ("migration", "migrate", "đổi grain", "thay đổi grain", "đổi khóa", "checkpoint",
+        "publish", "công bố", "production", "pii", "ghi đè", "xóa dữ liệu", "phân quyền",
+        "drop table", "truncate", "phân vùng ghi", "đổi lịch", "thanh toán", "thay khóa chính",
+        "ghi dở", "rollback", "breaking change", "delete from", "overwrite", "phục hồi dữ liệu")
+CRITICAL = (
+    "Critical · Đọc skill. Chốt Spec, phạm vi được phép, khóa, mốc thời gian, người đọc và điểm công bố. "
+    "Trên fixture cô lập, đối soát trước/sau theo khóa. Thử lỗi giữa chừng, kiểm state và dữ liệu "
+    "đã công bố, retry rồi replay. Nêu điều kiện dừng, rollback và cách xác minh phục hồi. "
+    "Báo PASS/FAIL/NOT_RUN từng bước. Không tự phát hành."
+)
+FAST = ("Fast · Đọc đúng vị trí và test gần nhất. Chạy test đích, sửa tối thiểu, chạy lại. "
+        "Nếu lỗi còn, đọc lỗi và sửa tiếp. Nếu đổi logic dữ liệu, nâng mức. "
+        "Báo thay đổi và kết quả trong 2 dòng, không chép diff.")
+STANDARD = (
+    "Standard · Gộp đọc đoạn hàm, caller, test và chạy test đỏ trong một lượt khi độc lập. "
+    "[contract] Đúng phạm vi. [oracle] Kỳ vọng tính tay. [isolate] Một lỗi mỗi ca, dùng bảng. "
+    "Gộp patch code và test. Gom chạy lại, hồi quy đích và rà diff, giữ kết quả từng lệnh. "
+    "Nếu lỗi, chỉ đọc phần sai, sửa và chạy lại. Tránh đọc lặp, báo gọn."
+)
+
+
+def choose_mode(task, matches, topic, mode):
+    if mode not in MODES:
+        raise ValueError("Mức kiểm chứng không hợp lệ")
+    if mode == "critical" or topic == "replay" or "replay" in matches or contains(task, HIGH + RISKS["time"][0]):
+        return "critical"
+    if mode == "standard" or topic not in ("code", "pipeline"):
+        return "standard"
+    if EDITORIAL.fullmatch(task):
+        return "fast"
+    if (matches or topic != "code" or re.search(r"[,;+&]", task)
+            or contains(task, ("và", "and", "đồng thời", "đổi logic", "công thức", "thay đổi hành vi"))):
+        return "standard"
+    return "fast" if mode == "fast" or contains(task, LOCAL) else "standard"
+
+
+def route(task, topic=None, kind=None, mode="auto"):
+    task = " ".join(task.casefold().split())
     matches = [name for name, words in TOPICS.items() if contains(task, words)]
     topic = topic or next(iter(matches), "code")
-    hints = ["Theo hợp đồng và quyền của dự án. Chỉ báo PASS khi có bằng chứng."]
+    mode = choose_mode(task, matches, topic, mode)
+    if mode == "critical" and topic == "code" and contains(task, HIGH):
+        topic = "pipeline"
+    hints = []
+    if mode == "standard":
+        if topic in ("pipeline", "code", "performance") and "review" not in matches:
+            hints.append(STANDARD)
+        else:
+            hints.append("Standard · Giữ phạm vi đề. Báo bằng chứng và giới hạn ngắn gọn.")
     if topic == "replay":
         decimal = contains(task, ("decimal", "precision", "nến", "candle", "ohlcv", "thập phân"))
         payload = contains(task, ("json", "payload"))
@@ -69,12 +146,23 @@ def route(task, topic=None, kind=None):
             risks["key"] = "Kiểm định danh, khóa thiếu và nhiều kỳ cùng đối tượng."
         hints += [f"[{k}] {v}" for k, v in risks.items()]
         hints += ["[value] " + " ".join(VALUE[k] for k in kinds or ["generic"])]
+    elif mode == "fast":
+        hints.append(TEXT_CHECK if EDITORIAL.fullmatch(task) else FAST)
     else:
         hints.append(GUIDES[topic])
+    if mode == "critical":
+        hints.insert(0, CRITICAL)
+    if topic in ("pipeline", "review", "discovery", "replay"):
+        risks = [f"[{key}] {hint}" for key, (words, hint) in RISKS.items() if contains(task, words)]
+        if topic != "replay" or risks:
+            if mode == "critical":
+                hints.extend(CHECKS)
+            hints.extend(risks)
     if topic in ("pipeline", "replay") and "performance" in matches:
         hints.append(GUIDES["performance"])
     skill = {"replay": "pipeline", "review": "evidence-review"}.get(topic, topic)
-    return dict(topic=topic, skill=f"skills/de-{skill}/SKILL.md", prompt="\n".join(hints))
+    return dict(topic=topic, skill=f"skills/de-{skill}/SKILL.md", prompt="\n".join(hints),
+                mode=mode, load_skill=mode == "critical")
 
 
 if __name__ == "__main__":
@@ -82,7 +170,8 @@ if __name__ == "__main__":
     parser.add_argument("task")
     parser.add_argument("--topic", choices=TOPICS)
     parser.add_argument("--kind", choices=VALUE)
+    parser.add_argument("--mode", choices=MODES, default="auto")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
-    result = route(args.task, args.topic, args.kind)
+    result = route(args.task, args.topic, args.kind, args.mode)
     print(json.dumps(result, ensure_ascii=False) if args.json else result["prompt"])

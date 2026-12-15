@@ -9,3 +9,5 @@ Chọn [case theo domain](../../domains/README.md) hoặc [khung phỏng vấn](
 2. Ghi nguồn sự kiện, grain, khóa, trạng thái, thời điểm xảy ra và thời điểm hệ thống biết. Nêu cách phát hiện thiếu nguồn và cách đối soát.
 3. Trả về quan sát có căn cứ, giả thuyết thay thế và phép kiểm tra phân biệt. Chỉ gắn nhãn đã xác nhận cho quyết định có căn cứ.
 4. Nếu cần Spec, điền [mẫu](../../templates/spec.md) theo mức rủi ro. Mỗi tiêu chí có input, kết quả tính trước và cách bác bỏ. Ghi rõ người cần chốt điểm còn mở. Không tự đánh dấu phê duyệt.
+
+5. Chốt quan hệ 0/1/n giữa hai phía trước join, kỳ báo cáo và cách giữ khóa không khớp. Không suy chính sách thiếu dữ liệu từ mẫu.

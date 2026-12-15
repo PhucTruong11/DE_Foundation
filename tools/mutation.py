@@ -42,7 +42,21 @@ def invalid(result, ids):
     )
 
 
-def audit(suite_for, reference, mutants, findings=None, *, candidate=None):
+def check_pair(valid, negative, field, in_scope):
+    """Kiểm cặp dict phẳng. in_scope kiểm miền đề cho, kể cả ca lỗi được mô tả."""
+    if valid.keys() != negative.keys() or field not in valid:
+        raise ValueError("Cần cùng cấu trúc và trường được kiểm")
+    if not in_scope(valid) or not in_scope(negative):
+        raise ValueError("Fixture ngoài hợp đồng")
+    changed = {
+        key for key, value in valid.items()
+        if type(value) is not type(negative[key]) or value != negative[key]
+    }
+    if changed != {field}:
+        raise ValueError("Chỉ đổi trường đang kiểm")
+
+
+def audit(suite_for, reference, mutants, findings=None, *, candidate=None, controls=None):
     """suite_for(fn) tạo suite mới mỗi lượt. findings là danh sách chuỗi '[id] tác động'."""
     if not mutants or any(not re.fullmatch(r"[a-z][a-z0-9_-]*", name) for name in mutants):
         raise ValueError("Cần biến thể lỗi có mã hợp lệ")
@@ -50,6 +64,14 @@ def audit(suite_for, reference, mutants, findings=None, *, candidate=None):
         not isinstance(findings, list) or not all(isinstance(f, str) for f in findings)
     ):
         raise ValueError("Cần danh sách phát hiện")
+    if controls is not None:
+        control = run(controls, reference)
+        if invalid(control, control.ids) or control.failures:
+            return dict(status="NOT_RUN", reason="Bản chuẩn không qua đối chứng độc lập")
+        for name, version in mutants.items():
+            probe = run(controls, version)
+            if invalid(probe, control.ids) or not probe.killed:
+                return dict(status="NOT_RUN", reason=f"Chưa chứng minh biến thể {name} bằng assertion")
     base = run(suite_for, reference)
     if invalid(base, base.ids) or base.failures:
         return dict(status="NOT_RUN", reason="Bộ test trên bản chuẩn thiếu, lỗi hoặc skip")

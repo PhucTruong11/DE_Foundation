@@ -4,6 +4,23 @@ from tools import benchmark, contract
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_usage_counts_one_completed_session_once(self):
+        def event(kind, **fields):
+            return dict(type="event_msg", payload=dict(type=kind, **fields))
+
+        usage = dict(input_tokens=100, cached_input_tokens=80, output_tokens=20,
+                     reasoning_output_tokens=10, total_tokens=120)
+        counter = event("token_count", info=dict(total_token_usage=dict(usage, private="secret")))
+        start, end = event("task_started"), event("task_complete")
+        self.assertEqual(benchmark.session_usage([start, counter, counter, end]), usage)
+        for events in ([start, end], [start, counter], [start, counter, end, start, end]):
+            with self.assertRaises(ValueError):
+                benchmark.session_usage(events)
+        for change in (dict(total_tokens=121), dict(cached_input_tokens=101), dict(output_tokens=True)):
+            bad = event("token_count", info=dict(total_token_usage=dict(usage, **change)))
+            with self.assertRaises(ValueError):
+                benchmark.session_usage([start, bad, end])
+
     def setUp(self):
         self.row = dict(
             case="replay",
