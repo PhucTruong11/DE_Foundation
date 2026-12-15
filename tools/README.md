@@ -8,9 +8,49 @@ Tại kho nguồn, `tools/adopt.py` mặc định nối hoặc tạo `AGENTS.md`
 python tools/route.py "review replay nến 1h" --json
 python tools/route.py "backfill event, id trống gây lỗi" --kind json
 python tools/route.py "tối ưu dbt" --topic performance
+python tools/route.py "Sửa thông báo lỗi" --json
+python tools/route.py "Sửa typo README pipeline" --json
+python tools/route.py "Đối soát hai nguồn" --mode standard --json
+python tools/route.py "đổi nhãn watermark" --mode fast --json
 ```
 
 [Router](route.py) nhận mô tả đã lược thông tin riêng. Mặc định in chỉ dẫn ngắn, `--json` trả thêm topic và đường dẫn skill. Kiểm lại kết quả so với chỉ dẫn dự án, dùng `--topic` nếu chọn sai và `--kind` để chọn ca giá trị khi replay. Router dùng từ khóa, không đọc repo hay tự gắn vào phiên agent. Gửi đúng phần cần thiết kèm đề gốc, giữ ràng buộc quyền, mở thêm skill nếu đề chưa rõ.
+
+Mặc định `--mode auto` chọn Fast cho sửa cục bộ rõ ràng, Standard khi chưa đủ thông tin. Có thể yêu cầu `fast`, `standard` hoặc `critical`. Tín hiệu rủi ro cao như watermark, SCD hoặc migration ưu tiên hơn yêu cầu rút gọn. Mức trả về nằm trong `mode`. Gửi `prompt` cùng đề đã lọc. Chỉ ghép nguyên văn `skill` khi `load_skill` là true hoặc khi dự án yêu cầu. Các chỉ dẫn riêng luôn có hiệu lực. Router không thực thi test hay kiểm soát quyền, cần xác minh phạm vi từ code thật.
+
+Với chính tả hoặc liên kết trong README, có thể sửa trực tiếp và kiểm diff cùng đích liên kết. Router nhận diện một số mô tả ngắn như ví dụ trên. Nếu yêu cầu gồm nhiều việc, chọn mức theo phần có tác động lớn nhất. Khi phát hiện thay đổi hành vi, đánh giá lại trước khi sửa tiếp.
+
+## Đo token một phiên
+
+Với một file JSONL Codex đã xác định đúng agent benchmark và được phép đọc, chạy tại máy.
+
+```powershell
+python tools/benchmark.py usage "duong-dan-phien.jsonl"
+```
+
+Lệnh chỉ nhận một phiên có một task hoàn tất. Lấy `total_token_usage` cuối trước `task_complete`, không cộng các bộ đếm tích lũy. Input đã gồm cache, output đã gồm reasoning. Báo riêng input chưa cache bằng input trừ cache. Thiếu dữ liệu, file nhiều task hoặc bộ đếm sai thì lệnh trả lỗi, không thay bằng số ký tự. Chỉ lưu số tổng hợp vào bảng benchmark. Không commit log phiên, prompt riêng, nội dung lệnh hay thông tin xác thực.
+
+## Kiểm phục hồi cho Critical
+
+Dùng khi hợp đồng yêu cầu lỗi trước công bố giữ nguyên bản cũ, retry cho kết quả đã chốt và replay không ghi. Trong fixture riêng, ghi lại dữ liệu và trạng thái trước thao tác, sau lỗi đã xác nhận, sau retry rồi sau replay. Đọc từ đích mỗi lần. Đếm ghi vật lý ở ranh giới công bố. So sánh trên cùng cửa sổ và cùng tập khóa. Ví dụ sau chỉ minh họa API với nhãn giả lập.
+
+```python
+from tools.contract import recovery
+
+evidence = {
+    "before": {"data": "v1", "state": "w1"},
+    "failed": {"data": "v1", "state": "w1"},
+    "expected": {"data": "v2", "state": "w2"},
+    "retried": {"data": "v2", "state": "w2"},
+    "replayed": {"data": "v2", "state": "w2"},
+    "fault_seen": True,
+    "replay_writes": 0,
+}
+assert recovery(evidence)["status"] == "PASS"
+assert recovery(dict(evidence, replay_writes=1))["status"] == "FAIL"
+```
+
+Trong phép thử thật, dùng chuỗi chuẩn hóa hoặc digest gồm khóa, giá trị, phiên bản và state theo khóa. Tính expected độc lập. Thiếu bằng chứng hoặc chưa kích hoạt lỗi cho NOT_RUN. Trường failed trong kết quả liệt kê bước sai, không in payload. Hàm không tự tạo lỗi, ghi, rollback hay xác minh nguồn bằng chứng. Nếu thiết kế cho phép công bố từng phần hoặc replay có ghi hợp lệ, dùng tiêu chí riêng của dự án.
 
 ## Kiểm thử đột biến
 
@@ -130,3 +170,22 @@ python tools/reconcile.py examples/retail/expected.csv examples/retail/wrong.csv
 - Mã `0` là PASS theo khóa và giá trị đã chọn. Mã `1` là FAIL khi thiếu khóa (missing), thừa khóa (extra) hoặc khác giá trị trên khóa chung (changed). Mã `2` là lỗi đầu vào, chưa đủ bằng chứng. Xem `$LASTEXITCODE` ngay sau lệnh trong PowerShell.
 - Không in giá trị khóa ra console. Tổng cũng có thể nhạy cảm, chỉ chia sẻ khi được phép. Nếu cần định vị sai lệch, so hai tệp theo khóa trong môi trường được phép.
 - Hai tệp cùng nội dung không chứng minh nguồn độc lập. Tệp rỗng cần xác nhận nguồn hoàn tất theo chính sách riêng. Công cụ không chứng minh hiệu năng, replay, transaction hay tính đúng của quá trình sinh CSV.
+
+## Đối chứng trước khi chấm
+
+Router nhận diện schema drift, join và SCD2 từ mô tả, trả gợi ý theo rủi ro. Các hàm sau dùng cho fixture nhỏ do dev kiểm soát.
+
+```python
+from tools.contract import active_keys, check_grain
+from tools.mutation import check_pair
+
+check_pair({"closed": True, "ok": True}, {"closed": True, "ok": False},
+           "ok", lambda row: row["closed"] and type(row["ok"]) is bool)
+check_grain([("s", 1), ("s", 2)], [("s", 2), ("s", 1)])
+assert active_keys([("X", 1, 3, 1), ("X", 5, None, 4)], known=4, at=3) == set()
+```
+
+- `check_pair` kiểm hai dict phẳng cùng cấu trúc và đúng một trường thay đổi. Predicate kiểm miền đề cho, phải nhận cả ca lỗi cần xử lý. Dev vẫn cần kiểm hai output. Với ca thiếu cột, kiểm cấu trúc bằng assertion riêng.
+- `check_grain` so số lần xuất hiện từng khóa hashable với danh sách tính độc lập, cho phép lặp đúng kỳ vọng, báo lỗi nếu cả hai rỗng. Dùng riêng assertion cho số đo và ca rỗng hợp lệ.
+- `active_keys` nhận các tuple (khóa, bắt đầu, kết thúc hoặc None, lúc biết) đã chọn phiên bản tại known. Hàm từ chối bản tương lai, khoảng rỗng và chồng lấn, cho phép khoảng trống. So tập khóa tại at theo [start, end) với kết quả thực. Kiểm giá trị thuộc tính, tính đầy đủ và cách chọn phiên bản riêng.
+- Truyền `controls=bo_doi_chung` cho `mutation.audit`. Hàm này nhận implementation và trả bộ unittest mới từ đáp án tính tay độc lập với test agent. Bản chuẩn phải xanh, mỗi biến thể phải làm ít nhất một assertion đỏ. Nếu không, trả NOT_RUN trước khi tính điểm. Bỏ tham số này giữ hành vi cũ và không chứng minh chất lượng chuẩn. Chạy trong môi trường test cô lập, chỉ với code đã kiểm tra.
