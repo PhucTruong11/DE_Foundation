@@ -8,14 +8,15 @@ Chạy từ `DE_Foundation`. Kiểm tra thư mục đích trước khi stage, co
 git rev-parse --show-toplevel
 git status -sb
 git remote -v
-git -C thu_vien_cua_xom_data status -sb
-git -C thu_vien_cua_xom_data remote -v
+git -C data_engineering_reference status -sb
+git -C data_engineering_reference remote -v
 ```
 
 Kho gốc chứa hướng dẫn, mẫu, skill và công cụ riêng. Thư viện theo dõi `tunguyenn99/thu_vien_cua_xom_data`, được bỏ qua ở kho gốc. Giữ bản cá nhân trên `dev-personal-library`, bản tham khảo ở `main`. Không thêm cưỡng bức thư viện vào index của Foundation. Khi mang bộ quy tắc sang dự án khác, bỏ qua phần hai kho này.
 
-- Máy mới, chưa có thư viện, dùng `git clone -c core.longpaths=true https://github.com/tunguyenn99/thu_vien_cua_xom_data.git thu_vien_cua_xom_data`.
-- Muốn xem bản mới, dùng `git -C thu_vien_cua_xom_data fetch origin` rồi `git -C thu_vien_cua_xom_data diff --stat HEAD...origin/main`. Trước khi chuyển nhánh, bảo toàn thay đổi cá nhân. Chỉ khi đã lưu công việc và cây sạch mới tích hợp phần mong muốn từ `origin/main` vào nhánh cá nhân. Kiểm lại README, nguồn và các liên kết. Không đẩy bản cá nhân về remote tác giả.
+- Nếu đã có thư viện dưới tên cũ, đổi tên thư mục thành `data_engineering_reference` để giữ Git và ghi chú cá nhân. Kho gốc bỏ qua cả hai đường dẫn để bảo vệ các bản cài trước đây.
+- Máy mới, chưa có thư viện, dùng `git clone -c core.longpaths=true https://github.com/tunguyenn99/thu_vien_cua_xom_data.git data_engineering_reference`.
+- Muốn xem bản mới, dùng `git -C data_engineering_reference fetch origin` rồi `git -C data_engineering_reference diff --stat HEAD...origin/main`. Trước khi chuyển nhánh, bảo toàn thay đổi cá nhân. Chỉ khi đã lưu công việc và cây sạch mới tích hợp phần mong muốn từ `origin/main` vào nhánh cá nhân. Kiểm lại README, nguồn và các liên kết. Không đẩy bản cá nhân về remote tác giả.
 
 ## Một thay đổi có thể duyệt độc lập
 
@@ -47,3 +48,11 @@ git commit -m "docs: add refund reconciliation review case"
 3. Khi được giao đồng bộ nhiều nhánh, liệt kê nhánh, upstream và worktree. Chỉ fast-forward nhánh đã nằm trong lịch sử đích. Báo riêng nhánh có commit độc lập, nhánh bot và nhánh thiếu upstream. Chỉ push những ref được giao.
 
 Trong kho DE_Foundation, CI kiểm bộ công cụ và hướng dẫn trên Linux và Windows. Với dự án đích, đọc workflow và quy định bảo vệ nhánh thực tế của dự án.
+
+## Dọn nhánh đã merge và TLS trên Windows
+
+Ưu tiên dọn nhánh công việc sau merge khi chủ kho xác nhận rõ từng nhánh cần xóa. Kiểm cây sạch rồi chuyển về main, chạy `git fetch --prune origin`, `git pull --ff-only origin main`, `git branch -vv`, `git branch --merged main` và `git worktree list`. Kiểm cả ref local và remote bằng `git merge-base --is-ancestor <ref> main` (mã 0). Giữ lại nhánh có PR mở, commit riêng, worktree đang dùng, nhánh được bảo vệ hoặc chưa đủ bằng chứng. Không chạm main hay kho thư viện khi dọn.
+
+Với nhánh đã được duyệt, dùng `git branch -d <nhánh>`, kiểm lại head remote trước `git push origin --delete <nhánh>`. Nếu bị chặn thì dừng, không ép xóa. Đối chiếu `git branch -a` sau cùng. Chủ kho có thể cân nhắc [Automatically delete head branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-the-automatic-deletion-of-branches) cho các PR sau.
+
+Khi gặp `schannel: SEC_E_UNTRUSTED_ROOT`, kiểm backend bằng `git config --show-origin --get http.sslBackend`. Schannel thường dùng kho chứng chỉ Windows và có thể bỏ qua bundle CA. Nếu môi trường cấp `GIT_SSL_CAINFO` từ nguồn tin cậy, xác nhận file tồn tại và Git hỗ trợ OpenSSL rồi thử `git -c http.sslBackend=openssl ls-remote --heads origin`. Nếu thành công, có thể dùng cùng tùy chọn cho lệnh fetch hoặc push đã được giao. Giữ xác minh TLS, cấm đặt `http.sslVerify=false` hoặc dùng `GIT_SSL_NO_VERIFY`. Nếu còn lỗi, kiểm chuỗi CA với quản trị viên. Xem [cấu hình Git](https://git-scm.com/docs/git-config).
