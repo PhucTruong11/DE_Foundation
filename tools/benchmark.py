@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from datetime import datetime
 import hashlib
 import json
 import math
@@ -53,6 +54,39 @@ def session_usage(events):
             or usage["input_tokens"] + usage["output_tokens"] != usage["total_tokens"]):
         raise ValueError("Bộ đếm token không nhất quán")
     return {k: usage[k] for k in fields}
+
+
+def session_metrics(events):
+    """Mở rộng session_usage: thêm input chưa cache, số lượt gọi công cụ và thời gian thực thi."""
+    items = list(events)
+    usage = session_usage(items)
+    started_ts = ended_ts = None
+    calls = 0
+    for event in items:
+        if not isinstance(event, dict):
+            continue
+        payload = event.get("payload")
+        if not isinstance(payload, dict):
+            continue
+        et = event.get("type")
+        pt = payload.get("type")
+        if et == "event_msg" and pt in ("task_started", "task_complete") and isinstance(event.get("timestamp"), str):
+            ts = datetime.fromisoformat(event["timestamp"].replace("Z", "+00:00"))
+            if pt == "task_started":
+                started_ts = ts
+            else:
+                ended_ts = ts
+        elif et == "response_item" and pt in ("function_call", "custom_tool_call"):
+            calls += 1
+    elapsed = round((ended_ts - started_ts).total_seconds(), 3) if started_ts and ended_ts else None
+    if elapsed is not None and elapsed < 0:
+        raise ValueError("Mốc thời gian phiên không hợp lệ")
+    return dict(
+        usage,
+        uncached_input_tokens=usage["input_tokens"] - usage["cached_input_tokens"],
+        tool_calls=calls,
+        elapsed_seconds=elapsed,
+    )
 
 
 def summarize(before, after):
@@ -188,13 +222,17 @@ def main():
     trial.add_argument("--value", required=True)
     trial.add_argument("--runs", type=int, default=30)
     mode.add_parser("report").add_argument("samples", type=Path)
-    mode.add_parser("usage").add_argument("session", type=Path)
+    usage_cmd = mode.add_parser("usage")
+    usage_cmd.add_argument("session", type=Path)
+    usage_cmd.add_argument("--metrics", action="store_true",
+                           help="Báo thêm uncached_input_tokens, tool_calls và elapsed_seconds")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
         if args.action == "usage":
             with args.session.open(encoding="utf-8-sig") as stream:
-                print(json.dumps(session_usage(json.loads(line) for line in stream if line.strip())))
+                loader = session_metrics if args.metrics else session_usage
+                print(json.dumps(loader(json.loads(line) for line in stream if line.strip())))
             return 0
         if args.action == "csv":
             spec = contract.load(args.contract)
