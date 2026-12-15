@@ -1,10 +1,10 @@
 # Dùng bộ chung cho agent
 
-Trong DE_Foundation, quy tắc chính nằm ở [rules/core.md](rules/core.md). [AGENTS.md](AGENTS.md) bổ sung hướng dẫn riêng của kho. [Claude](CLAUDE.md), [Gemini](GEMINI.md), [Copilot](.github/copilot-instructions.md) và [Cursor](.cursor/rules/de-foundation.mdc) có tệp hướng dẫn trỏ về cùng nội dung. Không cần tải nguyên bộ vào prompt.
+Trong Data Engineering Agent Toolkit, quy tắc chính nằm ở [rules/core.md](rules/core.md). [AGENTS.md](AGENTS.md) bổ sung hướng dẫn riêng của kho. [Claude](CLAUDE.md), [Gemini](GEMINI.md), [Copilot](.github/copilot-instructions.md) và [Cursor](.cursor/rules/de-foundation.mdc) có tệp hướng dẫn trỏ về cùng nội dung. Không cần tải nguyên bộ vào prompt.
 
 ## Mang sang repo khác
 
-Chạy ở gốc DE_Foundation với Python 3.10+. Chọn thư mục dự án đã tồn tại. Với dự án mới, mặc định dùng `link`. Thử trước trong thư mục tạm cùng ổ đĩa.
+Chạy ở gốc kho công cụ với Python 3.10+. Chọn thư mục dự án đã tồn tại. Với dự án mới, mặc định dùng `link`. Thử trước trong thư mục tạm cùng ổ đĩa.
 
 ```powershell
 $target = Join-Path $PWD.Path ("tmp/DE-demo-" + [guid]::NewGuid())
@@ -25,7 +25,7 @@ Dùng riêng Codex thì chạy `python tools/adopt.py "$target" --mode link --ag
 - Ở gốc repo Git, xem thêm cảnh báo `ignored by Git`. Mã 0 chỉ xác nhận bản cài trên máy. Repo chặn `*.csv` có thể mất bốn fixture khi clone. Nếu muốn chia sẻ bài tập, chỉ cho phép đúng các tệp mẫu trong `.de-foundation/examples/retail/`. Giữ nguyên chính sách với dữ liệu thật và hướng dẫn riêng trên máy. Công cụ không chỉnh `.gitignore` hoặc stage file. Khác biệt riêng về xuống dòng LF/CRLF được chấp nhận.
 - Dự án mới dùng `link` mặc định chỉ tạo hoặc nối `AGENTS.md`. Nếu đã cài, lệnh mặc định nhận diện các tệp còn khối `<!-- de-foundation -->`. Để phát hiện cả trường hợp tệp bị xóa hoặc mất khối, chỉ rõ danh sách mong đợi khi chạy `--check`.
 - Thêm từng adapter bằng `--agent claude`, `--agent gemini`, `--agent copilot` hoặc `--agent cursor`. Có thể lặp `--agent`. Dùng `--all-agents` để cài hoặc kiểm đủ năm tệp như trước. Chế độ `copy` vẫn mặc định đủ năm. Agent chỉ đọc tệp riêng cần adapter tương ứng.
-- Đọc [checklist pipeline](templates/dev-review.md#checklist-pipeline) và [bảng đo](templates/benchmark.md) ngay tại kho chung. Ghi kết quả vào PR hoặc runbook hiện có. Dùng `git rev-parse HEAD` tại DE_Foundation để ghi phiên bản quy tắc, nêu cả thay đổi local nếu có.
+- Đọc [checklist pipeline](templates/dev-review.md#checklist-pipeline) và [bảng đo](templates/benchmark.md) ngay tại kho chung. Ghi kết quả vào PR hoặc runbook hiện có. Dùng `git rev-parse HEAD` tại kho công cụ để ghi phiên bản quy tắc, nêu cả thay đổi local nếu có.
 - Với Markdown đã có, công cụ nối một khối được đánh dấu ở cuối và giữ nguyên các byte cũ. Tệp Cursor khác nội dung, chỉ dẫn đã sửa hoặc tệp trong gói đã khác sẽ làm công cụ dừng để bạn xem diff. Không tự hợp nhất quy tắc xung đột. Đọc lại chỉ dẫn repo đích sau khi thêm.
 - Không sửa Git, cài plugin, tạo lịch, sao chép sách, sổ tay, file môi trường hoặc đổi mẫu PR thật của repo đích. Chạy bài tập và công cụ từ kho nguồn với `link` hoặc từ `.de-foundation/` với `copy`. Lệnh kiểm tra ứng dụng luôn theo repo đích.
 - Thực hiện khi không có tiến trình khác đang sửa các tệp này. Công cụ kiểm tra trước khi ghi nhưng không phải transaction. Nếu bị ngắt, chạy lại preview và kiểm diff trước khi tiếp tục.
@@ -43,7 +43,7 @@ python tools/adopt.py "$target" --agent claude --apply
 python tools/adopt.py "$target" --mode link --agent agents --agent claude --check
 ```
 
-Tìm nơi agent nhận chỉ dẫn của dự án. Dùng mẫu dưới đây nếu chưa có adapter. Với agent không đọc được file, cung cấp nội dung quy tắc và đúng một skill liên quan qua kênh được phép. Với `link` thay `.de-foundation/` bằng đường dẫn tương đối đến kho nguồn, ví dụ `../DE_Foundation/`. Nếu đang ở chính kho nguồn, bỏ tiền tố này.
+Tìm nơi agent nhận chỉ dẫn của dự án. Dùng mẫu dưới đây nếu chưa có adapter. Với agent không đọc được file, cung cấp nội dung quy tắc và đúng một skill liên quan qua kênh được phép. Với `link` thay `.de-foundation/` bằng đường dẫn tương đối đến kho nguồn, ví dụ `../data-engineering-agent-toolkit/` nếu clone theo tên mặc định. Nếu đang ở chính kho nguồn, bỏ tiền tố này.
 
 > Đọc `.de-foundation/rules/core.md` từ gốc dự án. Chọn skill theo nhiệm vụ, tôn trọng chỉ dẫn riêng, giữ phạm vi quyền hiện tại và trả lời tiếng Việt. Báo điều đã kiểm chứng, mục chưa chạy và lý do. Khi chuyển agent, bàn giao bằng `.de-foundation/templates/handoff.md`.
 

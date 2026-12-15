@@ -1,6 +1,6 @@
-# DE Foundation
+# Data Engineering Agent Toolkit
 
-**Từ câu hỏi kinh doanh đến bằng chứng có thể kiểm tra lại.** Hãy bắt đầu bằng việc nêu rõ ai sẽ ra quyết định khác đi nếu số liệu thay đổi.
+Bộ quy tắc, skill và công cụ Python để agent triển khai và kiểm chứng Data Engineering. Chọn Fast, Standard hoặc Critical theo tác động. Dùng checklist và benchmark để dev kiểm lại kết quả.
 
 ## Chọn việc bạn đang làm
 

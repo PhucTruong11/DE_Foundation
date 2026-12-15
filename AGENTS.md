@@ -1,4 +1,4 @@
-# DE Foundation
+# Data Engineering Agent Toolkit
 
 - Bắt đầu từ [quy tắc chung cho agent](rules/core.md). Chỉ đọc skill phù hợp trong bảng điều hướng. Dùng [quy tắc code](rules/code.md) khi triển khai hoặc sửa lỗi. Khi có nhiều bước, nối goal → AC → test → bằng chứng.
 - Viết hướng dẫn và ví dụ bằng tiếng Việt. Tên nhánh công việc theo `dev-<topic>`. Xem [Git và GitHub](playbooks/git-github.md).
