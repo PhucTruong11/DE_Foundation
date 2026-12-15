@@ -52,7 +52,7 @@ Ví dụ yêu cầu agent “Dùng de-discovery để làm rõ vì sao tỷ lệ
 
 ## Thư viện tham khảo
 
-[Thư viện Xóm Data](https://github.com/tunguyenn99/thu_vien_cua_xom_data) nằm trong `thu_vien_cua_xom_data/`, có Git riêng và được kho gốc bỏ qua. [SOP AI-DLC](https://github.com/tunguyenn99/thu_vien_cua_xom_data/blob/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/05_Data_Engineering/ETL_and_Pipelines/SOP%20AI-DLC%20cho%20Data%20Engineering.pdf) trang 1–4 là cơ sở của quy trình review. Các bài tập, ngưỡng minh hoạ, quy ước Git và câu hỏi ngành do DE Foundation bổ sung.
+[Thư viện Xóm Data](https://github.com/tunguyenn99/thu_vien_cua_xom_data) nằm trong `data_engineering_reference/`, có Git riêng và được kho gốc bỏ qua. [SOP AI-DLC](https://github.com/tunguyenn99/thu_vien_cua_xom_data/blob/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/05_Data_Engineering/ETL_and_Pipelines/SOP%20AI-DLC%20cho%20Data%20Engineering.pdf) trang 1–4 là cơ sở của quy trình review. Các bài tập, ngưỡng minh hoạ, quy ước Git và câu hỏi ngành do DE Foundation bổ sung.
 
 - Khi chưa rõ câu hỏi, xem [Analytical Thinking](https://github.com/tunguyenn99/thu_vien_cua_xom_data/tree/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/01_Data_Foundations/Analytical_Thinking/).
 - Khi khó xác định một dòng biểu diễn điều gì, xem [Data Warehousing](https://github.com/tunguyenn99/thu_vien_cua_xom_data/tree/25c0a2066d4dcbcfc62f1acc0e3cbcca7dd6176c/05_Data_Engineering/Data_Warehousing/).
