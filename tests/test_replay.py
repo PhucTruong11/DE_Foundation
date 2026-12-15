@@ -5,6 +5,75 @@ from tools import mutation, replay, route
 
 
 class RouterTests(unittest.TestCase):
+    def test_editorial_fast_path_skips_unrelated_work(self):
+        for task in ("fix typo", "Sửa typo README pipeline", "fix typo in dbt docs", "sửa link README",
+                     "sửa chính tả trong tài liệu", "sửa liên kết trong README.md"):
+            result = route.route(task)
+            self.assertEqual(result["mode"], "fast", task)
+            self.assertFalse(result["load_skill"])
+            self.assertIn("diff", result["prompt"])
+            self.assertNotIn("test đỏ", result["prompt"])
+            self.assertNotIn("grain", result["prompt"])
+
+    def test_editorial_shortcut_stops_at_scope_boundary(self):
+        self.assertEqual(route.route("sửa typo README pipeline", mode="standard")["mode"], "standard")
+        for task in ("sửa typo README và sửa công thức", "đổi nhãn và đổi logic",
+                     "sửa link README và đổi schema", "review typo README", "fix typo, sửa logic"):
+            self.assertEqual(route.route(task)["mode"], "standard", task)
+        for task in ("sửa typo README watermark", "fix typo và migration"):
+            self.assertEqual(route.route(task, mode="fast")["mode"], "critical")
+
+    def test_critical_preserves_scope_and_exposes_required_evidence(self):
+        for text in ("đổi nhãn ghi đè", "migration", "thay khóa chính", "retry sau ghi dở",
+                     "watermark", "đổi lịch DAG", "rollback", "schema breaking change"):
+            result = route.route(text, mode="fast")
+            self.assertEqual(result["mode"], "critical")
+            self.assertTrue(result["load_skill"])
+            for marker in ("Spec", "retry", "rollback", "NOT_RUN"):
+                self.assertIn(marker, result["prompt"])
+        self.assertEqual(route.route("migration")["skill"], "skills/de-pipeline/SKILL.md")
+
+    def test_standard_does_not_request_edits_during_review(self):
+        self.assertNotIn("Chạy đỏ, sửa", route.route("review pipeline")["prompt"])
+        self.assertNotIn("Chạy đỏ, sửa", route.route("git")["prompt"])
+        self.assertEqual(route.route("format SQL join", mode="fast")["mode"], "standard")
+        self.assertEqual(route.route("format SQL", mode="fast")["mode"], "fast")
+
+    def test_fast_is_short_and_requires_a_local_check(self):
+        for text in ("Sửa thông báo lỗi", "đổi nhãn", "đổi tên biến cục bộ"):
+            result = route.route(text)
+            self.assertEqual(result["mode"], "fast")
+            self.assertFalse(result["load_skill"])
+            self.assertIn("test", result["prompt"])
+            self.assertLess(len(result["prompt"]), 300)
+
+    def test_risk_overrides_fast_and_ambiguous_defaults_to_standard(self):
+        self.assertEqual(route.route("sửa lỗi")["mode"], "standard")
+        self.assertEqual(route.route("đổi nhãn", mode="standard")["mode"], "standard")
+        self.assertEqual(route.route("đổi nhãn KPI", mode="fast")["mode"], "standard")
+        self.assertEqual(route.route("đổi nhãn join")["mode"], "standard")
+        for text in ("watermark", "SCD2", "backfill", "migration", "đổi grain", "replay"):
+            r = route.route("fix typo " + text, mode="fast")
+            self.assertEqual(r["mode"], "critical")
+            self.assertTrue(r["load_skill"])
+        with self.assertRaises(ValueError):
+            route.route("test", mode="quick")
+
+    def test_standard_keeps_contract_and_limits_context(self):
+        r = route.route("schema drift Bronze")
+        self.assertEqual(r["mode"], "standard")
+        self.assertFalse(r["load_skill"])
+        self.assertIn("[schema]", r["prompt"])
+        self.assertLess(len(r["prompt"]), 800)
+        self.assertTrue(route.route("review", mode="critical")["load_skill"])
+
+    def test_standard_batches_reads_and_preserves_verification(self):
+        for task in ("sửa hàm", "đối soát", "ingestion"):
+            prompt = route.route(task)["prompt"]
+            for token in ("Gộp", "test đỏ", "hồi quy", "chạy lại", "diff", "[oracle]", "[isolate]"):
+                self.assertIn(token, prompt)
+        self.assertNotIn("Gộp", route.route("review pipeline")["prompt"])
+
     def test_routes_are_portable_and_bounded(self):
         root = Path(__file__).resolve().parents[1]
         for topic in route.TOPICS:
@@ -33,6 +102,54 @@ class RouterTests(unittest.TestCase):
         self.assertNotIn("khóa thiếu", prompt)
         self.assertIn("đúng hợp đồng", prompt)
         self.assertIn("khóa thiếu", route.route("Replay event, id trống gây lỗi")["prompt"])
+
+
+    def test_risk_guides_follow_task_not_private_input(self):
+        for task, tag in [
+            ("schema drift", "[schema]"),
+            ("KPI join", "[grain]"),
+            ("SCD Type 2", "[time]"),
+            ("point-in-time", "[time]"),
+        ]:
+            result = route.route(task + " SECRET")
+            self.assertEqual(result["topic"], "pipeline")
+            for marker in (tag, "[contract]", "[isolate]", "[oracle]"):
+                self.assertIn(marker, result["prompt"])
+            self.assertNotIn("SECRET", result["prompt"])
+        self.assertNotIn("[grain]", route.route("join", topic="git")["prompt"])
+        self.assertIn("[time]", route.route("replay SCD2")["prompt"])
+        self.assertNotIn("[time]", route.route("timestamp")["prompt"])
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_pair_requires_one_contract_field_and_checks_both_inputs(self):
+        valid = {"closed": True, "confirmed": True}
+        bad = dict(valid, confirmed=False)
+        mutation.check_pair(valid, bad, "confirmed", lambda r: set(r) == set(valid))
+        for other in (valid, dict(bad, closed=False), {"closed": True}):
+            with self.assertRaises(ValueError):
+                mutation.check_pair(valid, other, "confirmed", lambda r: True)
+        with self.assertRaises(ValueError):
+            mutation.check_pair(valid, bad, "confirmed", lambda r: r["confirmed"])
+        mutation.check_pair({"x": 1}, {"x": True}, "x", lambda r: True)
+
+    def test_oracle_requires_independent_control_and_discriminating_mutant(self):
+        def suite(fn):
+            class Control(unittest.TestCase):
+                def test_count(self):
+                    self.assertEqual(fn([3, 3]), 6)
+
+            return unittest.defaultTestLoader.loadTestsFromTestCase(Control)
+
+        def distinct(rows):
+            return sum(set(rows))
+
+        def check(ref, fault):
+            return mutation.audit(suite, ref, {"sum": fault}, controls=suite)
+
+        self.assertEqual(check(sum, distinct)["status"], "PASS")
+        for ref, fault in ((distinct, sum), (sum, sum), (sum, lambda rows: 1 / 0)):
+            self.assertEqual(check(ref, fault)["status"], "NOT_RUN")
 
 
 class ReplayTests(unittest.TestCase):
