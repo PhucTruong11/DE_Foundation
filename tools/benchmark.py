@@ -22,6 +22,39 @@ CONTEXT = ("case", "snapshot", "cache", "environment")
 METRICS = {"elapsed_ms", "heap_bytes", "read_bytes", "writes", "tokens", "retries", "wal_bytes"}
 
 
+def session_usage(events):
+    """Chỉ lấy bộ đếm tích lũy cuối một phiên Codex với đúng một task hoàn tất."""
+    fields = ("input_tokens", "cached_input_tokens", "output_tokens", "reasoning_output_tokens", "total_tokens")
+    started = complete = False
+    usage = None
+    for event in events:
+        if not isinstance(event, dict) or event.get("type") != "event_msg":
+            continue
+        payload = event.get("payload")
+        if not isinstance(payload, dict):
+            raise ValueError("Sai cấu trúc sự kiện")
+        kind = payload.get("type")
+        if kind == "task_started":
+            if started:
+                raise ValueError("Chỉ đo một task mỗi phiên")
+            started = True
+        elif kind == "task_complete":
+            if not started or complete:
+                raise ValueError("Sai thứ tự phiên")
+            complete = True
+        elif kind == "token_count" and started and not complete:
+            info = payload.get("info")
+            usage = info.get("total_token_usage") if isinstance(info, dict) else None
+    if not complete or not isinstance(usage, dict):
+        raise ValueError("Phiên chưa hoàn tất hoặc thiếu số liệu")
+    if (any(type(usage.get(k)) is not int or usage[k] < 0 for k in fields)
+            or usage["cached_input_tokens"] > usage["input_tokens"]
+            or usage["reasoning_output_tokens"] > usage["output_tokens"]
+            or usage["input_tokens"] + usage["output_tokens"] != usage["total_tokens"]):
+        raise ValueError("Bộ đếm token không nhất quán")
+    return {k: usage[k] for k in fields}
+
+
 def summarize(before, after):
     if not before or not after or len(before) != len(after):
         raise ValueError("Cần cùng số lượt đo, khác 0")
@@ -155,9 +188,14 @@ def main():
     trial.add_argument("--value", required=True)
     trial.add_argument("--runs", type=int, default=30)
     mode.add_parser("report").add_argument("samples", type=Path)
+    mode.add_parser("usage").add_argument("session", type=Path)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
+        if args.action == "usage":
+            with args.session.open(encoding="utf-8-sig") as stream:
+                print(json.dumps(session_usage(json.loads(line) for line in stream if line.strip())))
+            return 0
         if args.action == "csv":
             spec = contract.load(args.contract)
             contract.validate(spec)
