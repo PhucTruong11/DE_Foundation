@@ -16,11 +16,20 @@ Khi áp dụng sang repo khác, dùng lệnh test, nhánh đích và môi trư�
 
 | Mức | Ví dụ | Bằng chứng tối thiểu đề xuất |
 |---|---|---|
-| Nhỏ | Đổi nhãn, sửa tài liệu | Ý định, một ví dụ trước/sau, kiểm tra link hoặc ảnh |
-| Thường | Thêm cột theo quy tắc có sẵn | Spec ngắn, ví dụ tính tay, test ca biên và đối soát phần bị ảnh hưởng |
-| Cao | Đổi grain, tiền, PII, phân vùng ghi, lịch sử, watermark | Người sở hữu chốt nghĩa, Spec có phiên bản, thử lỗi và chạy lại trên môi trường cô lập, kế hoạch staging và phục hồi |
+| Fast | Đổi nhãn, thông báo cấu hình, định dạng SQL không đổi kết quả | Kiểm tra đích trước/sau, không lặp lại diff |
+| Standard | Thêm cột, logic transformation, model dbt | Spec ngắn, ví dụ tính tay, test ca biên, hồi quy và review diff |
+| Critical | Đổi grain, tiền, PII, phân vùng ghi, lịch sử, watermark | Người sở hữu chốt nghĩa, Spec có phiên bản, thử lỗi và chạy lại trên môi trường cô lập, kế hoạch staging và phục hồi |
+
+Khi có lỗi, đọc assertion và sửa nguyên nhân rồi chạy lại đúng lệnh. Tách lỗi hạ tầng khỏi test đỏ. Nếu kiểm tra cho thấy rủi ro mới, nâng mức trước khi tiếp tục. Giữ quyền ghi và phạm vi ban đầu.
 
 Nếu một thay đổi nhỏ về code có thể làm sai báo cáo đã chốt, chọn mức cao. Khi làm một mình, viết kỳ vọng và lưu lại trước, rồi mới chuyển sang vai trò triển khai. Ghi rõ phần chưa có người thứ hai kiểm tra.
+
+### Critical trong pipeline có trạng thái
+
+1. Gắn Spec với phiên bản code, phạm vi dữ liệu, grain, mốc chốt, consumer, tiêu chí dừng và quyền thao tác. Tính trước kết quả độc lập cho lô sạch và lô lỗi.
+2. Trong môi trường cô lập, lưu bằng chứng trước ghi. Chèn lỗi ở ranh giới công bố. Kiểm cả dữ liệu người đọc thấy, file tạm, khóa và checkpoint sau lỗi.
+3. Retry cùng cửa sổ với đầu vào đã sửa. Replay lô thành công, so state từng khóa và số ghi thực với hợp đồng. Dùng [kiểm phục hồi](../tools/README.md#kiểm-phục-hồi-cho-critical) khi áp dụng.
+4. Nếu lệch, dừng công bố, giữ bằng chứng và xác định bản tốt cuối. Phân biệt rollback giao dịch chưa commit và phục hồi sau commit. Chỉ phục hồi đích thật khi có quyền, rồi đối soát lại trước khi mở cho người đọc.
 
 ## Bốn bước
 

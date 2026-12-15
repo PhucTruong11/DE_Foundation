@@ -44,3 +44,13 @@ Thay dòng ví dụ bằng [kết quả thực](../tools/README.md#kiểm-thử-
 - PASS / FAIL / NOT_RUN theo AC, lý do, người đảm trách phần còn thiếu, điều kiện phát hành và phục hồi <…>.
 
 Sau sửa, kiểm lại cùng phản ví dụ trên SHA mới, đọc phần diff phát sinh, đánh dấu nhận xét nào đã được giải quyết bằng bằng chứng.
+
+## Kiểm tra trước khi chấm test của agent
+
+Fast chỉ cần nêu phạm vi thay đổi và kết quả kiểm đích nếu không phát sinh rủi ro mới. Với Standard, ghi ca biên, kết quả hồi quy và phần chưa chạy. Với Critical, bổ sung mốc dừng công bố, trạng thái trước và sau lỗi, retry, replay, số ghi thực tế và cách kiểm sau rollback. Xem [ví dụ phục hồi](../tools/README.md#kiểm-phục-hồi-cho-critical).
+
+- [ ] Ghi rõ miền được bảo đảm, đầu vào lỗi cần xử lý, AC và hành vi chưa quy định. Không áp đặt quyết định ngoài hợp đồng.
+- [ ] Từ một fixture xanh, thay đúng một điều kiện. Nếu bỏ điều kiện đó mà test vẫn xanh, tìm điều kiện khác đang che lỗi.
+- [ ] Với join, ghi grain hai phía và kỳ vọng 0/1/n. Kiểm ID lặp qua hai kỳ, khóa mồ côi, hai thực thể cùng số đo và mẫu số 0. So khóa lẫn tổng theo nhóm.
+- [ ] Với lịch sử, kiểm thời điểm biết trước khi chọn phiên bản. Thử đúng hai biên, khoảng trống, rời/vào lại, bản cũ xung đột rồi được sửa. Hoán vị input nếu không phụ thuộc thứ tự.
+- [ ] Dùng đáp án tính tay kiểm cả chuẩn và từng biến thể. Nếu chuẩn hoặc đối chứng lỗi, giữ kết quả gốc và chấm lại cùng đầu ra sau khi sửa. Xem [API kiểm chứng](../tools/README.md#đối-chứng-trước-khi-chấm).

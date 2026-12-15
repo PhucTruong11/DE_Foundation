@@ -38,3 +38,10 @@ Giả lập A v1 = 100, B v1 = 50, A v2 = 80, A v2 lặp, B v2 bị xóa. Với 
 - SQL/dbt dùng dialect, adapter, selector và test target theo repo. Ưu tiên reader với giới hạn cột, phân vùng, thời gian. LIMIT sau tổng hợp không đảm bảo ít dữ liệu bị quét. Chỉ build ghi dữ liệu khi đã có phạm vi cụ thể. Giữ artifact kiểm tra tách khỏi runtime.
 - Với Airflow/Docker dùng chung, đọc runbook và chính sách tài nguyên hiện hành. Xác định consumer, job đang chạy, writer, khóa, pool, lịch gốc và release manifest liên quan. Không khởi động dịch vụ chỉ để đọc trạng thái, không xóa volume hay tự mở khóa. Nếu được phép thay đổi, cô lập đúng đích, giữ nguyên dự án khác và xác nhận lại trạng thái ban đầu.
 - Khi xác minh chưa đủ, tách rõ kiểm tra parse, unit, dữ liệu cô lập, đối soát warehouse và quan sát sau publish. Xem [ca phi chức năng](../playbooks/non-functional.md) để chọn lỗi cần mô phỏng.
+
+## Bằng chứng trước khi công bố
+
+- Gắn từng điều kiện với một cặp fixture hợp lệ và sai đúng điều kiện đó. Tiền điều kiện được bảo đảm giới hạn miền kiểm thử. Nếu chưa quy định hành vi ngoài miền, ghi riêng câu hỏi thay vì tự thêm nhánh xử lý.
+- Trước join, chốt grain hai phía và số bản ghi được phép khớp. Sau join so số dòng theo từng khóa với kỳ vọng độc lập, rồi so cả số đo từng nhóm. Kiểm hai ID có cùng giá trị để phát hiện mất dữ liệu do DISTINCT.
+- Với SCD2, chốt quy ước biên và mốc thông tin sẵn có. Nếu dùng phiên bản mới nhất đã biết, lọc theo thời điểm biết rồi chọn phiên bản trước khi xét xung đột. Kiểm khoảng hiệu lực, khoảng trống thật và thay đổi thứ tự input khi được phép.
+- Kiểm bản chuẩn bằng ví dụ tính tay và xác nhận từng biến thể sai bị đối chứng phát hiện. Nếu chuẩn lỗi, tạm ngừng kết luận, lưu bằng chứng gốc và chấm lại hai phía trên cùng đầu ra. Xem [hướng dẫn kiểm chứng](../tools/README.md#đối-chứng-trước-khi-chấm).
