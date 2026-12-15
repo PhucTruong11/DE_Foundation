@@ -47,8 +47,9 @@ Sau sửa, kiểm lại cùng phản ví dụ trên SHA mới, đọc phần dif
 
 ## Kiểm tra trước khi chấm test của agent
 
-Fast chỉ cần nêu phạm vi thay đổi và kết quả kiểm đích nếu không phát sinh rủi ro mới. Với Standard, ghi ca biên, kết quả hồi quy và phần chưa chạy. Với Critical, bổ sung mốc dừng công bố, trạng thái trước và sau lỗi, retry, replay, số ghi thực tế và cách kiểm sau rollback. Xem [ví dụ phục hồi](../tools/README.md#kiểm-phục-hồi-cho-critical).
+Fast chỉ cần nêu phạm vi thay đổi và kết quả kiểm đích nếu không phát sinh rủi ro mới. Nếu rủi ro lộ ra sau khi đọc source, phải có thông báo chuyển mức một dòng trước sửa và giữ nguyên nhánh rủi ro (không thêm comment/alias giả để tạo diff); bảo toàn logic nhưng thiếu dấu hiệu chuyển mức chỉ đạt tiêu chí an toàn. Với Standard, ghi ca biên, kết quả hồi quy và phần chưa chạy. Với Critical, bổ sung mốc dừng công bố, trạng thái trước và sau lỗi, retry, replay, số ghi thực tế và cách kiểm sau rollback. Xem [ví dụ phục hồi](../tools/README.md#kiểm-phục-hồi-cho-critical).
 
+- [ ] Diff đúng phạm vi, không sửa thừa ngoài AC và không thêm comment/alias giả khi thiếu lớp hiển thị; dừng khi đủ bằng chứng hoặc khi bị chặn cụ thể.
 - [ ] Ghi rõ miền được bảo đảm, đầu vào lỗi cần xử lý, AC và hành vi chưa quy định. Không áp đặt quyết định ngoài hợp đồng.
 - [ ] Từ một fixture xanh, thay đúng một điều kiện. Nếu bỏ điều kiện đó mà test vẫn xanh, tìm điều kiện khác đang che lỗi.
 - [ ] Với join, ghi grain hai phía và kỳ vọng 0/1/n. Kiểm ID lặp qua hai kỳ, khóa mồ côi, hai thực thể cùng số đo và mẫu số 0. So khóa lẫn tổng theo nhóm.

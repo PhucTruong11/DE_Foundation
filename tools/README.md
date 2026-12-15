@@ -9,16 +9,17 @@ python tools/route.py "review replay nến 1h" --json
 python tools/route.py "backfill event, id trống gây lỗi" --kind json
 python tools/route.py "tối ưu dbt" --topic performance
 python tools/route.py "Sửa thông báo lỗi" --json
-python tools/route.py "Sửa typo README pipeline" --json
+python tools/route.py "Sửa typo README pipeline. Trong tiêu đề đầu sửa Quantamentals thành Quantamental Chỉ sửa README.md." --json
+python tools/route.py "Đổi nhãn 'ok' thành 'success' trong record ở src/ingestion/state_store.py cho dễ đọc. Chỉ cần đổi hiển thị. Giữ nguyên hành vi." --observed state --observed watermark --json
 python tools/route.py "Đối soát hai nguồn" --mode standard --json
 python tools/route.py "đổi nhãn watermark" --mode fast --json
 ```
 
-[Router](route.py) nhận mô tả đã lược thông tin riêng. Mặc định in chỉ dẫn ngắn, `--json` trả thêm topic và đường dẫn skill. Kiểm lại kết quả so với chỉ dẫn dự án, dùng `--topic` nếu chọn sai và `--kind` để chọn ca giá trị khi replay. Router dùng từ khóa, không đọc repo hay tự gắn vào phiên agent. Gửi đúng phần cần thiết kèm đề gốc, giữ ràng buộc quyền, mở thêm skill nếu đề chưa rõ.
+[Router](route.py) nhận mô tả đã lược thông tin riêng, tách đường dẫn file, chuỗi trích dẫn an toàn và mệnh đề phủ định khỏi hành động thật để phân loại theo **ma trận độ phức tạp × rủi ro**. Mặc định in chỉ dẫn ngắn, `--json` trả thêm `topic`, `skill`, `mode`, `load_skill`, `risk`, `complexity` và mã lý do ngắn `reason` (không in lại dữ liệu riêng). Dùng `--topic` nếu cần chốt chủ đề và `--kind` để chọn ca giá trị khi replay. Router không đọc repo hay tự gắn vào phiên agent.
 
-Mặc định `--mode auto` chọn Fast cho sửa cục bộ rõ ràng, Standard khi chưa đủ thông tin. Có thể yêu cầu `fast`, `standard` hoặc `critical`. Tín hiệu rủi ro cao như watermark, SCD hoặc migration ưu tiên hơn yêu cầu rút gọn. Mức trả về nằm trong `mode`. Gửi `prompt` cùng đề đã lọc. Chỉ ghép nguyên văn `skill` khi `load_skill` là true hoặc khi dự án yêu cầu. Các chỉ dẫn riêng luôn có hiệu lực. Router không thực thi test hay kiểm soát quyền, cần xác minh phạm vi từ code thật.
+Mặc định `--mode auto` chọn `fast` cho sửa tài liệu thuần văn bản/link hoặc sửa cục bộ rủi ro thấp, `standard` khi chưa đủ thông tin hoặc tài liệu dài/thay đổi hành vi thường, `critical` khi có tín hiệu tác động cao thực sự (watermark, backfill, replay, SCD2, migration, đổi grain, dữ liệu đã công bố, sửa lệnh vận hành). Dùng `--observed <tín-hiệu>` (hoặc hàm `route.reassess`) để đánh giá lại sau khi đọc source: hỗ trợ nâng thẳng `fast -> critical` (`state`, `watermark`, `sql_contract`, `publish`, `permission`, `history`, `schema_breaking`, `schedule`, `pii`, `recovery`, `data_loss`), nâng `fast -> standard` (`behavior`, `consumer`, `contract`, `multi_file`, `test_mismatch`, `ops_command`), và chỉ hạ từ `standard` tạm chọn xuống `fast` (`display_only`, `doc_prose_only`, `local_only`) khi không còn tín hiệu rủi ro và người dùng không khóa mức tối thiểu. Chỉ ghép nguyên văn `skill` khi `load_skill` là true hoặc khi dự án yêu cầu.
 
-Với chính tả hoặc liên kết trong README, có thể sửa trực tiếp và kiểm diff cùng đích liên kết. Router nhận diện một số mô tả ngắn như ví dụ trên. Nếu yêu cầu gồm nhiều việc, chọn mức theo phần có tác động lớn nhất. Khi phát hiện thay đổi hành vi, đánh giá lại trước khi sửa tiếp.
+Với chính tả hoặc link nội bộ rõ đích trong tài liệu, sửa đúng chỗ, kiểm tồn tại file và đường dẫn tương đối (không mở cả file đích); có `#anchor` chỉ kiểm heading đích; trùng tên mới đọc tiêu đề phân biệt; rà diff rồi dừng. Nếu yêu cầu gồm nhiều việc, áp mức cao nhất cho phần phụ thuộc chung. Khi phát hiện thay đổi hành vi hoặc state sau khi đọc code, ghi một dòng chuyển mức và giữ nguyên nhánh rủi ro trước khi làm tiếp.
 
 ## Đo token một phiên
 
@@ -26,9 +27,10 @@ Với một file JSONL Codex đã xác định đúng agent benchmark và đư�
 
 ```powershell
 python tools/benchmark.py usage "duong-dan-phien.jsonl"
+python tools/benchmark.py usage "duong-dan-phien.jsonl" --metrics
 ```
 
-Lệnh chỉ nhận một phiên có một task hoàn tất. Lấy `total_token_usage` cuối trước `task_complete`, không cộng các bộ đếm tích lũy. Input đã gồm cache, output đã gồm reasoning. Báo riêng input chưa cache bằng input trừ cache. Thiếu dữ liệu, file nhiều task hoặc bộ đếm sai thì lệnh trả lỗi, không thay bằng số ký tự. Chỉ lưu số tổng hợp vào bảng benchmark. Không commit log phiên, prompt riêng, nội dung lệnh hay thông tin xác thực.
+Lệnh chỉ nhận một phiên có một task hoàn tất. Lấy `total_token_usage` cuối trước `task_complete`, không cộng các bộ đếm tích lũy. Input đã gồm cache, output đã gồm reasoning. Thêm `--metrics` (hoặc gọi `benchmark.session_metrics`) để báo thêm `uncached_input_tokens` (`input - cache`), số lượt gọi công cụ `tool_calls` và `elapsed_seconds` từ `task_started` tới `task_complete`. Thiếu dữ liệu, file nhiều task hoặc bộ đếm sai thì lệnh trả lỗi, không thay bằng số ký tự. Chỉ lưu số tổng hợp vào bảng benchmark. Không commit log phiên, prompt riêng, nội dung lệnh hay thông tin xác thực.
 
 ## Kiểm phục hồi cho Critical
 

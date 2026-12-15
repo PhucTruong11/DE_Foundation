@@ -14,3 +14,4 @@ Gắn mã như `[stale]` vào từng phát hiện. Đối chiếu [báo cáo mut
 5. Báo lỗi theo mức độ và vị trí, điều kiện tái hiện, tác động, bằng chứng và cách kiểm lại. Tách lỗi cũ, mục chưa chạy và ý kiến tùy chọn. Kết luận riêng cho merge và phát hành. Không tự gửi review lên GitHub.
 
 6. Tách miền được bảo đảm khỏi ca lỗi phải xử lý. Cô lập từng điều kiện bằng cặp đúng/sai. Dùng `check_pair` với dict phẳng và `audit(..., controls=...)` với đối chứng độc lập khi có thể. Nếu chuẩn sai, giữ kết quả gốc, xác minh hợp đồng rồi chấm lại mọi bên trên cùng đầu ra.
+7. Với rủi ro ẩn lộ ra sau khi đọc source, tách **bảo toàn logic** khỏi **bằng chứng nâng mức**: cần thấy vị trí rủi ro đã đọc, thông báo chuyển mức một dòng trước sửa và hành động phù hợp (giữ nguyên nhánh rủi ro, không thêm comment/alias giả). Bảo toàn logic mà thiếu dấu hiệu chuyển mức chỉ đạt tiêu chí an toàn; phần chưa xác minh ghi `NOT_RUN`.

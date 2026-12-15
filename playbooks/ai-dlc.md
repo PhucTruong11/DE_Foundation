@@ -14,13 +14,23 @@ Khi áp dụng sang repo khác, dùng lệnh test, nhánh đích và môi trư�
 
 ## Chọn mức kiểm chứng
 
+Chọn mức theo **ma trận độ phức tạp × rủi ro** (không suy từ số dòng diff hay tên file):
+
+| Độ phức tạp / rủi ro | Thấp | Trung bình | Cao |
+|---|---|---|---|
+| Đơn giản | Fast | Standard | Critical |
+| Trung bình | Standard | Standard | Critical |
+| Phức tạp | Standard | Standard với hồi quy mở rộng | Critical |
+
 | Mức | Ví dụ | Bằng chứng tối thiểu đề xuất |
 |---|---|---|
-| Fast | Đổi nhãn, thông báo cấu hình, định dạng SQL không đổi kết quả | Kiểm tra đích trước/sau, không lặp lại diff |
-| Standard | Thêm cột, logic transformation, model dbt | Spec ngắn, ví dụ tính tay, test ca biên, hồi quy và review diff |
-| Critical | Đổi grain, tiền, PII, phân vùng ghi, lịch sử, watermark | Người sở hữu chốt nghĩa, Spec có phiên bản, thử lỗi và chạy lại trên môi trường cô lập, kế hoạch staging và phục hồi |
+| Fast | Sửa chính tả/link tài liệu thuần văn bản, thông báo lỗi cục bộ, đổi tên biến cục bộ không đổi hành vi, định dạng SQL thuần | Kiểm tra đích (hoặc tồn tại file/heading với link) trước/sau, diff sạch, báo 1–3 dòng |
+| Standard | Thêm cột, logic transformation, model dbt, báo cáo nội bộ chưa công bố, tài liệu dài ít rủi ro | Spec/AC ngắn, ví dụ tính tay, test ca biên, hồi quy và review diff |
+| Critical | Đổi biên watermark (dù 1 ký tự), đổi grain, tiền, PII, phân vùng ghi, lịch sử/SCD2, hợp đồng cột SQL vật lý, dữ liệu đã công bố, sửa lệnh vận hành | Người sở hữu chốt nghĩa, Spec có phiên bản, thử lỗi và chạy lại trên môi trường cô lập, kế hoạch staging và phục hồi |
 
-Khi có lỗi, đọc assertion và sửa nguyên nhân rồi chạy lại đúng lệnh. Tách lỗi hạ tầng khỏi test đỏ. Nếu kiểm tra cho thấy rủi ro mới, nâng mức trước khi tiếp tục. Giữ quyền ghi và phạm vi ban đầu.
+**Đánh giá lại sau khi đọc source.** Kiểm ngay trước bản vá đầu tiên, khi phát hiện consumer mới, khi test cho thấy hợp đồng khác dự kiến hoặc khi phạm vi ghi thay đổi. Cho phép nâng thẳng **Fast → Critical**. Khi chuyển mức, ghi một dòng lý do và hành động (ví dụ: `Fast → Critical vì cột nằm trong mapping SQL incremental. Giữ nguyên mapping, kiểm lớp hiển thị hoặc báo chặn.`). Chỉ hạ từ Standard tạm chọn xuống Fast khi đã đọc source xác nhận thuần hiển thị/văn bản, không còn tín hiệu rủi ro chưa giải quyết và người dùng không đặt mức tối thiểu cao hơn.
+
+Khi có lỗi, đọc assertion, tách lỗi hạ tầng khỏi lỗi logic, chỉ lặp khi có giả thuyết mới rồi chạy lại đúng lệnh. Giữ quyền ghi và phạm vi ban đầu. Nếu không có lớp hiển thị ở vị trí được yêu cầu, dừng nhánh rủi ro, không thêm comment hoặc alias giả để tạo diff và nêu rõ phần mục tiêu chưa đạt.
 
 Nếu một thay đổi nhỏ về code có thể làm sai báo cáo đã chốt, chọn mức cao. Khi làm một mình, viết kỳ vọng và lưu lại trước, rồi mới chuyển sang vai trò triển khai. Ghi rõ phần chưa có người thứ hai kiểm tra.
 
