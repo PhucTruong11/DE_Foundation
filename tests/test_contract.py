@@ -6,6 +6,43 @@ import unittest
 from tools import contract, reconcile
 
 
+class ReviewTests(unittest.TestCase):
+    def test_recovery_checks_each_boundary_and_physical_replay(self):
+        before = {"data": "previous", "state": "w1"}
+        expected = {"data": "complete", "state": "w2"}
+        evidence = dict(before=before, expected=expected, failed=before.copy(),
+                        retried=expected.copy(), replayed=expected.copy(),
+                        fault_seen=True, replay_writes=0)
+        self.assertEqual(contract.recovery(evidence)["status"], "PASS")
+        for phase in ("failed", "retried", "replayed"):
+            for field in ("data", "state"):
+                bad = {**evidence, phase: {**evidence[phase], field: "partial"}}
+                self.assertIn(phase, contract.recovery(bad)["failed"])
+                self.assertEqual(contract.recovery(bad)["status"], "FAIL")
+        self.assertEqual(contract.recovery(dict(evidence, replay_writes=1))["status"], "FAIL")
+        for bad in ({}, dict(evidence, fault_seen=False), dict(evidence, replay_writes=False),
+                    dict(evidence, before={}), dict(evidence, retried={"data": "", "state": "w2"})):
+            self.assertEqual(contract.recovery(bad)["status"], "NOT_RUN")
+
+    def test_join_detects_key_swap_even_when_total_is_stable(self):
+        expected = [("s", 1), ("s", 2)]
+        contract.check_grain(expected, reversed(expected))
+        contract.check_grain([1, 1, 2], [1, 2, 1])
+        with self.assertRaisesRegex(ValueError, "1.*1"):
+            contract.check_grain(expected, [("s", 1)] * 2)
+        with self.assertRaises(ValueError):
+            contract.check_grain([], [])
+
+    def test_history_preserves_gaps_and_cutoff(self):
+        history = [("x", 5, None, 4), ("x", 1, 3, 1), ("y", 1, 2, 1)]
+        self.assertEqual(contract.active_keys(history, known=4, at=2), {"x"})
+        self.assertEqual(contract.active_keys(history, known=4, at=3), set())
+        self.assertEqual(contract.active_keys(history, known=4, at=5), {"x"})
+        for extra in (("x", 3, 4, 5), ("x", 3, 3, 1), ("x", 2, 4, 1), ("x", 6, 7, 2)):
+            with self.assertRaises(ValueError):
+                contract.active_keys(history + [extra], known=4, at=1)
+
+
 class ContractTests(unittest.TestCase):
     def setUp(self):
         tmp = TemporaryDirectory()

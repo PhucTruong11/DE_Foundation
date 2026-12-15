@@ -1,6 +1,7 @@
 """Đối soát hai trích xuất CSV nhỏ với hợp đồng JSON và bằng chứng replay."""
 
 import argparse
+from collections import Counter
 import csv
 from datetime import datetime
 from decimal import Decimal
@@ -9,6 +10,34 @@ import json
 from pathlib import Path
 import re
 import sys
+
+
+def check_grain(expected_keys, actual_keys):
+    """So số lần xuất hiện mỗi khóa với danh sách kỳ vọng độc lập trên fixture."""
+    expected, actual = Counter(expected_keys), Counter(actual_keys)
+    if not expected and not actual:
+        raise ValueError("Hai mẫu rỗng không chứng minh grain")
+    if expected != actual:
+        missing = sum((expected - actual).values())
+        extra = sum((actual - expected).values())
+        raise ValueError(f"Thiếu {missing} dòng, thừa {extra} dòng theo khóa")
+
+
+def active_keys(history, *, known, at):
+    """Kiểm lịch sử đã chọn phiên bản, rồi trả khóa hiệu lực tại at theo [start, end)."""
+    ends = {}
+    active = set()
+    for key, start, end, observed in sorted(history, key=lambda row: row[1]):
+        if observed > known:
+            raise ValueError("Lịch sử chứa phiên bản chưa biết tại mốc chốt")
+        if end is not None and end <= start:
+            raise ValueError("Khoảng hiệu lực rỗng hoặc đảo chiều")
+        if key in ends and (ends[key] is None or start < ends[key]):
+            raise ValueError("Các phiên bản cùng khóa chồng lấn")
+        ends[key] = end
+        if start <= at and (end is None or at < end):
+            active.add(key)
+    return active
 
 
 def unique_object(pairs):
@@ -134,6 +163,30 @@ def read(path, spec, parsers, side):
                     raise ValueError(f"{side} · dòng {reader.line_num} sai cột {name}") from None
             key = tuple(values[i] for i in indices)
             yield key, tuple(values)
+
+
+def recovery(evidence):
+    """Đối chiếu ảnh chụp đã chuẩn hóa của một phép thử lỗi, retry và replay không ghi."""
+    phases = ("before", "expected", "failed", "retried", "replayed")
+    missing = dict(status="NOT_RUN", failed=[])
+    if not isinstance(evidence, dict) or evidence.get("fault_seen") is not True:
+        return missing
+    writes = evidence.get("replay_writes")
+    if type(writes) is not int or writes < 0:
+        return missing
+    for phase in phases:
+        snap = evidence.get(phase)
+        if (not isinstance(snap, dict) or snap.keys() != {"data", "state"}
+                or not all(isinstance(v, str) and v.strip() for v in snap.values())):
+            return missing
+    failed = []
+    for phase in ("failed", "retried", "replayed"):
+        target = "before" if phase == "failed" else "expected"
+        if evidence[phase] != evidence[target]:
+            failed.append(phase)
+    if writes:
+        failed.append("replay_writes")
+    return dict(status="FAIL" if failed else "PASS", failed=failed)
 
 
 def replay_ok(state):
