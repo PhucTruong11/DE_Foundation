@@ -1,4 +1,4 @@
-"""Đo đối soát CSV xen kẽ hoặc tổng hợp các lượt đo của runner dự án."""
+"""Đo đối soát, phiên agent và tổng hợp số liệu review do dev xác nhận."""
 
 import argparse
 import csv
@@ -21,6 +21,43 @@ else:
 
 CONTEXT = ("case", "snapshot", "cache", "environment")
 METRICS = {"elapsed_ms", "heap_bytes", "read_bytes", "writes", "tokens", "retries", "wal_bytes"}
+
+
+def review_summary(stream):
+    """Một dòng cho mỗi PR đã merge trong cùng phạm vi theo dõi do dev xác nhận."""
+    rows = csv.DictReader(stream, strict=True)
+    missing = {"status": "NOT_RUN", "samples": 0}
+    if not rows.fieldnames:
+        return missing
+    if rows.fieldnames != ["scope", "confirmed", "minutes", "rounds", "first_pass", "escaped"]:
+        raise ValueError("Sai cấu trúc CSV review")
+    minutes = []
+    rounds = accepted = escaped = 0
+    scope = None
+    for row in rows:
+        if None in row:
+            raise ValueError("Dư cột review")
+        if any(not v or v.strip() in ("", "NOT_RUN") for v in row.values()) or row["confirmed"] == "no":
+            return missing
+        if row["confirmed"] != "yes" or (scope is not None and row["scope"] != scope):
+            raise ValueError("Cần cùng phạm vi và xác nhận của dev")
+        scope = row["scope"]
+        duration = float(row["minutes"])
+        revisions = int(row["rounds"])
+        defects = int(row["escaped"])
+        if not math.isfinite(duration) or min(duration, revisions, defects) < 0:
+            raise ValueError("Chỉ nhận số hữu hạn không âm")
+        if row["first_pass"] != ("yes" if revisions == 0 else "no"):
+            raise ValueError("Số vòng sửa không khớp với kết quả lần đầu")
+        minutes.append(duration)
+        rounds += revisions
+        accepted += revisions == 0
+        escaped += defects > 0
+    n = len(minutes)
+    if not n:
+        return missing
+    return dict(status="PASS", samples=n, median_minutes=median(minutes),
+                mean_rounds=rounds / n, first_pass_rate=accepted / n, escape_rate=escaped / n)
 
 
 def session_usage(events):
@@ -222,6 +259,7 @@ def main():
     trial.add_argument("--value", required=True)
     trial.add_argument("--runs", type=int, default=30)
     mode.add_parser("report").add_argument("samples", type=Path)
+    mode.add_parser("review-summary").add_argument("reviews", type=Path)
     usage_cmd = mode.add_parser("usage")
     usage_cmd.add_argument("session", type=Path)
     usage_cmd.add_argument("--metrics", action="store_true",
@@ -229,6 +267,11 @@ def main():
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
     try:
+        if args.action == "review-summary":
+            with args.reviews.open(encoding="utf-8-sig", newline="") as stream:
+                result = review_summary(stream)
+            print(json.dumps(result))
+            return 0 if result["status"] == "PASS" else 2
         if args.action == "usage":
             with args.session.open(encoding="utf-8-sig") as stream:
                 loader = session_metrics if args.metrics else session_usage

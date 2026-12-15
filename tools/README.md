@@ -17,7 +17,15 @@ python tools/route.py "đổi nhãn watermark" --mode fast --json
 
 [Router](route.py) nhận mô tả đã lược thông tin riêng, tách đường dẫn file, chuỗi trích dẫn an toàn và mệnh đề phủ định khỏi hành động thật để phân loại theo **ma trận độ phức tạp × rủi ro**. Mặc định in chỉ dẫn ngắn, `--json` trả thêm `topic`, `skill`, `mode`, `load_skill`, `risk`, `complexity` và mã lý do ngắn `reason` (không in lại dữ liệu riêng). Dùng `--topic` nếu cần chốt chủ đề và `--kind` để chọn ca giá trị khi replay. Router không đọc repo hay tự gắn vào phiên agent.
 
-Mặc định `--mode auto` chọn `fast` cho sửa tài liệu thuần văn bản/link hoặc sửa cục bộ rủi ro thấp, `standard` khi chưa đủ thông tin hoặc tài liệu dài/thay đổi hành vi thường, `critical` khi có tín hiệu tác động cao thực sự (watermark, backfill, replay, SCD2, migration, đổi grain, dữ liệu đã công bố, sửa lệnh vận hành). Dùng `--observed <tín-hiệu>` (hoặc hàm `route.reassess`) để đánh giá lại sau khi đọc source: hỗ trợ nâng thẳng `fast -> critical` (`state`, `watermark`, `sql_contract`, `publish`, `permission`, `history`, `schema_breaking`, `schedule`, `pii`, `recovery`, `data_loss`), nâng `fast -> standard` (`behavior`, `consumer`, `contract`, `multi_file`, `test_mismatch`, `ops_command`), và chỉ hạ từ `standard` tạm chọn xuống `fast` (`display_only`, `doc_prose_only`, `local_only`) khi không còn tín hiệu rủi ro và người dùng không khóa mức tối thiểu. Chỉ ghép nguyên văn `skill` khi `load_skill` là true hoặc khi dự án yêu cầu.
+Mặc định `--mode auto` chọn `fast` cho sửa tài liệu thuần văn bản/link hoặc sửa cục bộ rủi ro thấp, `standard` khi chưa đủ thông tin hoặc tài liệu dài/thay đổi hành vi thường, `critical` khi có tín hiệu tác động cao thực sự (watermark, backfill, replay, SCD2, migration, đổi grain, dữ liệu đã công bố, sửa lệnh vận hành). Dùng `--observed <tín-hiệu>` hoặc hàm `route.reassess` sau khi đọc source. Khi có nhiều tín hiệu, ưu tiên mức cao nhất. Chỉ hạ Standard tạm chọn khi hết rủi ro, không có yêu cầu chỉ đọc và không bị khóa mức tối thiểu.
+
+| Chuyển mức | Tín hiệu quan sát |
+|---|---|
+| fast -> critical | `state`, `watermark`, `sql_contract`, `publish`, `permission`, `history`, `schema_breaking`, `schedule`, `pii`, `recovery`, `data_loss` |
+| fast -> standard | `behavior`, `consumer`, `contract`, `multi_file`, `test_mismatch`, `ops_command` |
+| standard -> fast | `display_only`, `doc_prose_only`, `local_only` |
+
+Chỉ ghép nguyên văn `skill` khi `load_skill` là true hoặc khi dự án yêu cầu.
 
 Với chính tả hoặc link nội bộ rõ đích trong tài liệu, sửa đúng chỗ, kiểm tồn tại file và đường dẫn tương đối (không mở cả file đích); có `#anchor` chỉ kiểm heading đích; trùng tên mới đọc tiêu đề phân biệt; rà diff rồi dừng. Nếu yêu cầu gồm nhiều việc, áp mức cao nhất cho phần phụ thuộc chung. Khi phát hiện thay đổi hành vi hoặc state sau khi đọc code, ghi một dòng chuyển mức và giữ nguyên nhánh rủi ro trước khi làm tiếp.
 
@@ -191,3 +199,19 @@ assert active_keys([("X", 1, 3, 1), ("X", 5, None, 4)], known=4, at=3) == set()
 - `check_grain` so số lần xuất hiện từng khóa hashable với danh sách tính độc lập, cho phép lặp đúng kỳ vọng, báo lỗi nếu cả hai rỗng. Dùng riêng assertion cho số đo và ca rỗng hợp lệ.
 - `active_keys` nhận các tuple (khóa, bắt đầu, kết thúc hoặc None, lúc biết) đã chọn phiên bản tại known. Hàm từ chối bản tương lai, khoảng rỗng và chồng lấn, cho phép khoảng trống. So tập khóa tại at theo [start, end) với kết quả thực. Kiểm giá trị thuộc tính, tính đầy đủ và cách chọn phiên bản riêng.
 - Truyền `controls=bo_doi_chung` cho `mutation.audit`. Hàm này nhận implementation và trả bộ unittest mới từ đáp án tính tay độc lập với test agent. Bản chuẩn phải xanh, mỗi biến thể phải làm ít nhất một assertion đỏ. Nếu không, trả NOT_RUN trước khi tính điểm. Bỏ tham số này giữ hành vi cũ và không chứng minh chất lượng chuẩn. Chạy trong môi trường test cô lập, chỉ với code đã kiểm tra.
+
+## Chi phí dev review
+
+`python tools/benchmark.py review-summary reviews.csv` đọc CSV UTF-8 đã ẩn danh. Ví dụ minh họa cho toàn bộ PR trong một nhóm có cùng cửa sổ theo dõi 14 ngày.
+
+```csv
+scope,confirmed,minutes,rounds,first_pass,escaped
+batch01-14d,yes,10,0,yes,0
+batch01-14d,yes,15,2,no,3
+```
+
+Mỗi PR đã merge có một dòng do dev xác nhận. Ghi số lỗi ở escaped, giữ mô tả riêng trong review. Kết quả gồm mẫu số, trung vị phút, trung bình vòng sửa, tỷ lệ chấp nhận ngay (0 vòng sửa) và tỷ lệ PR có ít nhất một lỗi lọt. Hai tỷ lệ tính trên tổng PR, từ 0 đến 1. Thiếu phạm vi, thiếu dữ liệu hoặc chưa xác nhận thì cả lô NOT_RUN, mã thoát 2. Không điền số đo agent thay dev. Không trộn các nhóm khác nhau.
+
+## Trạng thái bài học
+
+`python tools/memory.py replay --project laplaptech_pipeline` mặc định chỉ tìm verified. Có thể lọc `--risk replay_noop_write`, xem riêng `--status proposed` hoặc `--status deprecated`, hoặc dùng `--all` cho cả ba trạng thái. Doctor chỉ gợi ý bài verified cùng dự án hoặc khớp tín hiệu domain. Đọc lesson_conditions, đối chiếu applies và exclude với code hiện tại trước khi áp dụng.

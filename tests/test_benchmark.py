@@ -4,6 +4,20 @@ from tools import benchmark, contract
 
 
 class BenchmarkTests(unittest.TestCase):
+    def test_human_review_summary(self):
+        header = "scope,confirmed,minutes,rounds,first_pass,escaped"
+        rows = [header, "week1,yes,10,0,yes,0", "week1,yes,15,2,no,3"]
+        result = benchmark.review_summary(rows)
+        self.assertEqual(result, dict(status="PASS", samples=2, median_minutes=12.5,
+                                     mean_rounds=1, first_pass_rate=0.5, escape_rate=0.5))
+        for data in ([], [header], [header, ",yes,2,0,yes,0"], rows + ["week1,no,2,0,yes,0"],
+                     rows + ["week1,yes,2,0,yes,NOT_RUN"]):
+            self.assertEqual(benchmark.review_summary(data)["status"], "NOT_RUN")
+        for bad in ("week1,yes,nan,0,yes,0", "week1,yes,2,-1,no,0", "week1,yes,2,3,yes,0",
+                    "week1,yes,2,0,yes,-1", "week1,yes,0,1,no,0,extra", "other,yes,2,0,yes,0"):
+            with self.assertRaises(ValueError):
+                benchmark.review_summary(rows + [bad])
+
     def test_usage_counts_one_completed_session_once(self):
         def event(kind, **fields):
             return dict(type="event_msg", payload=dict(type=kind, **fields))
