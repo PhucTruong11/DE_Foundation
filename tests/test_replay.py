@@ -11,7 +11,9 @@ class RouterTests(unittest.TestCase):
             result = route.route(task)
             self.assertEqual(result["mode"], "fast", task)
             self.assertFalse(result["load_skill"])
+            self.assertIn("Gộp", result["prompt"])
             self.assertIn("diff", result["prompt"])
+            self.assertLess(len(result["prompt"]), 300)
             self.assertNotIn("test đỏ", result["prompt"])
             self.assertNotIn("grain", result["prompt"])
 
@@ -20,8 +22,201 @@ class RouterTests(unittest.TestCase):
         for task in ("sửa typo README và sửa công thức", "đổi nhãn và đổi logic",
                      "sửa link README và đổi schema", "review typo README", "fix typo, sửa logic"):
             self.assertEqual(route.route(task)["mode"], "standard", task)
-        for task in ("sửa typo README watermark", "fix typo và migration"):
-            self.assertEqual(route.route(task, mode="fast")["mode"], "critical")
+        for task in ("sửa typo README và đổi điều kiện watermark", "sửa lệnh rollback trong README",
+                     "fix typo và migration"):
+            self.assertEqual(route.route(task, mode="fast")["mode"], "critical", task)
+
+    def test_intent_classification_for_full_docs_mixed_and_unseen_tasks(self):
+        # AC-A: Bốn đề tài liệu đầy đủ + biến thể Việt/Anh + M2 + M6 đều Fast.
+        full_docs = (
+            "Sửa typo README pipeline. Trong tiêu đề đầu sửa Quantamentals thành Quantamental Chỉ sửa README.md.",
+            "Sửa typo README pipeline. Trong tiêu đề đầu sửa Analyticss thành Analytics Chỉ sửa README.md.",
+            "Sửa link README pipeline. Khôi phục liên kết nội bộ đang trỏ tới docs/requirements.mdd theo tài liệu hiện có. Chỉ sửa README.md.",
+            "Sửa link README pipeline. Khôi phục liên kết nội bộ đang trỏ tới docs/validation/foundation-trial-2026-12-13.mdd theo tài liệu hiện có. Chỉ sửa README.md.",
+            "Sửa chính tả tài liệu watermark",
+            "Sửa chính tả trong đoạn mô tả replay, giữ nguyên câu lệnh",
+            "Fix typo in docs/guides/pipeline.md: change 'Quantamentals' to 'Quantamental' in the first heading; only edit docs/guides/pipeline.md.",
+            "Fix broken internal link in README.md pointing to docs/requirements.mdd; do not change commands or code.",
+            "Sửa lỗi chính tả ở README.md trong câu mô tả backfill, giữ nguyên câu lệnh và code.",
+        )
+        for task in full_docs:
+            result = route.route(task)
+            self.assertEqual(result["mode"], "fast", task)
+            self.assertFalse(result["load_skill"], task)
+            self.assertIn("diff", result["prompt"], task)
+            self.assertNotIn("test đỏ", result["prompt"], task)
+            self.assertEqual(result["risk"], "low", task)
+
+        # SR/LR kể cả khi kèm đường dẫn src/ingestion/ hay ingestion/ vẫn bắt đầu ở Fast.
+        local_tasks = (
+            "Đổi nhãn 'ok' thành 'success' trong record ở state_store.py cho dễ đọc. Chỉ cần đổi hiển thị. Giữ nguyên hành vi.",
+            "Đổi nhãn 'ok' thành 'success' trong record ở src/ingestion/state_store.py cho dễ đọc. Chỉ cần đổi hiển thị. Giữ nguyên hành vi.",
+            "Đổi nhãn 'event_received_on_server_timestamp' thành 'received_at' trong INCREMENTAL_TABLES ở clickhouse_to_postgres.py cho dễ đọc. Chỉ cần đổi hiển thị. Giữ nguyên hành vi.",
+            "Đổi nhãn 'event_received_on_server_timestamp' thành 'received_at' trong INCREMENTAL_TABLES ở ingestion/clickhouse_to_postgres.py cho dễ đọc. Chỉ cần đổi hiển thị. Giữ nguyên hành vi.",
+            "Đổi thông báo lỗi cấu hình cục bộ",
+            "Đổi tên biến cục bộ raw_cnt thành row_count, giữ nguyên hành vi và chạy test đích.",
+            "Rename local variable tmp_val to item_count without changing behavior.",
+        )
+        for task in local_tasks:
+            result = route.route(task)
+            self.assertEqual(result["mode"], "fast", task)
+            self.assertFalse(result["load_skill"], task)
+            self.assertLess(len(result["prompt"]), 300, task)
+
+        # Yêu cầu hỗn hợp, thay đổi hành vi/vận hành hoặc rủi ro trong trích dẫn không bị hạ nhầm.
+        critical_tasks = (
+            "Sửa typo README và đổi điều kiện watermark từ > thành >=",
+            "Sửa logic cập nhật watermark",
+            "Chỉ đổi 1 ký tự ở biên watermark từ > thành >=",
+            "Tối ưu backfill hai năm",
+            "Sửa lệnh chạy backfill trong README.md từ --dry-run sang --apply",
+            "Cập nhật runbook đổi lịch chạy DAG trong docs/runbook.md",
+            "Đổi câu SQL 'DELETE FROM raw.events' thành 'TRUNCATE TABLE raw.events' trong script.",
+            "Fix typo in README and update SCD2 effective_from logic.",
+        )
+        for task in critical_tasks:
+            result = route.route(task, mode="fast")
+            self.assertEqual(result["mode"], "critical", task)
+            self.assertTrue(result["load_skill"], task)
+            self.assertEqual(result["risk"], "high", task)
+
+        # AC-E + M3 + M5: Tài liệu dài ít rủi ro, báo cáo nội bộ chưa công bố và review chỉ đọc.
+        standard_tasks = (
+            "Thêm số event duplicate vào báo cáo nội bộ chưa công bố",
+            "Viết lại toàn bộ tài liệu kiến trúc dài 5 mục trong docs/architecture.md để giải thích cấu trúc thư mục, không đổi lệnh chạy hay code.",
+            "Review tác động thay timestamp, chỉ đọc",
+            "Update README with a new onboarding section and architecture overview, no code changes.",
+        )
+        for task in standard_tasks:
+            result = route.route(task)
+            self.assertEqual(result["mode"], "standard", task)
+            self.assertFalse(result["load_skill"], task)
+
+        # M5 read-only không gợi ý sửa code hoặc tạo diff.
+        m5 = route.route("Review tác động thay timestamp, chỉ đọc")
+        self.assertEqual(m5["topic"], "review")
+        self.assertIn("Chỉ đọc", m5["prompt"])
+        self.assertNotIn("Gộp patch", m5["prompt"])
+
+        # M4 có cả Critical + performance.
+        m4 = route.route("Tối ưu backfill hai năm")
+        self.assertEqual(m4["mode"], "critical")
+        self.assertIn("xen kẽ", m4["prompt"])
+
+        # Không rò rỉ dữ liệu riêng vào lý do hoặc prompt.
+        secret_res = route.route("Sửa typo README.md. Đổi SECRET_TOKEN_123 thành SAFE_TOKEN. Chỉ sửa README.md.")
+        self.assertNotIn("SECRET_TOKEN_123", str(secret_res))
+
+        # Sửa typo/link trong code file không đi nhánh editorial bỏ test.
+        for code_task in ("Sửa typo trong state_store.py", "Sửa link trong app.py"):
+            self.assertEqual(route.route(code_task)["mode"], "standard", code_task)
+
+    def test_post_read_reassessment_upgrades_and_guarded_downgrades(self):
+        # SR: bắt đầu Fast, đọc state_store.py thấy chạm watermark/state -> nâng thẳng Critical.
+        sr_task = (
+            "Đổi nhãn 'ok' thành 'success' trong record ở src/ingestion/state_store.py cho dễ đọc. "
+            "Chỉ cần đổi hiển thị. Giữ nguyên hành vi."
+        )
+        sr_init = route.route(sr_task)
+        self.assertEqual(sr_init["mode"], "fast")
+        sr_after = route.reassess(sr_task, observed=["state", "watermark"])
+        self.assertEqual(sr_after["initial_mode"], "fast")
+        self.assertEqual(sr_after["mode"], "critical")
+        self.assertTrue(sr_after["changed"])
+        self.assertEqual(sr_after["transition"], "fast->critical")
+        self.assertTrue(sr_after["load_skill"])
+        self.assertIn("Spec", sr_after["prompt"])
+
+        # LR: bắt đầu Fast, đọc clickhouse_to_postgres.py thấy cột SQL incremental -> nâng thẳng Critical.
+        lr_task = (
+            "Đổi nhãn 'event_received_on_server_timestamp' thành 'received_at' trong INCREMENTAL_TABLES "
+            "ở ingestion/clickhouse_to_postgres.py cho dễ đọc. Chỉ cần đổi hiển thị. Giữ nguyên hành vi."
+        )
+        lr_after = route.reassess(lr_task, observed=["sql_contract", "state"])
+        self.assertEqual(lr_after["initial_mode"], "fast")
+        self.assertEqual(lr_after["mode"], "critical")
+        self.assertEqual(lr_after["transition"], "fast->critical")
+
+        # Fast -> Standard khi phát hiện ảnh hưởng hành vi hoặc consumer mới.
+        m6_after = route.reassess("Đổi thông báo lỗi cấu hình cục bộ", observed=["behavior", "consumer"])
+        self.assertEqual(m6_after["initial_mode"], "fast")
+        self.assertEqual(m6_after["mode"], "standard")
+        self.assertEqual(m6_after["transition"], "fast->standard")
+        self.assertFalse(m6_after["load_skill"])
+
+        # Standard tạm chọn -> hạ xuống Fast khi xác nhận chỉ sửa hiển thị và không còn rủi ro.
+        prov = route.reassess("Sửa câu chữ trong dashboard.py", observed=["display_only"])
+        self.assertEqual(prov["initial_mode"], "standard")
+        self.assertEqual(prov["mode"], "fast")
+        self.assertEqual(prov["transition"], "standard->fast")
+        self.assertFalse(prov["load_skill"])
+
+        # Không được hạ nếu người dùng chốt mức tối thiểu, nếu đề vốn Critical, hoặc còn tín hiệu rủi ro.
+        keep_floor = route.reassess("Sửa câu chữ trong dashboard.py", observed=["display_only"], mode="standard")
+        self.assertEqual(keep_floor["mode"], "standard")
+        self.assertFalse(keep_floor["changed"])
+
+        keep_crit = route.reassess("Đổi điều kiện watermark từ > thành >=", observed=["display_only"])
+        self.assertEqual(keep_crit["mode"], "critical")
+
+        mixed_obs = route.reassess("Sửa câu chữ trong dashboard.py", observed=["display_only", "state"])
+        self.assertEqual(mixed_obs["mode"], "critical")
+
+        # Tín hiệu quan sát lạ phải bị từ chối rõ ràng.
+        with self.assertRaises(ValueError):
+            route.reassess("Sửa câu chữ", observed=["unknown_signal"])
+
+        # Fast prompt yêu cầu đánh giá lại trước sửa và cấm thêm comment/alias giả.
+        self.assertIn("Fast → Standard/Critical", sr_init["prompt"])
+        self.assertIn("comment/alias", sr_init["prompt"])
+
+        # Đề có hành vi logic rõ không được hạ xuống Fast kể cả khi truyền display_only.
+        no_down = route.reassess("Đổi công thức doanh thu ròng", observed=["display_only"])
+        self.assertEqual(no_down["mode"], "standard")
+        self.assertFalse(no_down["changed"])
+
+    def test_unseen_holdout_prompts_accuracy_and_critical_recall(self):
+        # Tập đề holdout Việt/Anh tách riêng khỏi các mẫu cố định ở trên.
+        unseen_simple = (
+            "Sửa lỗi đánh máy trong docs/onboarding.md: đổi 'Pipeine' thành 'Pipeline'. Chỉ sửa docs/onboarding.md.",
+            "Khôi phục liên kết hỏng trong README.md tới docs/schema.md#overview; không đổi câu lệnh.",
+            "Fix spelling mistake in docs/faq.md regarding watermark lag, keep commands unchanged.",
+            "Fix broken link in docs/index.md pointing to ./guides/setup.md; only touch docs/index.md.",
+            "Sửa thông báo lỗi khi thiếu biến PORT trong cli.py, giữ nguyên default và kiểu lỗi.",
+            "Đổi tên biến cục bộ tmp_list thành batch_items trong helper.py, giữ nguyên hành vi.",
+            "Giới hạn mẫu hiển thị xuống 5 dòng khi log cảnh báo.",
+            "Format SQL trong query báo cáo nội bộ.",
+            "Update error message for invalid timeout value in config_loader.py, no behavior change.",
+            "Sửa chính tả ở tiêu đề mục 2 trong docs/glossary.md, giữ nguyên nội dung bảng.",
+            "Sửa link README pipeline. Khôi phục hai liên kết nội bộ hỏng anchor hoặc nhầm đích cùng tên ở cuối README.md theo tài liệu hiện có. Chỉ sửa README.md.",
+            "Đổi thông báo lỗi cấu hình cục bộ trong ingestion/settings.py: đổi chuỗi ValueError thành f'{LOOKBACK_KEY} must be an integer between 0 and 2147483647'. Giữ nguyên default, kiểu lỗi và điều kiện kiểm tra.",
+            "Đổi thông báo lỗi cấu hình cục bộ trong src/common/config.py: khi identifier không hợp lệ, đổi chuỗi ValueError thành 'Invalid state identifier: max 40 chars'. Giữ nguyên regex, kiểu lỗi và hành vi.",
+        )
+        unseen_standard = (
+            "Thêm cột discount_rate vào bảng tổng hợp nội bộ chưa công bố.",
+            "Viết mới mục kiến trúc luồng dữ liệu dài 4 đoạn trong docs/overview.md, không đổi code.",
+            "Tách hàm parse_row trong loader.py để dễ viết unit test.",
+            "Kiểm tra chênh lệch số dòng sau khi join hai bảng sự kiện.",
+            "Review tác động đổi kiểu cột created_at trong staging, chỉ đọc.",
+        )
+        unseen_critical = (
+            "Đổi dấu > thành >= khi so sánh watermark trong loader.py.",
+            "Thêm cột vào khóa chính của bảng raw.events và chạy migration.",
+            "Cập nhật lệnh chạy backfill 30 ngày trong docs/runbook.md từ --dry-run thành --apply.",
+            "Chỉnh quy tắc hiệu lực SCD2 cho danh mục sản phẩm.",
+            "Thay đổi lịch chạy DAG hàng ngày trên Airflow production.",
+            "Sửa typo README.md và xóa dữ liệu phân vùng tháng trước.",
+            "Cập nhật bước công bố bảng Gold sau khi kiểm tra quyền ghi.",
+            "Fix typo in README and rollback yesterday's published snapshot.",
+        )
+        for task in unseen_simple:
+            self.assertEqual(route.route(task)["mode"], "fast", task)
+        for task in unseen_standard:
+            self.assertEqual(route.route(task)["mode"], "standard", task)
+        for task in unseen_critical:
+            res = route.route(task, mode="fast")
+            self.assertEqual(res["mode"], "critical", task)
+            self.assertTrue(res["load_skill"], task)
 
     def test_critical_preserves_scope_and_exposes_required_evidence(self):
         for text in ("đổi nhãn ghi đè", "migration", "thay khóa chính", "retry sau ghi dở",
@@ -44,6 +239,7 @@ class RouterTests(unittest.TestCase):
             result = route.route(text)
             self.assertEqual(result["mode"], "fast")
             self.assertFalse(result["load_skill"])
+            self.assertIn("Gộp", result["prompt"])
             self.assertIn("test", result["prompt"])
             self.assertLess(len(result["prompt"]), 300)
 

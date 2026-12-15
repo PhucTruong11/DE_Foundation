@@ -21,6 +21,22 @@ class BenchmarkTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 benchmark.session_usage([start, bad, end])
 
+    def test_session_metrics_reports_uncached_calls_and_elapsed(self):
+        usage = dict(input_tokens=500, cached_input_tokens=420, output_tokens=80,
+                     reasoning_output_tokens=20, total_tokens=580)
+        events = [
+            dict(timestamp="2026-12-15T01:00:00.000Z", type="event_msg", payload=dict(type="task_started")),
+            dict(type="response_item", payload=dict(type="function_call", name="shell")),
+            dict(type="response_item", payload=dict(type="custom_tool_call", name="apply_patch")),
+            dict(type="event_msg", payload=dict(type="token_count", info=dict(total_token_usage=usage))),
+            dict(timestamp="2026-12-15T01:00:12.500Z", type="event_msg", payload=dict(type="task_complete")),
+        ]
+        metrics = benchmark.session_metrics(events)
+        self.assertEqual(metrics["uncached_input_tokens"], 80)
+        self.assertEqual(metrics["tool_calls"], 2)
+        self.assertEqual(metrics["elapsed_seconds"], 12.5)
+        self.assertEqual(metrics["total_tokens"], 580)
+
     def setUp(self):
         self.row = dict(
             case="replay",

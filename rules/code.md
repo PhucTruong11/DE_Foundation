@@ -6,11 +6,18 @@
 
 | Loại việc | Trước khi sửa | Dừng khi |
 |---|---|---|
-| Tài liệu, cấu hình nhỏ | Đọc người dùng trực tiếp và vị trí tác động | Ví dụ hoặc cấu hình được kiểm tra, diff không lan rộng |
-| Bug | Tái hiện đầu vào lỗi, lần theo caller tới bước đầu tiên sai | Test đỏ vì đúng lỗi, xanh sau sửa, ca hợp lệ cũ còn đúng |
+| Tài liệu, cấu hình nhỏ | Đọc người dùng trực tiếp và vị trí tác động; link rõ đích chỉ kiểm đường dẫn/tồn tại (hoặc heading nếu có anchor) | Ví dụ hoặc cấu hình được kiểm tra, giữ default/kiểu lỗi/validation, diff sạch, dừng ngay không refactor thừa |
+| Bug | Tái hiện đầu vào lỗi, lần theo caller tới bước đầu tiên sai | Test đỏ vì đúng lỗi (tách lỗi hạ tầng khỏi lỗi logic), xanh sau sửa, ca hợp lệ cũ còn đúng |
 | Hành vi mới | Lấy ví dụ tính tay, hợp đồng, ranh giới đọc/ghi, AC | Mỗi AC bắt buộc có bằng chứng hoặc nêu rõ chặn |
 | Refactor | Đóng băng output và lỗi mong đợi trên fixture trước | Không đổi grain, giá trị, thứ tự cần thiết, lỗi và tác dụng phụ |
-| Tối ưu | Đo bản gốc và cô lập nút thắt | [Đạt mục tiêu và bảo toàn đúng đắn](../skills/de-performance/SKILL.md) |
+| Tối ưu | Đo bản gốc và cô lập nút thắt | [Đạt mục tiêu và bảo toàn đúng đắn](../skills/de-performance/SKILL.md); với replay phải chứng minh không ghi dòng không đổi, persist thay đổi hợp lệ, không lùi mốc, không mất dữ liệu, kiểm lỗi/phục hồi và đối soát |
+
+## Điều kiện dừng và phạm vi
+
+- Trước khi sửa, chốt đầu ra, điều giữ nguyên, test tối thiểu và điều kiện dừng (việc Fast có thể giữ ngay trong ngữ cảnh, không tạo tài liệu thừa).
+- Thông báo lỗi cấu hình cục bộ chỉ sửa đúng nội dung, giữ nguyên default, điều kiện validation và kiểu exception; chạy test đích, kiểm diff sạch rồi dừng.
+- Nếu phát hiện vị trí đích không có lớp hiển thị mà chạm state, watermark hoặc hợp đồng SQL vật lý, dừng nhánh rủi ro đó, giữ nguyên mã gốc, **không thêm comment hoặc alias chỉ để tạo diff**; tìm lớp hiển thị được phép hoặc nêu rõ phần mục tiêu chưa đạt và điều cần chốt.
+- Không sửa ngoài phạm vi, không tự nhận PASS khi thiếu bằng chứng. Khi test đỏ, phân biệt lỗi hạ tầng với lỗi logic; chỉ lặp tiếp khi có giả thuyết mới kiểm được.
 
 ## Ponytail trong code DE
 
