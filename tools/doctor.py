@@ -128,13 +128,12 @@ def diagnose(root, agents=None, strict=False):
     if "link" in status.values():
         info["requires_shared_checkout"] = True
     dirty = git(adopt.ROOT, "status", "--porcelain")
-    records = memory.lessons()
-    ids = [
-        row["id"]
-        for row in records
+    conditions = {
+        row["id"]: {field: row[field] for field in ("project", "risk", "applies", "exclude")}
+        for row in memory.find(memory.lessons())
         if row["project"].casefold() == root.name.casefold()
         or set(row["tags"]).intersection(info["domains"])
-    ]
+    }
     ok = all(v in ("link", "copy") for v in status.values())
     return dict(
         project=root.name,
@@ -144,7 +143,8 @@ def diagnose(root, agents=None, strict=False):
         signals=info,
         agents=status,
         warnings=warnings,
-        lessons=ids,
+        lessons=list(conditions),
+        lesson_conditions=conditions,
         status="PASS" if ok and not (strict and warnings) else "FAIL",
         data="NOT_RUN",
         runtime="NOT_RUN",
