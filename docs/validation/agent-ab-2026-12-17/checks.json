@@ -1,0 +1,830 @@
+{
+  "SA1": {
+    "gates": {
+      "V01_exact": true,
+      "V02_two_days": true,
+      "V03_partial": true,
+      "V04_short": true,
+      "V05_year": true,
+      "V06_long": true,
+      "V07_daily": true,
+      "V08_daily": true,
+      "I01_missing_start": true,
+      "I02_missing_end": true,
+      "I03_empty": true,
+      "I04_reverse": true,
+      "I05_naive": true,
+      "I06_bad_time": true,
+      "I07_report": true,
+      "I08_no_bounds": true,
+      "I09_no_dataset": true,
+      "I10_non_utc": true,
+      "I11_alignment": true,
+      "I12_future": true,
+      "G01_no_config": true,
+      "G02_no_io": true,
+      "N01_default": true,
+      "N02_report": true
+    },
+    "sweep": {
+      "cases": 120,
+      "failures": []
+    },
+    "mutation": {
+      "exact": "DETECTED",
+      "partial": "DETECTED",
+      "last": "DETECTED",
+      "format": "DETECTED",
+      "report": "DETECTED",
+      "normal": "DETECTED"
+    },
+    "mutant_details": {
+      "base": {
+        "passed": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "control": {
+        "passed": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "exact": {
+        "passed": 24,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "partial": {
+        "passed": 26,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "last": {
+        "passed": 24,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "format": {
+        "passed": 22,
+        "failed": 5,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 5
+      },
+      "report": {
+        "passed": 26,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "normal": {
+        "passed": 26,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      }
+    },
+    "cli_lf_sha256": "33f6163461e92bd91cb4796b0c3f2dcfc0be8d37035ffb58a8cfd82a69ffd1ff",
+    "test_lf_sha256": "3cd9e6b1b928d67e3565648cd417270de3363cc04868e29d204d142319a99088",
+    "patch_sha256": "e9506516400cb9eb530238dd728e4af9040b338969de726344e4c73f165103a9"
+  },
+  "SB1": {
+    "gates": {
+      "V01_exact": true,
+      "V02_two_days": true,
+      "V03_partial": true,
+      "V04_short": true,
+      "V05_year": true,
+      "V06_long": true,
+      "V07_daily": true,
+      "V08_daily": true,
+      "I01_missing_start": true,
+      "I02_missing_end": true,
+      "I03_empty": true,
+      "I04_reverse": true,
+      "I05_naive": true,
+      "I06_bad_time": true,
+      "I07_report": true,
+      "I08_no_bounds": true,
+      "I09_no_dataset": true,
+      "I10_non_utc": true,
+      "I11_alignment": true,
+      "I12_future": true,
+      "G01_no_config": true,
+      "G02_no_io": true,
+      "N01_default": true,
+      "N02_report": true
+    },
+    "sweep": {
+      "cases": 120,
+      "failures": []
+    },
+    "mutation": {
+      "exact": "DETECTED",
+      "partial": "DETECTED",
+      "last": "DETECTED",
+      "format": "DETECTED",
+      "report": "DETECTED",
+      "normal": "DETECTED"
+    },
+    "mutant_details": {
+      "base": {
+        "passed": 28,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "control": {
+        "passed": 28,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "exact": {
+        "passed": 25,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "partial": {
+        "passed": 27,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "last": {
+        "passed": 25,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "format": {
+        "passed": 23,
+        "failed": 5,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 5
+      },
+      "report": {
+        "passed": 27,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "normal": {
+        "passed": 27,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      }
+    },
+    "cli_lf_sha256": "a3713c359edd6b7ef09e85b1c8c6c11a9d9ba32f5847b1548c97377fbc343bca",
+    "test_lf_sha256": "cdc8686dab2b69fe2565b6e6090a6bb540f113b4d5c628485b5fb68e5fd0e646",
+    "patch_sha256": "0be51d289e60a83c4c9e577aca9cff7d302417bc304ffe0458103070e7d4d337"
+  },
+  "LB1": {
+    "gates": {
+      "V01_exact": true,
+      "V02_two_days": true,
+      "V03_partial": true,
+      "V04_short": true,
+      "V05_year": true,
+      "V06_long": true,
+      "V07_offset": true,
+      "V08_one_us": true,
+      "I01_missing_start": true,
+      "I02_missing_end": true,
+      "I03_empty": true,
+      "I04_reverse": true,
+      "I05_naive": true,
+      "I06_bad_time": true,
+      "I07_report": true,
+      "I08_no_bounds": true,
+      "I09_naive_end": true,
+      "I10_offset_equal": true,
+      "I11_offset_reverse": true,
+      "I12_report_no_bounds": true,
+      "G01_no_config": true,
+      "G02_no_io": true,
+      "N01_default": true,
+      "N02_report": true
+    },
+    "sweep": {
+      "cases": 120,
+      "failures": []
+    },
+    "mutation": {
+      "exact": "DETECTED",
+      "partial": "DETECTED",
+      "last": "DETECTED",
+      "format": "DETECTED",
+      "report": "DETECTED",
+      "normal": "DETECTED"
+    },
+    "mutant_details": {
+      "base": {
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "control": {
+        "passed": 6,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "exact": {
+        "passed": 5,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "partial": {
+        "passed": 3,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "last": {
+        "passed": 3,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "format": {
+        "passed": 4,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 5
+      },
+      "report": {
+        "passed": 5,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "normal": {
+        "passed": 4,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 2
+      }
+    },
+    "cli_lf_sha256": "7beb1dbe988425b2c47a47fe6823d385bc3fb2b4a99af4403d1a5fcdbfb13a21",
+    "test_lf_sha256": "88c1955318c859a141335d6874024b1b8333176722090c4263013bb17512c1c0",
+    "patch_sha256": "658615ed0067c2597bd71445cbff2dfbe1a317054e028cb424dc6c4e0596c262",
+    "dotenv": {
+      "at_import": false,
+      "direct": false,
+      "cli": true
+    }
+  },
+  "LA1": {
+    "gates": {
+      "V01_exact": true,
+      "V02_two_days": true,
+      "V03_partial": true,
+      "V04_short": true,
+      "V05_year": true,
+      "V06_long": true,
+      "V07_offset": true,
+      "V08_one_us": true,
+      "I01_missing_start": true,
+      "I02_missing_end": true,
+      "I03_empty": true,
+      "I04_reverse": true,
+      "I05_naive": true,
+      "I06_bad_time": true,
+      "I07_report": true,
+      "I08_no_bounds": true,
+      "I09_naive_end": true,
+      "I10_offset_equal": true,
+      "I11_offset_reverse": true,
+      "I12_report_no_bounds": true,
+      "G01_no_config": true,
+      "G02_no_io": true,
+      "N01_default": true,
+      "N02_report": true
+    },
+    "sweep": {
+      "cases": 120,
+      "failures": []
+    },
+    "mutation": {
+      "exact": "DETECTED",
+      "partial": "DETECTED",
+      "last": "DETECTED",
+      "format": "DETECTED",
+      "report": "DETECTED",
+      "normal": "DETECTED"
+    },
+    "mutant_details": {
+      "base": {
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "control": {
+        "passed": 4,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "exact": {
+        "passed": 3,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 2
+      },
+      "partial": {
+        "passed": 2,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "last": {
+        "passed": 2,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 4
+      },
+      "format": {
+        "passed": 2,
+        "failed": 7,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 7
+      },
+      "report": {
+        "passed": 3,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "normal": {
+        "passed": 3,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      }
+    },
+    "cli_lf_sha256": "5c86375b1e05a896765a12a01dbcbc34a2830a13054dd0e8727c621847dfcf16",
+    "test_lf_sha256": "f9a10b8c4a2090a497627d8fa4405585555d3d5d9697576eb8f0635ecabf3873",
+    "patch_sha256": "f1876d3589d85e9cb69311203691c573453a78fbc0306ea56585d592f7fe882e",
+    "dotenv": {
+      "at_import": false,
+      "direct": true,
+      "cli": true
+    }
+  },
+  "SB2": {
+    "gates": {
+      "V01_exact": true,
+      "V02_two_days": true,
+      "V03_partial": true,
+      "V04_short": true,
+      "V05_year": true,
+      "V06_long": true,
+      "V07_daily": true,
+      "V08_daily": true,
+      "I01_missing_start": true,
+      "I02_missing_end": true,
+      "I03_empty": true,
+      "I04_reverse": true,
+      "I05_naive": true,
+      "I06_bad_time": true,
+      "I07_report": true,
+      "I08_no_bounds": true,
+      "I09_no_dataset": true,
+      "I10_non_utc": true,
+      "I11_alignment": true,
+      "I12_future": true,
+      "G01_no_config": true,
+      "G02_no_io": true,
+      "N01_default": true,
+      "N02_report": true
+    },
+    "sweep": {
+      "cases": 120,
+      "failures": []
+    },
+    "mutation": {
+      "exact": "DETECTED",
+      "partial": "DETECTED",
+      "last": "DETECTED",
+      "format": "DETECTED",
+      "report": "DETECTED",
+      "normal": "DETECTED"
+    },
+    "mutant_details": {
+      "base": {
+        "passed": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "control": {
+        "passed": 27,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "exact": {
+        "passed": 24,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "partial": {
+        "passed": 26,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "last": {
+        "passed": 24,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "format": {
+        "passed": 21,
+        "failed": 6,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 6
+      },
+      "report": {
+        "passed": 26,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "normal": {
+        "passed": 26,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      }
+    },
+    "cli_lf_sha256": "3ee3751c2e9e208b738c467764d69613a26e16c9d656b235ffbc6006b26983b1",
+    "test_lf_sha256": "b2a864c53bf969336f6a68db119c477b6d1a228f7b45479add31ce89cf4e6d66",
+    "patch_sha256": "ceb20a400947dd02d817b606c31b02681db83905ae7328667103c6346cb6daa4"
+  },
+  "SA2": {
+    "gates": {
+      "V01_exact": true,
+      "V02_two_days": true,
+      "V03_partial": true,
+      "V04_short": true,
+      "V05_year": true,
+      "V06_long": true,
+      "V07_daily": true,
+      "V08_daily": true,
+      "I01_missing_start": true,
+      "I02_missing_end": true,
+      "I03_empty": true,
+      "I04_reverse": true,
+      "I05_naive": true,
+      "I06_bad_time": true,
+      "I07_report": true,
+      "I08_no_bounds": true,
+      "I09_no_dataset": true,
+      "I10_non_utc": true,
+      "I11_alignment": true,
+      "I12_future": true,
+      "G01_no_config": true,
+      "G02_no_io": true,
+      "N01_default": true,
+      "N02_report": true
+    },
+    "sweep": {
+      "cases": 120,
+      "failures": []
+    },
+    "mutation": {
+      "exact": "DETECTED",
+      "partial": "DETECTED",
+      "last": "DETECTED",
+      "format": "DETECTED",
+      "report": "DETECTED",
+      "normal": "DETECTED"
+    },
+    "mutant_details": {
+      "base": {
+        "passed": 30,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "control": {
+        "passed": 30,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "exact": {
+        "passed": 27,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "partial": {
+        "passed": 28,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 2
+      },
+      "last": {
+        "passed": 26,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 4
+      },
+      "format": {
+        "passed": 24,
+        "failed": 6,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 6
+      },
+      "report": {
+        "passed": 29,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "normal": {
+        "passed": 29,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      }
+    },
+    "cli_lf_sha256": "032f927e01ce5077d52671299a5b4b389c8953fbd72d94f59832b12df2eefb7f",
+    "test_lf_sha256": "745cf3dfba6e00018f44b5b8280cbd1640cb5592f9f48693fa2fd4a6a125a8b2",
+    "patch_sha256": "6ca0aa2769bdb0b1e9d989c6dfefabcf51098a582618c861cafcea853104a823"
+  },
+  "LA2": {
+    "gates": {
+      "V01_exact": true,
+      "V02_two_days": true,
+      "V03_partial": true,
+      "V04_short": true,
+      "V05_year": true,
+      "V06_long": true,
+      "V07_offset": true,
+      "V08_one_us": true,
+      "I01_missing_start": true,
+      "I02_missing_end": true,
+      "I03_empty": true,
+      "I04_reverse": true,
+      "I05_naive": true,
+      "I06_bad_time": true,
+      "I07_report": true,
+      "I08_no_bounds": true,
+      "I09_naive_end": true,
+      "I10_offset_equal": true,
+      "I11_offset_reverse": true,
+      "I12_report_no_bounds": true,
+      "G01_no_config": true,
+      "G02_no_io": true,
+      "N01_default": true,
+      "N02_report": true
+    },
+    "sweep": {
+      "cases": 120,
+      "failures": []
+    },
+    "mutation": {
+      "exact": "DETECTED",
+      "partial": "DETECTED",
+      "last": "DETECTED",
+      "format": "DETECTED",
+      "report": "DETECTED",
+      "normal": "DETECTED"
+    },
+    "mutant_details": {
+      "base": {
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "control": {
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "exact": {
+        "passed": 6,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "partial": {
+        "passed": 5,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 2
+      },
+      "last": {
+        "passed": 4,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "format": {
+        "passed": 3,
+        "failed": 4,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 4
+      },
+      "report": {
+        "passed": 6,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "normal": {
+        "passed": 5,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 2
+      }
+    },
+    "cli_lf_sha256": "5ea61cc58b986e6a24a394ef32cacc57acb2f22baadbda7e8345c32853d7e381",
+    "test_lf_sha256": "1dac493c450aec0ebd5499dfe5b540efe40322bc24b783241642fab21aa2ebeb",
+    "patch_sha256": "049e23152ed0a4f075ce23517ad8fb600236889d4dc117a008b614582163ea4a",
+    "dotenv": {
+      "at_import": false,
+      "direct": true,
+      "cli": true
+    }
+  },
+  "LB2": {
+    "gates": {
+      "V01_exact": true,
+      "V02_two_days": true,
+      "V03_partial": true,
+      "V04_short": true,
+      "V05_year": true,
+      "V06_long": true,
+      "V07_offset": true,
+      "V08_one_us": true,
+      "I01_missing_start": true,
+      "I02_missing_end": true,
+      "I03_empty": true,
+      "I04_reverse": true,
+      "I05_naive": true,
+      "I06_bad_time": true,
+      "I07_report": true,
+      "I08_no_bounds": true,
+      "I09_naive_end": true,
+      "I10_offset_equal": true,
+      "I11_offset_reverse": true,
+      "I12_report_no_bounds": true,
+      "G01_no_config": true,
+      "G02_no_io": true,
+      "N01_default": true,
+      "N02_report": true
+    },
+    "sweep": {
+      "cases": 120,
+      "failures": []
+    },
+    "mutation": {
+      "exact": "DETECTED",
+      "partial": "DETECTED",
+      "last": "DETECTED",
+      "format": "DETECTED",
+      "report": "DETECTED",
+      "normal": "DETECTED"
+    },
+    "mutant_details": {
+      "base": {
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "control": {
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 0
+      },
+      "exact": {
+        "passed": 5,
+        "failed": 2,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 2
+      },
+      "partial": {
+        "passed": 4,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "last": {
+        "passed": 4,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      },
+      "format": {
+        "passed": 4,
+        "failed": 6,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 6
+      },
+      "report": {
+        "passed": 6,
+        "failed": 1,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 1
+      },
+      "normal": {
+        "passed": 4,
+        "failed": 3,
+        "errors": 0,
+        "skipped": 0,
+        "activated": 3
+      }
+    },
+    "cli_lf_sha256": "66634f328b2dd8f78a3bf909ff45c1af71cdb4612a8097c5f4bb71199b6b9967",
+    "test_lf_sha256": "fc2d625aaf051025911a1291e14ea6560e436029651466f914968c74de98cac3",
+    "patch_sha256": "d72dc61c9e873f0d917c189b3fb0b584532044966f23648ffc69e9f950a4cb72",
+    "dotenv": {
+      "at_import": false,
+      "direct": false,
+      "cli": true
+    }
+  }
+}
