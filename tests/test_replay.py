@@ -5,6 +5,28 @@ from tools import mutation, replay, route
 
 
 class RouterTests(unittest.TestCase):
+    def test_artifacts_and_orchestration_are_opt_in_by_task(self):
+        direct = route.route("Kiểm tra artifact dbt build trước publish")
+        self.assertEqual(direct["mode"], "critical")
+        self.assertIn("[artifact]", direct["prompt"])
+        self.assertNotIn("[dag]", direct["prompt"])
+        for task in ("Review artifact của `dbt build`", "Kiểm tra private_abc/target/run_results.json",
+                     "Review `run_results.json`"):
+            with self.subTest(task=task):
+                prompt = route.route(task)["prompt"]
+                self.assertIn("[artifact]", prompt)
+                self.assertNotIn("private_abc", prompt)
+        dag = route.route("Tối ưu retry DAG Airflow")
+        self.assertIn("[dag]", dag["prompt"])
+        self.assertIn(route.GUIDES["performance"], dag["prompt"])
+        self.assertNotIn("[artifact]", dag["prompt"])
+        self.assertNotIn("[dag]", route.route("Sửa typo README về Airflow")["prompt"])
+        for task in ("Sửa link trong README về dbt build", "Fix typo in the Airflow DAG guide"):
+            fast = route.route(task)
+            self.assertEqual(fast["mode"], "fast")
+            self.assertFalse(fast["load_skill"])
+            self.assertLess(len(fast["prompt"]), 300)
+
     def test_bilingual_holdout(self):
         cases = {
             "fast": (

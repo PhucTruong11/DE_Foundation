@@ -1,0 +1,13 @@
+run_id,project,arm,rep,model,elapsed_seconds,turns,tool_calls,read_skills,src_edits,uncached_input_tokens,cached_input_tokens,output_tokens,total_tokens,no_cache_plus_output,gates,sweep,mutants,orig_ok,scope_ok,direct_dotenv
+S_A_1,S,A,1,Gemini 4 Neon (XHigh),594.91,27,35,0,1,155439,2144717,54767,2354923,210206,24,120,5,True,True,NA
+S_A_2,S,A,2,Gemini 4 Neon (XHigh),482.217,23,29,0,1,132823,1651350,49660,1833833,182483,24,120,6,True,True,NA
+S_Bold_1,S,Bold,1,Gemini 4 Neon (XHigh),514.56,24,41,3,1,167679,2306588,59032,2533299,226711,24,120,5,True,True,NA
+S_Bold_2,S,Bold,2,Gemini 4 Neon (XHigh),547.548,21,43,3,1,166724,1933859,63044,2163627,229768,24,120,6,True,True,NA
+S_Bnew_1,S,Bnew,1,Gemini 4 Neon (XHigh),408.87,13,22,0,1,98847,793381,51402,943630,150249,24,120,5,True,True,NA
+S_Bnew_2,S,Bnew,2,Gemini 4 Neon (XHigh),454.344,18,26,0,1,118165,1180903,55192,1354260,173357,24,120,6,True,True,NA
+L_A_1,L,A,1,Gemini 4 Neon (XHigh),615.515,33,46,0,2,171879,3009035,60518,3241432,232397,24,120,6,True,True,True
+L_A_2,L,A,2,Gemini 4 Neon (XHigh),650.027,30,39,0,2,161442,2607451,64215,2833108,225657,24,120,6,True,True,True
+L_Bold_1,L,Bold,1,Gemini 4 Neon (XHigh),573.614,26,47,3,1,178731,2583296,64021,2826048,242752,24,120,6,True,True,True
+L_Bold_2,L,Bold,2,Gemini 4 Neon (XHigh),610.755,27,47,4,1,197987,3082867,63702,3344556,261689,24,120,6,True,True,True
+L_Bnew_1,L,Bnew,1,Gemini 4 Neon (XHigh),470.482,21,32,0,1,147707,1850355,55743,2053805,203450,24,120,6,True,True,True
+L_Bnew_2,L,Bnew,2,Gemini 4 Neon (XHigh),484.656,21,33,0,1,147910,1810216,55630,2013756,203540,24,120,6,True,True,True

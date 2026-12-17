@@ -19,6 +19,13 @@ Chốt một mục tiêu có giá trị với người dùng, chẳng hạn báo
 - Đổi metadata có thể giữ giá trị nghiệp vụ. Chỉ tái sử dụng kết quả khi kiểm chứng được cả khóa và dữ liệu thuộc phép kiểm đó. Hash ghép từ từng ngày có thể khác SHA-256 trên toàn bộ dòng theo khóa. Giữ thứ tự và precision của hợp đồng cũ, kiểm cả thay đổi ngoài luồng.
 - Đọc từng partition hoặc batch nếu RAM tăng theo lịch sử. Đo thêm I/O và dung lượng tạm khi sort trên đĩa. Ghi đúng phạm vi đo bộ nhớ, chẳng hạn heap Python, RSS hoặc đỉnh container. Phân biệt giảm parse với giảm byte đọc.
 
+## Khi DAG có nhiều task
+
+1. Vẽ đường phụ thuộc chậm nhất. Đo thời gian thực của cả DAG, khoảng từ model đầu bắt đầu tới model cuối kết thúc và thời gian xử lý do engine báo. Tổng thời gian task đang chạy song song có thể lớn hơn thời gian thực. Không gán toàn bộ chênh lệch cho khởi động container.
+2. So tuần tự → song song giữ graph → song song thêm cache. Khi muốn đo riêng cache, dùng cùng cách khởi tạo schema, policy, dữ liệu và kiểm tra retry. Tách bản gom theo tầng vì thay đổi phạm vi quan sát và chạy lại. Ghi số lần thử, số task phải chạy lại khi một model lỗi và chi phí giữ khóa lúc publish.
+3. Với cache parse, khóa theo đầu vào tương thích, cấu hình, phiên bản và đích. Dùng bản sao riêng cho mỗi lần thử. Kiểm thay đổi, hỏng và thiếu file. Nếu có thể bỏ cache thì parse lại. Phân biệt sao chép thành công với engine thực sự dùng lại cache qua log hoặc chỉ số riêng.
+4. Báo riêng số dòng đọc, ghi, bộ nhớ đỉnh và chi phí đối soát ở từng tầng. Một truy vấn trả vài dòng vẫn có thể quét lịch sử. Một lần replay bỏ ghi event vẫn có thể thay toàn bộ bảng tổng hợp. Dùng [bảng đo](../templates/benchmark.md) riêng cho thử nghiệm cô lập và quan sát sau deploy.
+
 ## Ví dụ quyết định trên số liệu giả lập
 
 Chọn p95 theo hạng làm tròn lên. Với 20 lần hoàn tất, dùng giá trị thứ 19 sau khi xếp tăng dần. Báo cả số lần timeout và quy tắc xử lý đã chốt. Chạy xen kẽ bản gốc/mới với cùng điều kiện, không trộn cache nóng và lạnh.

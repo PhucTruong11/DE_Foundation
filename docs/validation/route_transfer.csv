@@ -1,0 +1,25 @@
+id,workflow,mode,skill,domain,task
+T01,plan,standard,plan,healthcare,Hãy lên kế hoạch đo no-show theo ca trực
+T02,plan,standard,plan,education,Write a plan for LMS course retention
+T03,plan,critical,plan,,Đề xuất phương án phục hồi dữ liệu bị ghi đè
+T04,plan,standard,plan,social,Soạn spec theo dõi tương tác social media
+T05,plan,critical,plan,market,Plan a safe replay for late Binance bars
+T06,plan,standard,plan,manufacturing,Cho tui plan đo chất lượng dây chuyền
+T07,code,standard,pipeline,logistics,Thêm kiểm tra join đơn giao hàng với kiện trong dbt
+T08,code,standard,code,shopping,Viết test cho giỏ hàng quá hạn
+T09,code,critical,pipeline,market,Fix the OHLCV watermark bug using the existing spec
+T10,code,standard,code,saas,Implement a subscription cohort parser
+T11,code,standard,pipeline,,Sửa macro dbt theo góp ý review
+T12,code,standard,pipeline,hospitality,Refactor the dbt model for hotel occupancy
+T13,review,standard,evidence-review,ecommerce,Please review fanout across marketplace order lines and shipments
+T14,review,standard,evidence-review,shopping,Rà soát tỉ lệ bỏ giỏ và checkout
+T15,review,critical,evidence-review,payments,Review rollback khi mất ACK ở payments
+T16,review,standard,evidence-review,,Kiểm chứng bản vá dbt với bằng chứng hiện có
+T17,review,critical,evidence-review,healthcare,Review quy tắc bảo vệ mã bệnh nhân cho phòng khám
+T18,review,standard,evidence-review,social,Explain the reach calculation in a social dashboard
+T19,review>code,standard,evidence-review,,Review then refactor the validator
+T20,plan>code>review,critical,plan,,Plan then implement then review the SCD2 join
+T21,review,standard,evidence-review,,Chỉ review PR ingestion và gợi ý sửa sau
+T22,code>review,standard,pipeline,,Sửa model dbt xong rà soát diff
+T23,code,fast,code,,Đổi tên biến cục bộ trong parser.py
+T24,code,fast,pipeline,,Fix spelling in the Airflow guide about backfill

@@ -80,10 +80,50 @@ class ProjectTests(unittest.TestCase):
     def test_lesson_search_and_validation(self):
         records = memory.lessons()
         self.assertEqual(
-            [r["id"] for r in memory.find(records, "REPLAY", "laplaptech_pipeline")], ["lap-noop"]
+            [r["id"] for r in memory.find(records, "REPLAY", "laplaptech_pipeline",
+                                          risk="replay_noop_write")], ["lap-noop"]
         )
         bad = self.root / "bad.json"
         for rows in [[records[0]] * 2, [dict(records[0], evidence="../file")], [{"id": "x"}]]:
             bad.write_text(json.dumps(rows))
             with self.assertRaises(ValueError):
                 memory.lessons(bad)
+
+    def test_lessons_transfer_only_with_relevant_stack_or_domain(self):
+        readme = self.root / "README.md"
+        readme.write_text("Python PostgreSQL")
+        generic = doctor.diagnose(self.root)["lessons"]
+        self.assertNotIn("lap-retry", generic)
+        self.assertNotIn("lap-dbt-build", generic)
+        readme.write_text("Airflow")
+        result = doctor.diagnose(self.root)
+        self.assertIn("lap-retry", result["lessons"])
+        self.assertNotIn("lap-dbt-build", result["lessons"])
+        readme.write_text("warehouse")
+        (self.root / "dbt_project.yml").write_text("name: shop")
+        result = doctor.diagnose(self.root)
+        self.assertIn("lap-dbt-build", result["lessons"])
+        self.assertNotIn("lap-retry", result["lessons"])
+        self.assertNotIn("stock-watermark", result["lessons"])
+        self.assertTrue(result["lesson_conditions"]["lap-dbt-build"]["exclude"])
+        self.assertEqual(result["runtime"], "NOT_RUN")
+
+    def test_discovery_reuses_router_domains_without_echoing_readme(self):
+        (self.root / "README.md").write_text(
+            "Healthcare, social media, e-commerce, funnel. SECRET_DATA. Payments/Meme docs/hotel/guide.md"
+        )
+        signals = doctor.signals(self.root)
+        self.assertTrue({"healthcare", "social", "ecommerce", "events"} <= set(signals["domains"]))
+        self.assertIn("domains/cases.md#healthcare", signals["domain_guides"])
+        self.assertNotIn("payments", signals["domains"])
+        self.assertNotIn("hospitality", signals["domains"])
+        self.assertNotIn("SECRET_DATA", str(signals))
+
+    def test_laplaptech_lesson_lookup(self):
+        for query, lesson in (("dbt no-op", "lap-dbt-build"), ("atomic gold", "lap-publish"),
+                              ("streaming", "lap-stream"), ("cache parse", "lap-cache"),
+                              ("retry DAG", "lap-retry"), ("parallel", "lap-parallel"),
+                              ("freshness", "lap-today")):
+            with self.subTest(query=query):
+                hits = memory.find(memory.lessons(), query, "laplaptech_pipeline")
+                self.assertIn(lesson, [r["id"] for r in hits])

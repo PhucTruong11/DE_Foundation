@@ -1,0 +1,61 @@
+id,workflow,mode,skill,domain,task
+P01,plan,standard,plan,ecommerce,Lập kế hoạch dbt cho đơn hàng e-commerce
+P02,plan,standard,plan,shopping,Plan KPI giỏ hàng shopping
+P03,plan,critical,plan,healthcare,Chỉ lập plan cho healthcare có PII
+P04,plan,standard,plan,social,Viết spec đo reach mạng xã hội
+P05,plan,critical,plan,,Plan replay event của LapLapTech
+P06,plan,standard,plan,,Plan dbt build checks
+P07,plan,standard,plan,education,Lập kế hoạch join lớp học giáo dục
+P08,plan,critical,plan,logistics,Plan backfill cho logistics
+P09,plan,standard,plan,hospitality,Thiết kế kế hoạch KPI khách sạn
+P10,plan,standard,plan,saas,Plan dashboard SaaS
+P11,plan,critical,plan,,Lập kế hoạch đổi watermark của Stock_Prediction
+P12,plan,standard,plan,,Đề xuất phương án tối ưu Airflow trước khi làm
+P13,plan,standard,plan,,Chỉ lập kế hoạch chỉnh parser
+P14,plan,critical,plan,,Lập spec SCD2 cho bảng sản phẩm
+P15,plan,standard,plan,,Plan a null check
+C01,code,standard,pipeline,healthcare,Thêm model dbt theo lịch hẹn y tế
+C02,code,standard,pipeline,ecommerce,Fix join thương mại điện tử bị nhân bản
+C03,code,standard,code,shopping,Sửa hàm tính số giỏ shopping
+C04,code,standard,code,social,Implement social media reach calculation
+C05,code,standard,pipeline,,Sửa kiểm tra dbt build cho LapLapTech
+C06,code,critical,pipeline,,Sửa replay OHLCV của Stock_Prediction
+C07,code,standard,code,,Implement the approved plan for parser validation
+C08,code,standard,pipeline,,Triển khai theo kế hoạch cho dbt
+C09,code,standard,code,,Sửa lỗi parser
+C10,code,critical,pipeline,,Đổi điều kiện watermark
+C11,code,critical,pipeline,payments,Sửa logic thanh toán
+C12,code,standard,pipeline,manufacturing,Thêm test schema drift cho sản xuất
+C13,code,standard,pipeline,,Optimize dbt join for daily events
+C14,code,standard,code,,Fix query plan renderer
+C15,code,standard,pipeline,,Tối ưu retry DAG Airflow
+R01,review,standard,evidence-review,healthcare,Review code healthcare cho lịch hẹn
+R02,review,standard,evidence-review,ecommerce,Review join đơn hàng ecommerce
+R03,review,standard,evidence-review,shopping,Review KPI shopping
+R04,review,standard,evidence-review,social,Review dbt build của mạng xã hội
+R05,review,critical,evidence-review,,Review replay payload LapLapTech
+R06,review,critical,evidence-review,,Review backfill Stock_Prediction chỉ đọc
+R07,review,standard,evidence-review,,Review query plan for daily events
+R08,review,standard,evidence-review,,Review GitHub PR cho pipeline
+R09,review,standard,evidence-review,,Review code parser
+R10,review,standard,evidence-review,,Rà soát diff Airflow
+R11,review,standard,evidence-review,,Review performance benchmark
+R12,review,critical,evidence-review,,Chỉ review code đổi grain
+R13,review,critical,evidence-review,,Review dbt build trước publish
+R14,review,standard,evidence-review,,Code review theo spec
+R15,review,standard,evidence-review,,Review schema drift
+M01,plan>code>review,standard,plan,,Lập plan rồi code rồi review dbt
+M02,review>code,standard,evidence-review,,Review rồi sửa lỗi pipeline
+M03,code>review,standard,code,,Implement parser and review code
+M04,review>plan,critical,evidence-review,,Review replay rồi lập kế hoạch
+M05,plan>code,standard,plan,,Plan and implement dbt checks
+M06,review,standard,evidence-review,,Chỉ review code dbt và đề xuất cách sửa
+M07,plan,standard,plan,,Chỉ lập plan sửa logic ingestion chưa code
+M08,review,standard,evidence-review,,Review code theo plan đã duyệt
+M09,code>review,critical,pipeline,,Sửa watermark rồi review lại
+M10,review,critical,evidence-review,,Review migration không sửa file
+F01,code,fast,code,,Đổi tên biến cục bộ trong src/parser.py
+F02,code,fast,pipeline,,Sửa link README về dbt build
+F03,code,fast,code,,Fix typo in docs about healthcare
+F04,code,fast,pipeline,,Sửa typo README pipeline
+F05,code,fast,code,,Đổi thông báo lỗi cấu hình cục bộ

@@ -1,0 +1,26 @@
+--- a/tmp/route-v4/before.py
++++ b/tmp/route-v4/before.py
+@@ -7,0 +8,10 @@
++    "artifact": (
++        ("dbt build", "artifact dbt", "dbt artifact", "dbt exposure", "require_build"),
++        "So ID và trạng thái với manifest theo phạm vi chạy. Thử thiếu test nhưng đủ số dòng, "
++        "ID trùng và exposure no-op. Xác minh run/attempt trước khi retry (R11).",
++    ),
++    "dag": (
++        ("airflow", "cosmos", "dag"),
++        "So ID và cạnh của graph đã nạp với release, kiểm pool, writer và lịch đang chờ. "
++        "Retry cha phải loại kết quả con cũ. Giữ nhánh độc lập (R12–R13).",
++    ),
+@@ -60 +70 @@
+-    "count": "Đếm ghi thật từng khóa, replay giống hệt ghi 0.",
++    "count": "Đếm ghi thật theo khóa và tầng. Replay giống hệt phải ghi 0 ở tầng cam kết bỏ ghi.",
+@@ -212,0 +223,3 @@
++    def is_build_result(path):
++        return path.replace("\\", "/").rsplit("/", 1)[-1] == "run_results.json"
++
+@@ -218,0 +232,2 @@
++        if is_build_result(token):
++            return "__codepath__ dbt artifact"
+@@ -227,0 +243,2 @@
++        if span.startswith("`") and (inner in RISKS["artifact"][0] or is_build_result(inner)):
++            return "dbt artifact"

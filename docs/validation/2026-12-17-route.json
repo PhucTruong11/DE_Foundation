@@ -1,0 +1,2052 @@
+{
+  "cases_sha256": {
+    "route_workflow.csv": "aa36511fef8c2c4057af8f9b88239a654e9673319fb5362b8406430490ee75a6",
+    "route_transfer.csv": "acb616934d17f7f193ab56d41582b2c0647318168e5a592cb8fd2bb171558b7d"
+  },
+  "script_sha256": "b48c9885bb5bbccfb02bcdc39152e27790805a529daf01d2454c71ef9728eb8a",
+  "python": "3.13.15",
+  "tiktoken": "0.14.0",
+  "encoding": "o200k_base",
+  "A": {
+    "sha256": "0ec3f9c6c313632770431336ba0502a77dea8e33df50f4d673eb6ed660bb63c6",
+    "rows": [
+      {
+        "id": "P01",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 132,
+        "json_tokens": 188
+      },
+      {
+        "id": "P02",
+        "skill": "discovery",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 45,
+        "json_tokens": 102
+      },
+      {
+        "id": "P03",
+        "skill": "plan",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 116,
+        "json_tokens": 172
+      },
+      {
+        "id": "P04",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 41,
+        "json_tokens": 96
+      },
+      {
+        "id": "P05",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 349,
+        "json_tokens": 416
+      },
+      {
+        "id": "P06",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 177,
+        "json_tokens": 235
+      },
+      {
+        "id": "P07",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 186,
+        "json_tokens": 243
+      },
+      {
+        "id": "P08",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 349,
+        "json_tokens": 416
+      },
+      {
+        "id": "P09",
+        "skill": "discovery",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 45,
+        "json_tokens": 102
+      },
+      {
+        "id": "P10",
+        "skill": "discovery",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 45,
+        "json_tokens": 102
+      },
+      {
+        "id": "P11",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 349,
+        "json_tokens": 416
+      },
+      {
+        "id": "P12",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 209,
+        "json_tokens": 267
+      },
+      {
+        "id": "P13",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 41,
+        "json_tokens": 96
+      },
+      {
+        "id": "P14",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 276,
+        "json_tokens": 337
+      },
+      {
+        "id": "P15",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 41,
+        "json_tokens": 96
+      },
+      {
+        "id": "C01",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 132,
+        "json_tokens": 188
+      },
+      {
+        "id": "C02",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 186,
+        "json_tokens": 243
+      },
+      {
+        "id": "C03",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 119,
+        "json_tokens": 174
+      },
+      {
+        "id": "C04",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 119,
+        "json_tokens": 174
+      },
+      {
+        "id": "C05",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 177,
+        "json_tokens": 235
+      },
+      {
+        "id": "C06",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 361,
+        "json_tokens": 428
+      },
+      {
+        "id": "C07",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 41,
+        "json_tokens": 96
+      },
+      {
+        "id": "C08",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 132,
+        "json_tokens": 188
+      },
+      {
+        "id": "C09",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 119,
+        "json_tokens": 174
+      },
+      {
+        "id": "C10",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 349,
+        "json_tokens": 416
+      },
+      {
+        "id": "C11",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 217,
+        "json_tokens": 277
+      },
+      {
+        "id": "C12",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 177,
+        "json_tokens": 234
+      },
+      {
+        "id": "C13",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 186,
+        "json_tokens": 243
+      },
+      {
+        "id": "C14",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 41,
+        "json_tokens": 96
+      },
+      {
+        "id": "C15",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 209,
+        "json_tokens": 267
+      },
+      {
+        "id": "R01",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 47,
+        "json_tokens": 104
+      },
+      {
+        "id": "R02",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 103,
+        "json_tokens": 160
+      },
+      {
+        "id": "R03",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 47,
+        "json_tokens": 104
+      },
+      {
+        "id": "R04",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 94,
+        "json_tokens": 152
+      },
+      {
+        "id": "R05",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 350,
+        "json_tokens": 417
+      },
+      {
+        "id": "R06",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 360,
+        "json_tokens": 428
+      },
+      {
+        "id": "R07",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 47,
+        "json_tokens": 104
+      },
+      {
+        "id": "R08",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 49,
+        "json_tokens": 105
+      },
+      {
+        "id": "R09",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 47,
+        "json_tokens": 104
+      },
+      {
+        "id": "R10",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 180,
+        "json_tokens": 238
+      },
+      {
+        "id": "R11",
+        "skill": "performance",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 49,
+        "json_tokens": 104
+      },
+      {
+        "id": "R12",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 215,
+        "json_tokens": 276
+      },
+      {
+        "id": "R13",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 262,
+        "json_tokens": 324
+      },
+      {
+        "id": "R14",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 47,
+        "json_tokens": 104
+      },
+      {
+        "id": "R15",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 94,
+        "json_tokens": 151
+      },
+      {
+        "id": "M01",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 49,
+        "json_tokens": 105
+      },
+      {
+        "id": "M02",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 49,
+        "json_tokens": 105
+      },
+      {
+        "id": "M03",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 47,
+        "json_tokens": 107
+      },
+      {
+        "id": "M04",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 349,
+        "json_tokens": 416
+      },
+      {
+        "id": "M05",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 132,
+        "json_tokens": 191
+      },
+      {
+        "id": "M06",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 49,
+        "json_tokens": 108
+      },
+      {
+        "id": "M07",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 132,
+        "json_tokens": 188
+      },
+      {
+        "id": "M08",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 47,
+        "json_tokens": 104
+      },
+      {
+        "id": "M09",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 349,
+        "json_tokens": 416
+      },
+      {
+        "id": "M10",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 226,
+        "json_tokens": 288
+      },
+      {
+        "id": "F01",
+        "skill": "code",
+        "mode": "fast",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 84,
+        "json_tokens": 138
+      },
+      {
+        "id": "F02",
+        "skill": "pipeline",
+        "mode": "fast",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 72,
+        "json_tokens": 128
+      },
+      {
+        "id": "F03",
+        "skill": "code",
+        "mode": "fast",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 72,
+        "json_tokens": 127
+      },
+      {
+        "id": "F04",
+        "skill": "pipeline",
+        "mode": "fast",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 72,
+        "json_tokens": 128
+      },
+      {
+        "id": "F05",
+        "skill": "code",
+        "mode": "fast",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 84,
+        "json_tokens": 138
+      },
+      {
+        "id": "T01",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 41,
+        "json_tokens": 96
+      },
+      {
+        "id": "T02",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 41,
+        "json_tokens": 96
+      },
+      {
+        "id": "T03",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 217,
+        "json_tokens": 277
+      },
+      {
+        "id": "T04",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 41,
+        "json_tokens": 96
+      },
+      {
+        "id": "T05",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 349,
+        "json_tokens": 416
+      },
+      {
+        "id": "T06",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 41,
+        "json_tokens": 96
+      },
+      {
+        "id": "T07",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 186,
+        "json_tokens": 243
+      },
+      {
+        "id": "T08",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 119,
+        "json_tokens": 174
+      },
+      {
+        "id": "T09",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 361,
+        "json_tokens": 428
+      },
+      {
+        "id": "T10",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 119,
+        "json_tokens": 174
+      },
+      {
+        "id": "T11",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 49,
+        "json_tokens": 105
+      },
+      {
+        "id": "T12",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 132,
+        "json_tokens": 188
+      },
+      {
+        "id": "T13",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 103,
+        "json_tokens": 163
+      },
+      {
+        "id": "T14",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 119,
+        "json_tokens": 177
+      },
+      {
+        "id": "T15",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 215,
+        "json_tokens": 276
+      },
+      {
+        "id": "T16",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 49,
+        "json_tokens": 105
+      },
+      {
+        "id": "T17",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 47,
+        "json_tokens": 104
+      },
+      {
+        "id": "T18",
+        "skill": "discovery",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 45,
+        "json_tokens": 102
+      },
+      {
+        "id": "T19",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 47,
+        "json_tokens": 104
+      },
+      {
+        "id": "T20",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 330,
+        "json_tokens": 392
+      },
+      {
+        "id": "T21",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": false,
+        "prompt_tokens": 49,
+        "json_tokens": 108
+      },
+      {
+        "id": "T22",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 132,
+        "json_tokens": 188
+      },
+      {
+        "id": "T23",
+        "skill": "code",
+        "mode": "fast",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 84,
+        "json_tokens": 138
+      },
+      {
+        "id": "T24",
+        "skill": "pipeline",
+        "mode": "fast",
+        "workflow": null,
+        "domains": [],
+        "read_only": null,
+        "edit_cue": true,
+        "prompt_tokens": 72,
+        "json_tokens": 128
+      }
+    ],
+    "us_per_task": [
+      558.357,
+      575.988,
+      573.144,
+      554.267,
+      572.498,
+      565.585,
+      540.626,
+      584.868,
+      570.404,
+      577.006,
+      567.376,
+      628.092,
+      540.439,
+      565.313,
+      547.493,
+      604.454,
+      568.774,
+      577.383,
+      574.624,
+      563.904,
+      568.83,
+      567.139,
+      543.944,
+      553.732,
+      582.451,
+      615.979,
+      582.16,
+      552.558,
+      554.639,
+      558.142
+    ],
+    "cli_ms": [
+      74.515,
+      72.293,
+      68.127,
+      69.586,
+      70.793,
+      82.258,
+      74.203,
+      77.394,
+      71.644,
+      69.227,
+      70.658,
+      69.377,
+      72.979,
+      72.177,
+      70.304,
+      80.268,
+      73.328,
+      72.676,
+      72.797,
+      89.104,
+      90.409,
+      87.157,
+      74.314,
+      66.048
+    ]
+  },
+  "B": {
+    "sha256": "49428ecaffbb8272fbe4570b1145a3578af3db9abe00ee8d0b2db1ea67053f18",
+    "rows": [
+      {
+        "id": "P01",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [
+          "ecommerce"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 71,
+        "json_tokens": 148
+      },
+      {
+        "id": "P02",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [
+          "shopping"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 77,
+        "json_tokens": 154
+      },
+      {
+        "id": "P03",
+        "skill": "plan",
+        "mode": "critical",
+        "workflow": "plan",
+        "domains": [
+          "healthcare"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 109,
+        "json_tokens": 187
+      },
+      {
+        "id": "P04",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [
+          "social"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 52,
+        "json_tokens": 127
+      },
+      {
+        "id": "P05",
+        "skill": "plan",
+        "mode": "critical",
+        "workflow": "plan",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 293,
+        "json_tokens": 377
+      },
+      {
+        "id": "P06",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 130,
+        "json_tokens": 205
+      },
+      {
+        "id": "P07",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [
+          "education"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 146,
+        "json_tokens": 224
+      },
+      {
+        "id": "P08",
+        "skill": "plan",
+        "mode": "critical",
+        "workflow": "plan",
+        "domains": [
+          "logistics"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 301,
+        "json_tokens": 390
+      },
+      {
+        "id": "P09",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [
+          "hospitality"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 78,
+        "json_tokens": 156
+      },
+      {
+        "id": "P10",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [
+          "saas"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 78,
+        "json_tokens": 156
+      },
+      {
+        "id": "P11",
+        "skill": "plan",
+        "mode": "critical",
+        "workflow": "plan",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 293,
+        "json_tokens": 377
+      },
+      {
+        "id": "P12",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 162,
+        "json_tokens": 237
+      },
+      {
+        "id": "P13",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 45,
+        "json_tokens": 116
+      },
+      {
+        "id": "P14",
+        "skill": "plan",
+        "mode": "critical",
+        "workflow": "plan",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 200,
+        "json_tokens": 276
+      },
+      {
+        "id": "P15",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 45,
+        "json_tokens": 116
+      },
+      {
+        "id": "C01",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [
+          "healthcare"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 84,
+        "json_tokens": 161
+      },
+      {
+        "id": "C02",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [
+          "ecommerce"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 138,
+        "json_tokens": 216
+      },
+      {
+        "id": "C03",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [
+          "shopping"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 65,
+        "json_tokens": 139
+      },
+      {
+        "id": "C04",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [
+          "social"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 65,
+        "json_tokens": 139
+      },
+      {
+        "id": "C05",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 121,
+        "json_tokens": 195
+      },
+      {
+        "id": "C06",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": "code",
+        "domains": [
+          "market"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 286,
+        "json_tokens": 374
+      },
+      {
+        "id": "C07",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 58,
+        "json_tokens": 128
+      },
+      {
+        "id": "C08",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 76,
+        "json_tokens": 148
+      },
+      {
+        "id": "C09",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 58,
+        "json_tokens": 128
+      },
+      {
+        "id": "C10",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 269,
+        "json_tokens": 353
+      },
+      {
+        "id": "C11",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": "code",
+        "domains": [
+          "payments"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 102,
+        "json_tokens": 180
+      },
+      {
+        "id": "C12",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [
+          "manufacturing"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 129,
+        "json_tokens": 207
+      },
+      {
+        "id": "C13",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 130,
+        "json_tokens": 203
+      },
+      {
+        "id": "C14",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 58,
+        "json_tokens": 128
+      },
+      {
+        "id": "C15",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 153,
+        "json_tokens": 227
+      },
+      {
+        "id": "R01",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [
+          "healthcare"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 50,
+        "json_tokens": 129
+      },
+      {
+        "id": "R02",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [
+          "ecommerce"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 144,
+        "json_tokens": 226
+      },
+      {
+        "id": "R03",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [
+          "shopping"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 74,
+        "json_tokens": 154
+      },
+      {
+        "id": "R04",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [
+          "social"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 134,
+        "json_tokens": 215
+      },
+      {
+        "id": "R05",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 291,
+        "json_tokens": 377
+      },
+      {
+        "id": "R06",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 290,
+        "json_tokens": 376
+      },
+      {
+        "id": "R07",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 42,
+        "json_tokens": 116
+      },
+      {
+        "id": "R08",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 60,
+        "json_tokens": 135
+      },
+      {
+        "id": "R09",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 42,
+        "json_tokens": 116
+      },
+      {
+        "id": "R10",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 130,
+        "json_tokens": 208
+      },
+      {
+        "id": "R11",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 71,
+        "json_tokens": 146
+      },
+      {
+        "id": "R12",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 98,
+        "json_tokens": 173
+      },
+      {
+        "id": "R13",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 183,
+        "json_tokens": 262
+      },
+      {
+        "id": "R14",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 42,
+        "json_tokens": 116
+      },
+      {
+        "id": "R15",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 127,
+        "json_tokens": 204
+      },
+      {
+        "id": "M01",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan>code>review",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 144,
+        "json_tokens": 224
+      },
+      {
+        "id": "M02",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review>code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 112,
+        "json_tokens": 190
+      },
+      {
+        "id": "M03",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": "code>review",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 94,
+        "json_tokens": 172
+      },
+      {
+        "id": "M04",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": "review>plan",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 329,
+        "json_tokens": 420
+      },
+      {
+        "id": "M05",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan>code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 115,
+        "json_tokens": 194
+      },
+      {
+        "id": "M06",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 60,
+        "json_tokens": 135
+      },
+      {
+        "id": "M07",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 63,
+        "json_tokens": 135
+      },
+      {
+        "id": "M08",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 42,
+        "json_tokens": 116
+      },
+      {
+        "id": "M09",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": "code>review",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 305,
+        "json_tokens": 394
+      },
+      {
+        "id": "M10",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 98,
+        "json_tokens": 173
+      },
+      {
+        "id": "F01",
+        "skill": "code",
+        "mode": "fast",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 52,
+        "json_tokens": 122
+      },
+      {
+        "id": "F02",
+        "skill": "pipeline",
+        "mode": "fast",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": false,
+        "prompt_tokens": 40,
+        "json_tokens": 112
+      },
+      {
+        "id": "F03",
+        "skill": "code",
+        "mode": "fast",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": false,
+        "prompt_tokens": 40,
+        "json_tokens": 111
+      },
+      {
+        "id": "F04",
+        "skill": "pipeline",
+        "mode": "fast",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": false,
+        "prompt_tokens": 40,
+        "json_tokens": 112
+      },
+      {
+        "id": "F05",
+        "skill": "code",
+        "mode": "fast",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 52,
+        "json_tokens": 122
+      },
+      {
+        "id": "T01",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [
+          "healthcare"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 53,
+        "json_tokens": 129
+      },
+      {
+        "id": "T02",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [
+          "education"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 52,
+        "json_tokens": 127
+      },
+      {
+        "id": "T03",
+        "skill": "plan",
+        "mode": "critical",
+        "workflow": "plan",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 101,
+        "json_tokens": 174
+      },
+      {
+        "id": "T04",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [
+          "social"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 52,
+        "json_tokens": 127
+      },
+      {
+        "id": "T05",
+        "skill": "plan",
+        "mode": "critical",
+        "workflow": "plan",
+        "domains": [
+          "market"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 298,
+        "json_tokens": 386
+      },
+      {
+        "id": "T06",
+        "skill": "plan",
+        "mode": "standard",
+        "workflow": "plan",
+        "domains": [
+          "manufacturing"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 53,
+        "json_tokens": 129
+      },
+      {
+        "id": "T07",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [
+          "logistics"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 138,
+        "json_tokens": 216
+      },
+      {
+        "id": "T08",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [
+          "shopping"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 65,
+        "json_tokens": 139
+      },
+      {
+        "id": "T09",
+        "skill": "pipeline",
+        "mode": "critical",
+        "workflow": "code",
+        "domains": [
+          "market"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 286,
+        "json_tokens": 374
+      },
+      {
+        "id": "T10",
+        "skill": "code",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [
+          "saas"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 66,
+        "json_tokens": 141
+      },
+      {
+        "id": "T11",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 76,
+        "json_tokens": 148
+      },
+      {
+        "id": "T12",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code",
+        "domains": [
+          "hospitality"
+        ],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 84,
+        "json_tokens": 161
+      },
+      {
+        "id": "T13",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [
+          "ecommerce"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 144,
+        "json_tokens": 226
+      },
+      {
+        "id": "T14",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [
+          "shopping"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 49,
+        "json_tokens": 127
+      },
+      {
+        "id": "T15",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": "review",
+        "domains": [
+          "payments"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 105,
+        "json_tokens": 184
+      },
+      {
+        "id": "T16",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 60,
+        "json_tokens": 135
+      },
+      {
+        "id": "T17",
+        "skill": "evidence-review",
+        "mode": "critical",
+        "workflow": "review",
+        "domains": [
+          "healthcare"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 106,
+        "json_tokens": 186
+      },
+      {
+        "id": "T18",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [
+          "social"
+        ],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 74,
+        "json_tokens": 154
+      },
+      {
+        "id": "T19",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review>code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 94,
+        "json_tokens": 171
+      },
+      {
+        "id": "T20",
+        "skill": "plan",
+        "mode": "critical",
+        "workflow": "plan>code>review",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 298,
+        "json_tokens": 383
+      },
+      {
+        "id": "T21",
+        "skill": "evidence-review",
+        "mode": "standard",
+        "workflow": "review",
+        "domains": [],
+        "read_only": true,
+        "edit_cue": false,
+        "prompt_tokens": 60,
+        "json_tokens": 135
+      },
+      {
+        "id": "T22",
+        "skill": "pipeline",
+        "mode": "standard",
+        "workflow": "code>review",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 112,
+        "json_tokens": 189
+      },
+      {
+        "id": "T23",
+        "skill": "code",
+        "mode": "fast",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": true,
+        "prompt_tokens": 52,
+        "json_tokens": 122
+      },
+      {
+        "id": "T24",
+        "skill": "pipeline",
+        "mode": "fast",
+        "workflow": "code",
+        "domains": [],
+        "read_only": false,
+        "edit_cue": false,
+        "prompt_tokens": 40,
+        "json_tokens": 112
+      }
+    ],
+    "us_per_task": [
+      74.823,
+      79.193,
+      72.542,
+      78.142,
+      83.523,
+      68.815,
+      76.799,
+      81.996,
+      74.685,
+      79.577,
+      78.555,
+      76.78,
+      75.795,
+      73.683,
+      74.458,
+      78.094,
+      81.198,
+      78.48,
+      73.145,
+      74.637,
+      79.307,
+      83.32,
+      81.908,
+      94.917,
+      76.431,
+      76.613,
+      79.569,
+      74.446,
+      75.794,
+      79.046
+    ],
+    "cli_ms": [
+      70.773,
+      71.763,
+      72.562,
+      71.195,
+      71.329,
+      69.844,
+      75.721,
+      67.751,
+      76.878,
+      73.371,
+      72.155,
+      71.955,
+      70.636,
+      73.792,
+      72.345,
+      76.88,
+      67.972,
+      71.835,
+      70.228,
+      70.034,
+      89.486,
+      95.123,
+      68.881,
+      69.252
+    ]
+  }
+}

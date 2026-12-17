@@ -1,5 +1,7 @@
 # Data Engineering Agent Toolkit
 
+**v1.0 Stable · 17/12/2026** — Router giữ mức Critical khi yêu cầu có bước replay thật và giữ bước code khi người dùng chỉ giới hạn phạm vi review diff. Xem [các ca hồi quy](tests/test_workflow.py) và [cách kiểm tra toolkit](#kiểm-tra-toolkit).
+
 Bộ công cụ giúp **dev giao việc, kiểm tra và duyệt code do AI viết** cho các dự án Data Engineering. Agent dùng chung quy tắc qua tệp hướng dẫn của từng dự án. Các công cụ Python chạy cục bộ giúp dev kiểm tra hợp đồng dữ liệu, đối soát theo khóa và thử xem test có bắt được lỗi khi chạy lại pipeline hay không.
 
 [Chạy thử](#chạy-thử-trong-5-phút) · [Áp dụng cho dự án](#áp-dụng-cho-dự-án) · [Kiến trúc](#kiến-trúc) · [Cây thư mục](#cây-thư-mục) · [Hướng dẫn theo công việc](#hướng-dẫn-theo-công-việc) · [Kết quả thử nghiệm](#kết-quả-thử-nghiệm)
@@ -10,13 +12,15 @@ Bộ công cụ giúp **dev giao việc, kiểm tra và duyệt code do AI viế
 
 [Phóng to bản SVG](docs/diagrams/01-system-overview.svg) · [Xem bản PNG](docs/diagrams/01-system-overview.png) · [Quy tắc chọn mức](rules/core.md) · [Quy trình AI-DLC](playbooks/ai-dlc.md)
 
+Số test trên poster là mốc của phiên bản trước đợt LapLapTech. Xem [bài học mới và số liệu thực tế](docs/validation/2026-12-17-laplaptech.md) hoặc chạy bộ test trên checkout hiện tại.
+
 | Luồng | Thành phần | Cách hoạt động |
 |---|---|---|
-| **A1–A3** | Dự án đích, cài đặt và yêu cầu | [adopt.py](tools/adopt.py) gắn khối chỉ dẫn cho 5 adapter (`link` hoặc gói `copy` 52 tệp). Agent đọc chỉ dẫn dự án trước và giữ đúng giới hạn quyền được giao. |
+| **A1–A3** | Dự án đích, cài đặt và yêu cầu | [adopt.py](tools/adopt.py) gắn khối chỉ dẫn cho 5 adapter. Mặc định `link` dùng chung toolkit. Chỉ dùng `copy` khi cần gói độc lập. |
 | **F1–F6** | Điều phối theo tác động (P1–P3) | Agent chọn mức theo độ phức tạp × rủi ro rồi đọc mã nguồn để đánh giá lại. [route.py](tools/route.py) là công cụ gợi ý tùy chọn, nhận tín hiệu qua `--observed`. Agent kiểm tra theo mức `Fast`/`Standard`/`Critical` rồi bàn giao cho dev. |
 | **R1–R2** | Nâng mức rủi ro ẩn & hàng rào | Khi phát hiện rủi ro state, watermark, SQL hoặc công bố sau khi đọc nguồn, agent báo 1 dòng nâng thẳng `Fast → Critical` trước khi sửa và không tạo comment/alias giả. |
 | **K1–K3** | Quy tắc, 9 skill và bài học | [rules/core.md](rules/core.md), 9 skill và [memory.py](tools/memory.py) nạp tri thức theo nhu cầu và chỉ đưa bài học đã xác minh (`verified`) khớp điều kiện áp dụng. |
-| **V1–V3** | Kiểm chứng cục bộ, doctor và CI | [contract.py](tools/contract.py), [reconcile.py](tools/reconcile.py), [replay.py](tools/replay.py), [benchmark.py](tools/benchmark.py) và [doctor.py](tools/doctor.py) kiểm chứng độc lập, ghi `PASS`/`FAIL`/`NOT_RUN` và chốt qua CI 80 test. |
+| **V1–V3** | Kiểm chứng cục bộ, doctor và CI | [contract.py](tools/contract.py), [reconcile.py](tools/reconcile.py), [replay.py](tools/replay.py), [dbt_evidence.py](tools/dbt_evidence.py), [benchmark.py](tools/benchmark.py) và [doctor.py](tools/doctor.py) kiểm tra từng loại bằng chứng. Ghi `PASS`/`FAIL`/`NOT_RUN` theo phạm vi. |
 
 Các quy tắc được agent và dev áp dụng qua tệp hướng dẫn. Để bắt buộc điều kiện phát hành, dự án cần cấu hình CI, review và quyền truy cập phù hợp. Các công cụ kiểm chứng chỉ kết luận trên đầu vào được cung cấp. Xem [giới hạn khi áp dụng](ADOPTION.md).
 
@@ -119,6 +123,8 @@ data-engineering-agent-toolkit/
 │   └── de-git/                       Nhánh, commit và PR
 ├── playbooks/                        AI-DLC, nghiệp vụ, Git, review và vận hành
 ├── domains/                          Câu hỏi theo ngành và ví dụ KPI
+│   ├── cases.md                      10 bài tập từ lịch khám đến chất lượng sản xuất
+│   └── product.md, market.md, defi.md Hành vi, dữ liệu thị trường và DeFi
 ├── templates/                        Spec, kế hoạch, benchmark và bàn giao
 ├── tools/
 │   ├── README.md                     Cú pháp, mã thoát và giới hạn
@@ -129,6 +135,7 @@ data-engineering-agent-toolkit/
 │   ├── contract.py                   Kiểm hợp đồng dữ liệu
 │   ├── reconcile.py                  Đối soát CSV theo khóa
 │   ├── replay.py                     Chạy bộ ca replay mẫu
+│   ├── dbt_evidence.py               So ID và trạng thái trong artifact dbt build
 │   ├── mutation.py                   Kiểm tra khả năng phát hiện lỗi
 │   └── benchmark.py                  Đo thời gian, token và tổng hợp kết quả
 ├── examples/
@@ -147,9 +154,11 @@ data-engineering-agent-toolkit/
 
 | Khi cần | Tài liệu và đầu ra |
 |---|---|
-| Làm rõ KPI | [Câu hỏi theo 9 domain](domains/README.md) · [Phỏng vấn nghiệp vụ](playbooks/business.md) · [Mẫu case](templates/case-study.md) · [Tự chấm](rules/case-study.md) |
+| Làm rõ KPI | [14 chủ đề nghiệp vụ](domains/README.md) · [Phỏng vấn nghiệp vụ](playbooks/business.md) · [Mẫu case](templates/case-study.md) · [Tự chấm](rules/case-study.md) |
+| Plan, code và review | [Chọn đúng bước](tools/README.md#chọn-context) · [Superpowers và Ponytail theo rủi ro](rules/code.md#từ-plan-qua-code-đến-review) |
 | Chuyển mục tiêu thành tiêu chí nghiệm thu | [Mẫu Spec](templates/spec.md) · [Kế hoạch](templates/goal-plan.md) · [Ponytail và Superpowers cho DE](rules/code.md) |
 | Thiết kế CDC, dedup và replay | [Hợp đồng theo lớp](rules/pipeline.md) · [Ca phi chức năng](playbooks/non-functional.md) · [Checklist pipeline](templates/dev-review.md#checklist-pipeline) |
+| Điều tra build, retry và publish | [Kiểm artifact dbt](tools/README.md#kiểm-artifact-dbt-build) · [Đo DAG](playbooks/performance.md#khi-dag-có-nhiều-task) · [Tra bài học theo dấu hiệu](library/README.md#từ-sự-cố-tới-ca-kiểm-tra) |
 | Giảm thời gian và chi phí | [Tiết kiệm context](skills/de-context/SKILL.md) · [Đo hiệu năng](playbooks/performance.md) · [Bảng benchmark](templates/benchmark.md) |
 | Duyệt code do AI viết | [Quy trình review](playbooks/review.md) · [Git và GitHub](playbooks/git-github.md) · [Mẫu PR](.github/pull_request_template.md) · [Bàn giao](templates/handoff.md) |
 | Tra bài học cũ | [Sổ tay](library/README.md) · [Bản đồ tài liệu](library/reading-map.md) · [Công cụ và ví dụ](tools/README.md) |
@@ -159,6 +168,12 @@ Thử giao cho [de-evidence-review](skills/de-evidence-review/SKILL.md) một y�
 > Đối chiếu AC-04 với test replay. Test chứng minh kết quả tính lại giống nhau hay còn chứng minh số lần ghi bằng 0? Chỉ ra tệp và dòng liên quan, nêu phần chưa kiểm tra. Không sửa code hoặc chạy backfill.
 
 ## Kết quả thử nghiệm
+
+[A/B 8 phiên agent làm cùng tính năng backfill](docs/validation/agent-ab-2026-12-17/README.md) · Cả hai nhóm đạt cùng số ca CLI và phát hiện đủ 6 lỗi cài thử mỗi phiên. Trong bài này, dùng toolkit tăng 47,7% tổng token và 22,1% thời gian trung bình. Kiểm tra riêng trên LapLapTech phát hiện khác biệt khi gọi hàm từ Python.
+
+[Định tuyến plan, code và review](docs/validation/2026-12-17-route.md) · Trên 84 đề giả lập, số ca đúng cả skill đầu và mức kiểm chứng tăng từ 46 lên 84. Token prompt giảm 17,0%, toàn bộ JSON giảm 2,5%. Chi phí mở CLI thay đổi ít. Số đo này chỉ tính đầu ra và thời gian router.
+
+[LapLapTech trên ClickHouse thật](docs/validation/2026-12-17-laplaptech.md) · Với 36 task, trung vị replay trên kho thử giảm từ 319,2 xuống 184,8 giây khi giữ retry riêng từng model. Sau đó, một lượt `dbt build` thủ công cho thấy đếm dòng artifact có thể chặn nhầm việc công bố. Cả hai kết quả đã được chuyển thành ca kiểm tra trong toolkit. Đây là số đo giữa các cấu hình pipeline, tách biệt với A/B giữa các agent dưới đây.
 
 Đợt [A/B ngày 15/12/2026](docs/validation/2026-12-15-impact-routing.md) dùng bản sao của **Stock_Prediction** và **laplaptech_pipeline**. Trong 48 lượt Codex V3, mỗi nhóm làm 12 việc nhỏ và 4 việc có rủi ro ẩn. Thời gian và tổng token dưới đây là trung bình mỗi lượt việc nhỏ.
 

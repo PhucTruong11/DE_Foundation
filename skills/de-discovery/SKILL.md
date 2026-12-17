@@ -11,3 +11,4 @@ Chọn [case theo domain](../../domains/README.md) hoặc [khung phỏng vấn](
 4. Nếu cần Spec, điền [mẫu](../../templates/spec.md) theo mức rủi ro. Mỗi tiêu chí có input, kết quả tính trước và cách bác bỏ. Ghi rõ người cần chốt điểm còn mở. Không tự đánh dấu phê duyệt.
 
 5. Chốt quan hệ 0/1/n giữa hai phía trước join, kỳ báo cáo và cách giữ khóa không khớp. Không suy chính sách thiếu dữ liệu từ mẫu.
+6. Khi router hoặc Doctor gợi ý nhiều ngành, chọn mục theo quyết định cần hỗ trợ. Ví dụ bỏ giỏ lấy [shopping](../../domains/cases.md#shopping), còn doanh thu nhóm đơn lấy [ecommerce](../../domains/cases.md#ecommerce). Dùng một phản ví dụ để chốt grain trước khi đọc thêm mục khác.

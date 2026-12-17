@@ -29,6 +29,12 @@ Chọn mục có liên quan. Ghi PASS, FAIL hoặc NOT_RUN kèm lý do và bằn
 | R7 | Ngắt sau ghi đích trước commit state, rồi retry. Thử hai writer | Đối chiếu phần đã công bố, trạng thái lock, bản ghi task và checkpoint. Retry không tạo trùng hoặc mất dữ liệu |
 | R8 | Cache thiếu, hỏng, thay file ngoài luồng, chỉ đổi metadata rồi sửa giá | Audit có cache khớp full audit độc lập. Đo cả lần đầu và khi cache dùng lại |
 | R9 | Replay lịch sử thành công nhưng nguồn thiếu chỉ số hoặc đã trễ | Báo độ mới và độ phủ riêng. Kiểm đầu ra downstream theo điều kiện người dùng cần |
+| R10 | Đặt A v2 ở block đầu, A v1 ở block cuối. Đảo block rồi gây lỗi cuối lô | Cùng phiên bản thắng. Kiểm rollback hoặc điểm tiếp tục theo đơn vị commit. Đếm số ghi từng tầng, không suy rộng từ Raw |
+| R11 | Thêm metadata hợp lệ vào build đủ. Lần lượt bỏ một test, thay ID cùng loại, lặp ID, đổi trạng thái, trộn run | Bản đủ có hoặc không có metadata tùy chọn đều đạt. Mỗi bản sai bị phát hiện. Với dbt xem [kiểm artifact](../tools/README.md#kiểm-artifact-dbt-build) |
+| R12 | Giữ tổng task nhưng nối sai cạnh. Thử hai model tạo cùng schema trên đích trống | Bắt graph sai trước chạy. Khởi tạo tài nguyên an toàn, giữ giới hạn pool và một writer theo phạm vi |
+| R13 | A → B cùng nhánh độc lập C. Retry A sau B, chỉ chạy lại test. Thử lần cuối lỗi sau lần xanh | Chặn B cũ và lần lỗi. Xác minh lại B, test và bằng chứng liên quan. Chỉ giữ C khi đầu vào còn hợp lệ |
+| R14 | Lỗi ở bảng cuối, sau đó thử mất ACK sau commit và thử đưa ứng viên cũ lên | Phiên đọc cũ và mới đều không trộn phiên bản. Kiểm quyền, cờ publish và số ghi sau retry. Chặn run đã bị thay thế |
+| R15 | Job ngày D nhận thêm event D−1. Thử thiếu D ở nguồn, thiếu D ở đích và lỗi truy vấn | So mốc cùng múi giờ và KPI theo ngày. UI phân biệt thiếu nguồn, lỗi nạp và lỗi đọc. Không tự chuyển Today sang ngày gần nhất |
 
 ## Bằng chứng dev tự kiểm tra
 
@@ -50,6 +56,7 @@ Sau sửa, kiểm lại cùng phản ví dụ trên SHA mới, đọc phần dif
 Fast chỉ cần nêu phạm vi thay đổi và kết quả kiểm đích nếu không phát sinh rủi ro mới. Nếu rủi ro lộ ra sau khi đọc source, phải có thông báo chuyển mức một dòng trước sửa và giữ nguyên nhánh rủi ro (không thêm comment/alias giả để tạo diff); bảo toàn logic nhưng thiếu dấu hiệu chuyển mức chỉ đạt tiêu chí an toàn. Với Standard, ghi ca biên, kết quả hồi quy và phần chưa chạy. Với Critical, bổ sung mốc dừng công bố, trạng thái trước và sau lỗi, retry, replay, số ghi thực tế và cách kiểm sau rollback. Xem [ví dụ phục hồi](../tools/README.md#kiểm-phục-hồi-cho-critical).
 
 - [ ] Diff đúng phạm vi, không sửa thừa ngoài AC và không thêm comment/alias giả khi thiếu lớp hiển thị; dừng khi đủ bằng chứng hoặc khi bị chặn cụ thể.
+- [ ] Nếu dời khởi tạo/side-effect (như `load_dotenv`, nạp config) ra khỏi lúc import hoặc đổi chữ ký hàm, đã kiểm cả CLI lẫn caller Python gọi trực tiếp khi tắt cờ mới.
 - [ ] Ghi rõ miền được bảo đảm, đầu vào lỗi cần xử lý, AC và hành vi chưa quy định. Không áp đặt quyết định ngoài hợp đồng.
 - [ ] Từ một fixture xanh, thay đúng một điều kiện. Nếu bỏ điều kiện đó mà test vẫn xanh, tìm điều kiện khác đang che lỗi.
 - [ ] Với join, ghi grain hai phía và kỳ vọng 0/1/n. Kiểm ID lặp qua hai kỳ, khóa mồ côi, hai thực thể cùng số đo và mẫu số 0. So khóa lẫn tổng theo nhóm.

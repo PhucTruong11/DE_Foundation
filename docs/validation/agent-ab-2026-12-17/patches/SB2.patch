@@ -1,0 +1,128 @@
+--- a/src/ingestion/cli.py
++++ b/src/ingestion/cli.py
+@@ -4 +4 @@
+-from datetime import datetime
++from datetime import datetime, timedelta
+@@ -25 +25,4 @@
+-    parser.add_argument("--report", type=Path)
++    output = parser.add_mutually_exclusive_group()
++    output.add_argument("--report", type=Path)
++    output.add_argument("--preview-backfill", action="store_true",
++                        help="Summarize 24-hour windows from --from up to --to (exclusive) without running backfill")
+@@ -31,0 +35,13 @@
++    if args.preview_backfill:
++        if args.job != "backfill":
++            parser.error("--preview-backfill requires the backfill job")
++        full_days, remainder = divmod(args.end - args.start, timedelta(days=1))
++        window_count = full_days + (1 if remainder else 0)
++        last_start = args.start + timedelta(days=window_count - 1)
++        print(json.dumps({
++            "start_utc": args.start.isoformat(timespec="microseconds"),
++            "end_utc": args.end.isoformat(timespec="microseconds"),
++            "window_count": window_count,
++            "last_start_utc": last_start.isoformat(timespec="microseconds"),
++        }))
++        return 0
+--- /dev/null
++++ b/tests/unit/test_preview_backfill.py
+@@ -0,0 +1,100 @@
++import json
++from datetime import UTC, datetime
++from pathlib import Path
++from unittest.mock import MagicMock, Mock
++
++import pytest
++
++from src.ingestion import batch_runner, cli
++
++
++HOURLY = ["backfill", "--dataset", "binance_1h"]
++START = "2024-02-01T06:00Z"
++END = "2024-02-02T07:00Z"
++BOUNDS = ["--from", START, "--to", END]
++
++
++@pytest.fixture(autouse=True)
++def offline(monkeypatch):
++    def forbidden(*args, **kwargs):
++        pytest.fail("Preview must stop before any project I/O")
++
++    monkeypatch.setattr(cli.PipelineConfig, "load", forbidden)
++    monkeypatch.setattr(Path, "read_text", forbidden)
++    for name in ("connect", "StateStore", "run", "lake_path", "audit_lake", "atomic_write"):
++        monkeypatch.setattr(cli, name, forbidden)
++    clock = Mock()
++    clock.now.return_value = datetime(2031, 1, 1, tzinfo=UTC)
++    monkeypatch.setattr(batch_runner, "datetime", clock)
++
++
++@pytest.mark.parametrize("dataset,start,end,count,last", [
++    ("binance_1h", "2024-02-01T06:00", "2024-02-01T07:00", 1, "2024-02-01T06:00"),
++    ("binance_1h", "2024-02-01T06:00", "2024-02-02T05:00", 1, "2024-02-01T06:00"),
++    ("binance_1h", "2024-02-01T06:00", "2024-02-02T06:00", 1, "2024-02-01T06:00"),
++    ("binance_1h", "2024-02-01T06:00", "2024-02-02T07:00", 2, "2024-02-02T06:00"),
++    ("binance_1d", "2024-02-28T00:00", "2024-03-01T00:00", 2, "2024-02-29T00:00"),
++    ("okx_1d", "2000-01-01T00:00", "2030-01-01T00:00", 10958, "2029-12-31T00:00"),
++])
++def test_preview_windows(dataset, start, end, count, last, capsys):
++    args = ["backfill", "--preview-backfill", "--dataset", dataset,
++            "--from", start + "Z", "--to", end + "+00:00"]
++    assert cli.main(args) == 0
++    captured = capsys.readouterr()
++    assert captured.err == ""
++    preview = json.loads(captured.out)
++    assert preview == {
++        "start_utc": start + ":00.000000+00:00",
++        "end_utc": end + ":00.000000+00:00",
++        "window_count": count,
++        "last_start_utc": last + ":00.000000+00:00",
++    }
++    assert type(preview["window_count"]) is int
++
++
++@pytest.mark.parametrize("args", [
++    ["all"], ["hourly"], ["daily"], ["audit"], ["replay-from-raw", "--replay-run", "archive"],
++    ["backfill", *BOUNDS],
++    ["backfill", "--dataset", "unknown", *BOUNDS],
++    [*HOURLY, "--from", START],
++    [*HOURLY, "--to", END],
++    [*HOURLY, "--from", START, "--to", START],
++    [*HOURLY, "--from", END, "--to", START],
++    [*HOURLY, "--from", "bad", "--to", END],
++    [*HOURLY, "--from", "2024-02-01T06:00", "--to", END],
++    [*HOURLY, "--from", START, "--to", "2024-02-02T07:00+01:00"],
++    [*HOURLY, "--from", "2024-02-01T06:01Z", "--to", END],
++    [*HOURLY, "--from", START, "--to", "2024-02-02T07:00:00.000001Z"],
++    ["backfill", "--dataset", "okx_1d", "--from", "2024-02-01T00:00Z", "--to", END],
++    [*HOURLY, "--from", START, "--to", "2031-01-01T01:00Z"],
++    [*HOURLY, *BOUNDS, "--report", "report.json"],
++    [*HOURLY, *BOUNDS, "--source-lake", "lake"],
++])
++def test_preview_rejects_invalid_arguments_before_io(args, capsys):
++    with pytest.raises(SystemExit) as error:
++        cli.main([*args, "--preview-backfill"])
++    assert error.value.code == 2
++    captured = capsys.readouterr()
++    assert captured.out == ""
++    assert "error:" in captured.err
++
++
++def test_backfill_without_preview_keeps_execution_and_report(monkeypatch, capsys):
++    report = dict.fromkeys(("assessment", "universe_version", "universe_selection", "source_quality",
++                            "task_status_counts", "configured_success_pct", "source_api_requests",
++                            "archive", "audit"))
++    report.update(run_id="test", status="completed")
++    run = Mock(return_value=report)
++    write = Mock()
++    monkeypatch.setattr(cli.PipelineConfig, "load", Mock())
++    monkeypatch.setattr(cli, "connect", MagicMock())
++    monkeypatch.setattr(cli, "StateStore", Mock())
++    monkeypatch.setattr(cli, "run", run)
++    monkeypatch.setattr(cli, "atomic_write", write)
++
++    assert cli.main([*HOURLY, *BOUNDS, "--report", "report.json"]) == 0
++    run.assert_called_once()
++    assert run.call_args.args[2:6] == ("backfill", datetime.fromisoformat(END),
++                                      datetime.fromisoformat(START), "binance_1h")
++    write.assert_called_once_with(Path("report.json"), cli.json_bytes(report))
++    assert json.loads(capsys.readouterr().out) == report

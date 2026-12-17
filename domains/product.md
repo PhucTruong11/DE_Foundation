@@ -15,6 +15,18 @@ Một dòng nguồn là một sự kiện với `event_id`, `session_id`, loại
 
 **Kỳ vọng tính tay** · 4/4 phiên có purchase, 3/4 có đủ ba loại sự kiện, 2/4 có chuỗi hợp lệ. Cắt dữ liệu ở nửa đêm sẽ để sót D. Nếu các phiên xuất hiện nhiều ngày, cộng distinct theo ngày tạo số phiên-ngày, không phải số phiên duy nhất cả kỳ.
 
+## Dashboard hôm nay trống
+
+Ví dụ giả lập với ngày nghiệp vụ theo lúc server nhận event. Lượt 07h ngày D đọc 12 event, 5 đã có, 7 mới đều thuộc D−1. KPI đếm event D−1 phải tăng 7 nếu cả 7 hợp lệ. Không cộng 7 vào D hoặc suy ra có 7 phiên mới.
+
+| Kiểm tra | Cách đọc kết quả |
+|---|---|
+| Nguồn chưa có D, Raw và Gold khớp đến D−1 | Báo ngày dữ liệu mới nhất và độ trễ so với lịch nguồn. Chưa đủ căn cứ kết luận người dùng ngừng hoạt động |
+| Nguồn có D, Raw thiếu D | Kiểm mốc lấy dữ liệu, thời điểm nguồn sẵn sàng, múi giờ và bản bị loại |
+| Raw có D, Gold hoặc UI chưa có | Lần theo lọc ở Silver, phiên bản công bố, snapshot cache và bộ lọc. Lỗi truy vấn phải hiển thị lỗi |
+
+Chốt với người dùng xem họ cần **hôm nay**, **ngày đã đóng** hay **ngày gần nhất có dữ liệu**. Thử một phiên qua nửa đêm và đối chiếu số phiên duy nhất cả kỳ với tổng phiên theo ngày.
+
 ## Dev cần hỏi gì?
 
 - B là đơn mua lại từ phiên trước hay sự kiện bị đảo thời gian? So log giao dịch với sequence và đồng hồ client. Không tự sắp theo giờ nạp.

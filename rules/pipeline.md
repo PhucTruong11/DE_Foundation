@@ -29,6 +29,20 @@ Dùng như danh sách chọn theo lớp thực sự thay đổi. Không suy di�
 4. **Tiến checkpoint có điều kiện.** Kiểm độ phủ, khóa và partition trước khi tiến mốc theo đơn vị commit. Với luồng yêu cầu liên tục, giữ mốc cuối đã xác nhận khi có khoảng trống. Backfill cũ không làm lùi mốc hoặc tự nhảy qua khoảng thiếu. Đối chiếu state với đích thật theo từng khóa. Xác định người đọc thấy gì khi file đã thay nhưng transaction state thất bại.
 5. **Tách độ mới khỏi trạng thái job.** Báo riêng độ trễ theo kỳ đã đóng, tuổi snapshot theo lúc nhận, độ phủ nguồn và kết quả thực thi. Đối chiếu danh mục kỳ vọng với danh mục thực có. Phân biệt kỳ rỗng hợp lệ, thiếu cả dataset và thiếu từng khóa. Với kiểm tra bắt buộc, sai phải trả lỗi cho caller hoặc scheduler.
 
+## Khi công việc chia thành nhiều phần
+
+Chọn đúng ranh giới có thể làm sai dữ liệu. Xem [ca R10–R15](../templates/dev-review.md#checklist-pipeline) khi phần đó thay đổi.
+
+| Ranh giới | Cách kiểm và quyết định |
+|---|---|
+| Block đọc và lô ghi | Khi một khóa có thể xuất hiện ở nhiều block, chọn phiên bản trên toàn đơn vị commit và so với đích. Nếu từng block commit riêng, chứng minh cách tiếp tục từ block cuối đã xác nhận. Đối chiếu số ghi theo tầng, kể cả ghi lại bảng phục vụ. |
+| Release và nhiệm vụ | So mã nguồn với image, manifest và graph thực nạp. Kiểm ID **và cạnh**, tài nguyên theo task, lịch chờ và writer ngoài scheduler. Chuẩn bị tài nguyên chung trước khi mở song song nếu các nhánh có thể tranh tạo schema hoặc bảng. |
+| Kết quả thực thi và metadata | Xác định tập ID bắt buộc theo release và selector trước khi đọc kết quả. Kiểm trùng trước khi gom theo ID. Chỉ cho qua metadata tùy chọn khi đúng cả ID, loại và trạng thái. So ID thiếu, thừa, sai trạng thái. Một dòng metadata không thể bù một test thiếu. |
+| Retry trong graph | Xác minh đúng run, release và lần thử mới nhất, kể cả khi lần cuối thất bại. Theo từng cạnh, xác nhận con dùng đúng phiên bản cha. Ưu tiên ID phiên bản. Nếu dùng thời gian thì cần đồng hồ tin cậy và cha hoàn tất trước khi con bắt đầu. Kiểm lại các bước phụ thuộc bị ảnh hưởng, kể cả test. |
+| Công bố nhiều bảng | Nếu cần ảnh chụp nhất quán, kiểm bản ứng viên và quyền đọc, xác nhận run chưa bị thay thế dưới khóa rồi chuyển cả nhóm và trạng thái cùng giao dịch. Với nhiều kho, chỉ chuyển con trỏ tới phiên bản đầy đủ theo giao thức đã kiểm. Người đọc cần cố định cùng phiên bản qua các truy vấn và cache. |
+
+Nếu build đã đạt nhưng bước xác minh lỗi, giữ artifact gốc. Chỉ retry riêng bước lỗi khi run còn hiệu lực, đầu vào và ứng viên không đổi, đủ bằng chứng và có quyền thực hiện. Nếu mất ACK, đọc trạng thái công bố bền vững trước. Nếu đã commit, xác minh kết quả theo hợp đồng idempotency. Không tự ghi lại bản cũ lên bản mới.
+
 ## Fixture tối thiểu để phản biện
 
 Giả lập A v1 = 100, B v1 = 50, A v2 = 80, A v2 lặp, B v2 bị xóa. Với hợp đồng lấy phiên bản cao nhất và loại khóa đã xóa, kỳ vọng một A = 80. Đảo thứ tự, chèn lại B v1 sau tombstone, chạy hai lần. Kết quả đọc vẫn một A, không có B. Nếu cùng A v2 có hai số khác nhau, cần quy tắc xử lý xung đột. Đây là mẫu thảo luận, không tự gán quy tắc này cho mọi nguồn.
