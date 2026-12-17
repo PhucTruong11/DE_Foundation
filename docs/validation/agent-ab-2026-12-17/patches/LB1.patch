@@ -1,0 +1,147 @@
+--- a/ingestion/clickhouse_to_postgres.py
++++ b/ingestion/clickhouse_to_postgres.py
+@@ -15 +15 @@
+-from datetime import datetime, timezone
++from datetime import datetime, timedelta, timezone
+@@ -27 +26,0 @@
+-load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+@@ -452,0 +452,15 @@
++def preview_backfill(start_epoch: float, end_epoch: float) -> dict:
++    validate_range(start_epoch, end_epoch)
++    start = datetime.fromtimestamp(start_epoch, timezone.utc)
++    end = datetime.fromtimestamp(end_epoch, timezone.utc)
++    # end bị loại nên cửa sổ cuối chứa thời điểm ngay trước end.
++    window = timedelta(hours=24)
++    last_index = (end - start - timedelta.resolution) // window
++    return {
++        "start_utc": start.isoformat(timespec="microseconds"),
++        "end_utc": end.isoformat(timespec="microseconds"),
++        "window_count": last_index + 1,
++        "last_start_utc": (start + last_index * window).isoformat(timespec="microseconds"),
++    }
++
++
+@@ -457 +471,3 @@
+-    parser.add_argument("--backfill-report", type=Path, help="Write committed batch counts for a bounded backfill")
++    output = parser.add_mutually_exclusive_group()
++    output.add_argument("--backfill-report", type=Path, help="Write committed batch counts for a bounded backfill")
++    output.add_argument("--preview-backfill", action="store_true", help="Xem trước cửa sổ 24 giờ, không chạy ingestion")
+@@ -458,0 +475,10 @@
++    if args.preview_backfill:
++        if args.start is None or args.end is None:
++            parser.error("--preview-backfill requires --start and --end")
++        try:
++            plan = preview_backfill(args.start, args.end)
++        except (ValueError, OverflowError, OSError) as exc:
++            parser.error(str(exc))
++        print(json.dumps(plan))
++        return 0
++
+@@ -460,0 +487 @@
++    load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+--- /dev/null
++++ b/tests/test_preview_backfill.py
+@@ -0,0 +1,103 @@
++"""Kiểm tra CLI bằng tham số giả, không nạp .env hoặc chạy ingestion thật."""
++
++from contextlib import contextmanager, redirect_stderr, redirect_stdout
++from importlib.util import find_spec, module_from_spec
++from io import StringIO
++import json
++from pathlib import Path
++import sys
++import unittest
++from unittest.mock import patch
++
++
++class PreviewBackfillTests(unittest.TestCase):
++    def setUp(self):
++        # Cô lập cả lúc import để phát hiện đọc cấu hình trước khi parse CLI.
++        self.dotenv = self.enterContext(patch("dotenv.load_dotenv"))
++        self.lookback = self.enterContext(patch("ingestion.settings.read_lookback_seconds"))
++        self.postgres = self.enterContext(patch("sqlalchemy.create_engine"))
++        self.clickhouse = self.enterContext(patch("clickhouse_connect.get_client"))
++        self.write = self.enterContext(patch.object(Path, "write_text", autospec=True))
++        spec = find_spec("ingestion.clickhouse_to_postgres")
++        self.cli = module_from_spec(spec)
++        spec.loader.exec_module(self.cli)
++        self.pipeline = self.enterContext(patch.object(self.cli, "run_pipeline", return_value={"events": {}}))
++
++    @contextmanager
++    def arguments(self, *args):
++        out, err = StringIO(), StringIO()
++        with patch.object(sys, "argv", ["ingest", *args]), redirect_stdout(out), redirect_stderr(err):
++            yield out, err
++
++    def assert_no_io(self):
++        for effect in (self.dotenv, self.lookback, self.postgres, self.clickhouse, self.pipeline, self.write):
++            effect.assert_not_called()
++
++    def preview(self, start, end):
++        with self.arguments("--preview-backfill", "--start", start, "--end", end) as (out, err):
++            self.assertEqual(self.cli.main(), 0)
++        self.assert_no_io()
++        self.assertEqual(err.getvalue(), "")
++        plan = json.loads(out.getvalue())
++        self.assertIs(type(plan["window_count"]), int)
++        return plan
++
++    def test_partial_last_window_and_replay(self):
++        for _ in range(2):
++            self.assertEqual(self.preview("2024-02-01T13:00:00+07:00", "2024-02-02T02:00:00-05:00"), {
++                "start_utc": "2024-02-01T06:00:00.000000+00:00",
++                "end_utc": "2024-02-02T07:00:00.000000+00:00",
++                "window_count": 2,
++                "last_start_utc": "2024-02-02T06:00:00.000000+00:00",
++            })
++
++    def test_one_microsecond_around_exclusive_end(self):
++        for fraction, count, last_day in [("123455", 1, "28"), ("123456", 1, "28"), ("123457", 2, "29")]:
++            with self.subTest(fraction=fraction):
++                plan = self.preview("2024-02-28T06:00:00.123456Z", f"2024-02-29T06:00:00.{fraction}Z")
++                self.assertEqual(plan["window_count"], count)
++                self.assertEqual(plan["last_start_utc"], f"2024-02-{last_day}T06:00:00.123456+00:00")
++
++    def test_long_range_with_one_microsecond_remainder(self):
++        # 30 năm gồm 8 ngày nhuận và một cửa sổ cuối dài 1 µs.
++        self.assertEqual(self.preview("2000-01-01T00:00:00.000001Z", "2030-01-01T00:00:00.000002Z"), {
++            "start_utc": "2000-01-01T00:00:00.000001+00:00",
++            "end_utc": "2030-01-01T00:00:00.000002+00:00",
++            "window_count": 10959,
++            "last_start_utc": "2030-01-01T00:00:00.000001+00:00",
++        })
++
++    def test_invalid_preview_exits_before_io(self):
++        start = ("--start", "2024-02-01T06:00:00Z")
++        end = ("--end", "2024-02-02T07:00:00Z")
++        for args in [
++            (), start, end,
++            ("--start", "2024-02-01T06:00:00", *end),
++            (*start, "--end", "bad-date"),
++            (*start, "--end", "2024-02-01T13:00:00+07:00"),
++            (*start, "--end", "2024-02-01T05:59:59.999999Z"),
++            (*start, *end, "--job", "snapshot"),
++            (*start, *end, "--backfill-report", "report.json"),
++        ]:
++            with self.subTest(args=args), self.arguments("--preview-backfill", *args) as (out, err):
++                with self.assertRaises(SystemExit) as raised:
++                    self.cli.main()
++                self.assertEqual(raised.exception.code, 2)
++                self.assertEqual(out.getvalue(), "")
++                self.assertIn("usage:", err.getvalue())
++                self.assert_no_io()
++
++    def test_default_ingestion_still_runs(self):
++        with self.arguments():
++            self.assertEqual(self.cli.main(), 0)
++        self.dotenv.assert_called_once()
++        self.pipeline.assert_called_once_with(start_epoch=None, end_epoch=None)
++        self.write.assert_not_called()
++
++    def test_backfill_report_still_writes_pipeline_result(self):
++        with self.arguments("--start", "2000-01-01T07:00:00+07:00", "--end", "2000-01-01T00:00:01Z",
++                            "--backfill-report", "report.json"):
++            self.assertEqual(self.cli.main(), 0)
++        self.dotenv.assert_called_once()
++        self.pipeline.assert_called_once_with(start_epoch=946684800, end_epoch=946684801)
++        self.write.assert_called_once_with(Path("report.json"), json.dumps({"events": {}}, indent=2), encoding="utf-8")

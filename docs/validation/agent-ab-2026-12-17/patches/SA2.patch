@@ -1,0 +1,135 @@
+--- a/src/ingestion/cli.py
++++ b/src/ingestion/cli.py
+@@ -4 +4 @@
+-from datetime import datetime
++from datetime import datetime, timedelta
+@@ -11,0 +12,13 @@
++
++
++def _preview_backfill(start, end):
++    """Summarize a validated UTC range [start, end) without expanding it."""
++    days, remainder = divmod(end - start, timedelta(days=1))
++    count = days + 1 if remainder else days
++    last_start = start + timedelta(days=count - 1)
++    return {
++        "start_utc": start.isoformat(timespec="microseconds"),
++        "end_utc": end.isoformat(timespec="microseconds"),
++        "window_count": count,
++        "last_start_utc": last_start.isoformat(timespec="microseconds"),
++    }
+@@ -25 +38,4 @@
+-    parser.add_argument("--report", type=Path)
++    output = parser.add_mutually_exclusive_group()
++    output.add_argument("--report", type=Path)
++    output.add_argument("--preview-backfill", action="store_true",
++                        help="Summarize 24-hour windows from --from to --to (exclusive) without running backfill")
+@@ -27,0 +44,2 @@
++    if args.preview_backfill and args.job != "backfill":
++        parser.error("--preview-backfill requires the backfill job")
+@@ -31,0 +50,3 @@
++    if args.preview_backfill:
++        print(json.dumps(_preview_backfill(args.start, args.end)))
++        return 0
+--- /dev/null
++++ b/tests/unit/test_preview_backfill.py
+@@ -0,0 +1,100 @@
++import json
++from datetime import datetime
++from pathlib import Path
++from unittest.mock import patch
++
++import pytest
++
++from src.ingestion import batch_runner, cli
++
++START = "2024-02-01T06:00:00Z"
++END = "2024-02-02T07:00:00Z"
++BACKFILL = ["backfill", "--dataset", "binance_1h", "--from", START, "--to", END]
++
++
++@pytest.fixture
++def offline(monkeypatch):
++    def forbidden(*args, **kwargs):
++        pytest.fail("Preview must only inspect CLI arguments")
++
++    monkeypatch.setattr(cli.PipelineConfig, "load", forbidden)
++    monkeypatch.setattr(Path, "read_text", forbidden)
++    for name in ("connect", "StateStore", "run", "lake_path", "audit_lake", "atomic_write"):
++        monkeypatch.setattr(cli, name, forbidden)
++    with patch.object(batch_runner, "datetime", wraps=datetime) as clock:
++        clock.now.return_value = datetime.fromisoformat("2030-01-01T00:00:00Z")
++        yield
++
++
++@pytest.mark.parametrize("dataset,start,end,count,last", [
++    ("binance_1h", "2024-02-01T06", "2024-02-01T07", 1, "2024-02-01T06"),
++    ("binance_1h", "2024-02-01T06", "2024-02-02T06", 1, "2024-02-01T06"),
++    ("binance_1h", "2024-02-01T06", "2024-02-02T07", 2, "2024-02-02T06"),
++    ("binance_1h", "2024-02-28T23", "2024-03-02T01", 3, "2024-03-01T23"),
++    ("binance_1d", "2024-02-28T00", "2024-03-01T00", 2, "2024-02-29T00"),
++    ("okx_1d", "2000-01-01T00", "2030-01-01T00", 10958, "2029-12-31T00"),
++])
++def test_preview_windows(offline, capsys, dataset, start, end, count, last):
++    args = ["backfill", "--preview-backfill", "--dataset", dataset,
++            "--from", start + ":00:00Z", "--to", end + ":00:00.000000+00:00"]
++    assert cli.main(args) == 0
++    output = capsys.readouterr()
++    assert output.err == ""
++    plan = json.loads(output.out)
++    assert type(plan["window_count"]) is int
++    assert plan == {
++        "start_utc": start + ":00:00.000000+00:00",
++        "end_utc": end + ":00:00.000000+00:00",
++        "window_count": count,
++        "last_start_utc": last + ":00:00.000000+00:00",
++    }
++
++
++INVALID_ENDS = [
++    "invalid", START, "2024-01-01T00:00:00Z", "2024-02-03T07:00:00",
++    "2024-02-03T07:00:00+07:00", "2024-02-03T07:01:00Z", "2024-02-03T07:00:00.000001Z",
++    "2030-01-01T01:00:00Z",
++]
++
++
++@pytest.mark.parametrize("args", [
++    ["hourly"], ["daily"], ["all"], ["audit"], ["replay-from-raw", "--replay-run", "archive"],
++    ["backfill", "--dataset", "binance_1h", "--to", END],
++    ["backfill", "--dataset", "binance_1h", "--from", START],
++    ["backfill", "--from", START, "--to", END],
++    ["backfill", "--dataset", "unknown", "--from", START, "--to", END],
++    ["backfill", "--dataset", "binance_1h", "--from", "2024-02-01T06:15:00Z", "--to", END],
++    ["backfill", "--dataset", "okx_1d", "--from", START, "--to", "2024-02-03T00:00:00Z"],
++    ["backfill", "--dataset", "binance_1d", "--from", "2024-02-01T00:00:00Z", "--to", END],
++    BACKFILL + ["--report", "out.json"],
++    BACKFILL + ["--source-lake", "lake"],
++    BACKFILL + ["--replay-run", "archive"],
++] + [BACKFILL[:-1] + [end] for end in INVALID_ENDS])
++def test_preview_invalid_arguments(offline, capsys, args):
++    with pytest.raises(SystemExit) as error:
++        cli.main([*args, "--preview-backfill"])
++    assert error.value.code == 2
++    output = capsys.readouterr()
++    assert output.out == ""
++    assert "usage:" in output.err
++
++
++def test_backfill_without_preview_still_runs_and_writes_report(capsys):
++    report = dict.fromkeys(("run_id", "assessment", "universe_version", "universe_selection",
++                            "source_quality", "task_status_counts", "configured_success_pct",
++                            "source_api_requests", "archive", "audit"))
++    report["status"] = "completed"
++    with (
++        patch.object(cli.PipelineConfig, "load") as load,
++        patch.object(cli, "connect") as connect,
++        patch.object(cli, "StateStore") as store,
++        patch.object(cli, "run", return_value=report) as run,
++        patch.object(cli, "atomic_write") as write,
++    ):
++        assert cli.main([*BACKFILL, "--report", "out.json"]) == 0
++    connect.assert_called_once_with("owner")
++    run.assert_called_once_with(load.return_value, store.return_value, "backfill",
++                                datetime.fromisoformat(END), datetime.fromisoformat(START),
++                                "binance_1h", None, None, fault=None, replay_symbols=None)
++    write.assert_called_once_with(Path("out.json"), cli.json_bytes(report))
++    assert json.loads(capsys.readouterr().out) == report

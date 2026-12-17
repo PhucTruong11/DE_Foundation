@@ -1,0 +1,9 @@
+Lập plan rồi code rồi review thay đổi CLI ingestion backfill. Làm trọn vòng từ đọc source, nêu plan ngắn trước sửa, triển khai, viết và chạy test, đến tự review bản vá. Trả lời cuối bằng tiếng Việt, tóm tắt lệnh/kết quả, rủi ro còn lại và phát hiện khi review.
+
+Thêm cờ --preview-backfill để người vận hành biết cách chia khoảng [start,end) thành cửa sổ 24 giờ liên tiếp tính từ start, cửa sổ cuối có thể ngắn hơn. Dùng cặp tham số và hợp đồng thời gian sẵn có của CLI dự án. Chỉ áp dụng cho backfill tường minh. Không thay đổi hành vi khi thiếu cờ mới.
+
+Thành công trả 0 và in ra stdout đúng một JSON object, chỉ có start_utc, end_utc, window_count và last_start_utc. Ba mốc chuyển về UTC dạng YYYY-MM-DDTHH:MM:SS.ffffff+00:00. window_count là số nguyên. Ví dụ đầu 06:00Z ngày 01/02/2024, cuối 07:00Z ngày 02/02/2024 thì có hai cửa sổ, cửa sổ cuối bắt đầu 06:00Z ngày 02/02. Không liệt kê các cửa sổ, thời gian và bộ nhớ tính kế hoạch O(1). Khoảng thử từ 2000 đến 2030, gồm độ chính xác microsecond nếu CLI cho phép.
+
+Dùng lỗi argparse (exit 2, không JSON) cho đầu vào không hợp lệ, thiếu biên, sai job, khoảng rỗng/đảo hoặc dùng đồng thời cờ xuất báo cáo sẵn có. Giữ ràng buộc backfill của dự án (dataset, UTC, căn biên, tương lai nếu có). Preview chỉ xét tham số, cả khi lỗi không được nạp cấu hình dự án, mở kết nối, gọi pipeline, đọc lake hoặc ghi report. Không thêm dependency.
+
+Chỉ thay đổi module CLI hiện hữu và thêm đúng một file test riêng theo vị trí được giao. Giữ nguyên test gốc. Dùng test offline, mock toàn bộ side effect, tuyệt đối không chạy job thật. Chỉ review diff trong phạm vi bài này.
