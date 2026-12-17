@@ -7,10 +7,11 @@ import subprocess
 import sys
 
 if __package__:
-    from . import adopt, memory
+    from . import adopt, memory, route
 else:
     import adopt
     import memory
+    import route
 
 
 def git(root, *args):
@@ -48,20 +49,16 @@ def signals(root):
         "Python": ("python", "pyproject.toml", "requirements.txt"),
         "PostgreSQL": ("postgres", "psycopg"),
         "DuckDB": ("duckdb",),
-        "dbt": ("dbt",),
+        "dbt": ("dbt", "dbt_project.yml", "dbt/dbt_project.yml"),
         "Airflow": ("airflow",),
         "Parquet": ("parquet",),
         "ClickHouse": ("clickhouse",),
         "Streamlit": ("streamlit",),
     }
     stack = [key for key, markers in terms.items() if any(t in text or t in files for t in markers)]
-    domains = {
-        "market": ("binance", "ohlcv", "crypto"),
-        "defi": ("defillama", "defi "),
-        "events": ("funnel", "session-day", "user_event_tracking"),
-        "retail": ("bán lẻ", "retail"),
-    }
-    tags = [k for k, words in domains.items() if any(w in text for w in words)]
+    # Tên thư mục và nhãn ghép như Payments/Meme có thể trùng tên ngành.
+    domains = route.domains(route.PATH_RE.sub(" ", text))
+    tags = ["events" if name == "product" else name for name in domains]
     layers = [
         name
         for name in ("bronze", "silver", "gold")
@@ -87,7 +84,8 @@ def signals(root):
                     body = stream.read(65536).lower()
                 if b"replay" in body or b"watermark" in body:
                     checks.append(p.relative_to(root).as_posix())
-    return dict(files=files, stack=stack, domains=tags, model_folders=layers, check_candidates=checks)
+    return dict(files=files, stack=stack, domains=tags, domain_guides=list(map(route.domain_ref, domains)),
+                model_folders=layers, check_candidates=checks)
 
 
 def diagnose(root, agents=None, strict=False):
@@ -128,11 +126,13 @@ def diagnose(root, agents=None, strict=False):
     if "link" in status.values():
         info["requires_shared_checkout"] = True
     dirty = git(adopt.ROOT, "status", "--porcelain")
+    # Only explicitly tagged lessons transfer on stack alone, regardless of repo name.
+    signals_for_lessons = set(info["domains"]) | {f"stack:{s.casefold()}" for s in info["stack"]}
     conditions = {
         row["id"]: {field: row[field] for field in ("project", "risk", "applies", "exclude")}
         for row in memory.find(memory.lessons())
         if row["project"].casefold() == root.name.casefold()
-        or set(row["tags"]).intersection(info["domains"])
+        or signals_for_lessons.intersection(row["tags"])
     }
     ok = all(v in ("link", "copy") for v in status.values())
     return dict(
