@@ -11,3 +11,10 @@ description: Triển khai hoặc kiểm tra ingestion, snapshot, CDC, dbt, chấ
 6. Khi được phép chạy live, cô lập cả đích lẫn state, kiểm identity, giới hạn tài nguyên và lưu bằng chứng đã lọc trước khi dọn môi trường. So run log, task, số ghi và checkpoint với dữ liệu từng khóa. Báo nguồn → đích, phiên bản, thời điểm và kết quả từng lớp. Ghi NOT_RUN nếu chỉ kiểm mock hoặc bản lưu mà chưa kiểm DB thật.
 
 7. Tách tiền điều kiện khỏi hành vi phải xử lý. Không suy thêm luật từ ví dụ. Với join, tính tay số dòng và tổng theo khóa cả khi hai dòng khác nhau có cùng số đo. Với lịch sử, phân biệt thời điểm biết và hiệu lực, kiểm ranh giới và đảo thứ tự khi hợp đồng cho phép.
+
+## Khi ingest, build và publish tách bước
+
+Chỉ mở [quy tắc theo ranh giới](../../rules/pipeline.md#khi-công-việc-chia-thành-nhiều-phần) liên quan. Với block dùng R10, artifact R11, DAG R12–R13, nhiều bảng R14, ngày dữ liệu R15.
+
+- Trước khi chạy thật, phân biệt cập nhật nguồn với dựng lại từ Raw. Kiểm lịch đang chờ khi bật lại dịch vụ. Xác nhận graph đã làm bước nào để tránh trigger hoặc build trùng.
+- Khi lỗi, xác định bước cuối đã commit và người đọc đang thấy bản nào. So release, run, attempt, đầu vào và phạm vi bị ảnh hưởng trước khi chọn bước retry. Tách bằng chứng trước sửa khỏi kết quả sau sửa.
