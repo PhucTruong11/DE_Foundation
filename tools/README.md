@@ -4,6 +4,20 @@ Tại kho nguồn, `tools/adopt.py` mặc định nối hoặc tạo `AGENTS.md`
 
 ## Chọn context
 
+Chọn **bước làm trước**, giữ kiểm tra theo chủ đề kỹ thuật. Router hoạt động cục bộ với Python chuẩn. Các quy tắc [Superpowers và Ponytail](../rules/code.md#từ-plan-qua-code-đến-review) dùng chung cho mọi agent.
+
+| Lệnh thử | Hành vi mong đợi |
+|---|---|
+| `python tools/route.py "Lập kế hoạch join đơn hàng e-commerce" --json` | Plan, chỉ đọc, có ca join và mục ecommerce |
+| `python tools/route.py "Triển khai theo plan đã duyệt cho dbt" --json` | Code, dùng skill pipeline |
+| `python tools/route.py "Review replay payload, chỉ đọc" --json` | Review, Critical, giữ kiểm tra replay |
+| `python tools/route.py "Lập plan rồi code rồi review dbt" --json` | Theo thứ tự plan → code → review, dùng chung AC và bằng chứng |
+| `python tools/route.py "Thêm cờ --preview-backfill chia cửa sổ 24h, không ghi dữ liệu" --json` | Standard (`preview_dry_run`), kiểm caller trực tiếp và không nạp skill thừa |
+
+- `workflow` liệt kê các bước được nhận diện. Có thể rỗng với tác vụ riêng như Git hoặc discovery. `topic` giữ chủ đề. `skill` là điểm bắt đầu, ưu tiên plan hoặc review khi đó là bước đầu. Khi `workflow` có nhiều bước ở mức `critical`, trường `stage_skills` chỉ rõ skill cần nạp theo từng bước để tránh nạp thừa ngay lượt đầu; ở `standard` (`load_skill=false`) bám prompt ngắn, không cần đọc trọn bộ skill. `--topic plan` và `--topic review` giới hạn trong bước đó. Chuyển skill theo [bảng điều hướng](../rules/core.md#chọn-đường-đi) khi sang bước khác.
+- `read_only=true` giữ nguyên code, dịch vụ và dữ liệu. Giá trị false không cấp quyền ghi. Router dùng từ khóa, có thể hiểu sai yêu cầu nhiều mệnh đề hoặc điều kiện phê duyệt. Ưu tiên yêu cầu thật, tách câu phức tạp thành từng bước và chờ ở đúng mốc người dùng yêu cầu.
+- `domains` chỉ gợi ý [mục nghiệp vụ](../domains/README.md). Fast bỏ qua mục này. Doctor dùng cùng từ khóa và trả đường dẫn trong `signals.domain_guides`. Tín hiệu `events` của Doctor vẫn trỏ về mục product. Chỉ đọc mục cần dùng.
+
 ```powershell
 python tools/route.py "review replay nến 1h" --json
 python tools/route.py "backfill event, id trống gây lỗi" --kind json
@@ -17,7 +31,16 @@ python tools/route.py "đổi nhãn watermark" --mode fast --json
 
 [Router](route.py) nhận mô tả đã lược thông tin riêng, tách đường dẫn file, chuỗi trích dẫn an toàn và mệnh đề phủ định khỏi hành động thật để phân loại theo **ma trận độ phức tạp × rủi ro**. Mặc định in chỉ dẫn ngắn, `--json` trả thêm `topic`, `skill`, `mode`, `load_skill`, `risk`, `complexity` và mã lý do ngắn `reason` (không in lại dữ liệu riêng). Dùng `--topic` nếu cần chốt chủ đề và `--kind` để chọn ca giá trị khi replay. Router không đọc repo hay tự gắn vào phiên agent.
 
-Mặc định `--mode auto` chọn `fast` cho sửa tài liệu thuần văn bản/link hoặc sửa cục bộ rủi ro thấp, `standard` khi chưa đủ thông tin hoặc tài liệu dài/thay đổi hành vi thường, `critical` khi có tín hiệu tác động cao thực sự (watermark, backfill, replay, SCD2, migration, đổi grain, dữ liệu đã công bố, sửa lệnh vận hành). Dùng `--observed <tín-hiệu>` hoặc hàm `route.reassess` sau khi đọc source. Khi có nhiều tín hiệu, ưu tiên mức cao nhất. Chỉ hạ Standard tạm chọn khi hết rủi ro, không có yêu cầu chỉ đọc và không bị khóa mức tối thiểu.
+Mặc định `--mode auto` chọn `fast` cho sửa tài liệu thuần văn bản/link hoặc sửa cục bộ rủi ro thấp, `standard` khi chưa đủ thông tin, tài liệu dài, thay đổi hành vi thường hoặc chế độ `preview`/`dry-run` thuần (không chạm ghi thật/state/quyền), `critical` khi có tín hiệu tác động cao thực sự (watermark, backfill/replay ghi thật, SCD2, migration, đổi grain, dữ liệu đã công bố, sửa lệnh vận hành như `--dry-run` sang `--apply`). Dùng `--observed <tín-hiệu>` hoặc hàm `route.reassess` sau khi đọc source. Khi có nhiều tín hiệu, ưu tiên mức cao nhất. Chỉ hạ Standard tạm chọn khi hết rủi ro, không có yêu cầu chỉ đọc và không bị khóa mức tối thiểu.
+
+| Ví dụ về phạm vi trong v1.0 Stable | Kết quả mong đợi |
+|---|---|
+| Chạy backfill `--dry-run` | Standard, chỉ tính kế hoạch |
+| Thêm `--dry-run` và thực hiện replay | Critical, kiểm cả bước replay độc lập |
+| Lập plan rồi code. Chỉ review diff trong phạm vi bài này | `plan → code → review`, giới hạn ở bước review |
+| Chỉ review diff, sửa sau khi tui xác nhận | `review`, giữ chế độ chỉ đọc |
+
+Mức kiểm chứng không cấp quyền chạy job. Yêu cầu chỉ đọc hoặc chờ duyệt luôn có hiệu lực.
 
 | Chuyển mức | Tín hiệu quan sát |
 |---|---|
@@ -115,12 +138,35 @@ python tools/doctor.py "$target" --agent agents
 python tools/doctor.py "$target" --all-agents --strict
 python tools/memory.py replay
 python tools/memory.py watermark --project Stock_Prediction
+python tools/memory.py "dbt no-op"
+python tools/memory.py --risk stale_downstream_evidence
+python tools/route.py "Kiểm tra artifact dbt build trước publish" --json
 ```
 
 `$target` là đường dẫn repo đích. Doctor chỉ đọc dấu hiệu trong một số file dự án, cấu hình agent và Git. Stack, thư mục model, test gợi ý và ID bài học cần được đối chiếu với runbook. Không xác nhận dịch vụ đang chạy, test đã qua hoặc agent đã hiểu. Xem cả SHA Foundation và `foundation_dirty`. Máy khác cần checkout dùng chung ở đúng vị trí với chế độ link.
 
 - Mặc định kiểm AGENTS và các khối còn nhận diện. Lặp `--agent` để phát hiện cả file bị xóa. Mã 1 khi thiếu hoặc lệch chỉ dẫn. `--strict` còn yêu cầu có bằng chứng HEAD cho các tệp đã chọn và gói copy nếu dùng, không có thay đổi trên các tệp đó hay trộn chế độ trong nhóm. Mã 2 khi không kiểm tra được đầu vào. Nếu cấu hình chỉ dành cho máy này, giữ nguyên chính sách Git.
 - Memory tìm tất cả từ khóa, không phân biệt hoa thường. Mã 1 khi không có kết quả, 2 khi index lỗi. Mở bằng chứng theo project và revision của bài học. Chỉ thêm thủ công sau review tại `library/lessons.json`. Dữ liệu lịch sử không xác nhận trạng thái hôm nay.
+
+## Kiểm artifact dbt build
+
+[dbt_evidence.py](dbt_evidence.py) chỉ đọc hai tệp cục bộ `manifest.json` và `run_results.json` trong cùng thư mục. Dùng cho một lần `dbt build` toàn graph chỉ có model (`table`, `view`, `incremental`) và data test. Đã kiểm với dbt 1.12.3, manifest v12 và run-results v6. Có thể chạy test mẫu mà không cần cài dbt.
+
+```powershell
+python -m unittest discover -s tests -p test_dbt_evidence.py -v
+```
+
+Với artifact của dự án, thay đường dẫn, ID exposure và ID lệnh bằng giá trị đã xác minh. Chạy từ thư mục có `tools/`.
+
+```powershell
+python tools/dbt_evidence.py "$target"
+python tools/dbt_evidence.py "$target" --allow-noop exposure.shop.report --invocation-id "$invocation"
+```
+
+- Mặc định mọi dòng ngoài model và test đều bị chặn. Chỉ dùng `--allow-noop` cho từng exposure được duyệt có trong manifest. Dòng tương ứng có thể vắng mặt hoặc có trạng thái chính xác `no-op`. ID trùng vẫn là lỗi.
+- So phiên bản dbt và `invocation_id` của cặp tệp. Nếu có bằng chứng bên ngoài, truyền ID lệnh dbt dự kiến từ log điều phối. ID này khác DAG run ID. Khi `invocation_pinned=false`, hai tệp cũ của cùng một lượt vẫn có thể khớp nhau.
+- Mã 0 `PASS` khi tập ID và trạng thái khớp. Mã 1 `FAIL` khi sai định danh hoặc kiểm tra kết quả thất bại. Mã 2 `NOT_RUN` khi không đọc được tệp, sai định dạng hoặc loại node chưa hỗ trợ. Chỉ in số lượng và trạng thái. `models` và `tests` là số dự kiến. `missing`, `unexpected`, `duplicate` và `wrong_status` giúp khoanh vùng sai khác.
+- Chọn đúng thư mục của attempt cần review. Không ghép manifest phát hành với kết quả của lệnh khác. Với selector, từng task Cosmos, seed, snapshot, ephemeral, unit test hay quy tắc chấp nhận cảnh báo khác, dùng tập kỳ vọng riêng. Công cụ không xác minh nguồn gốc release, graph đã nạp, dữ liệu DB hay quyền publish. Kiểm các phần đó theo [R11–R14](../templates/dev-review.md#checklist-pipeline).
 
 ## Kiểm nhiều cột và replay
 
@@ -214,4 +260,4 @@ Mỗi PR đã merge có một dòng do dev xác nhận. Ghi số lỗi ở escap
 
 ## Trạng thái bài học
 
-`python tools/memory.py replay --project laplaptech_pipeline` mặc định chỉ tìm verified. Có thể lọc `--risk replay_noop_write`, xem riêng `--status proposed` hoặc `--status deprecated`, hoặc dùng `--all` cho cả ba trạng thái. Doctor chỉ gợi ý bài verified cùng dự án hoặc khớp tín hiệu domain. Đọc lesson_conditions, đối chiếu applies và exclude với code hiện tại trước khi áp dụng.
+`python tools/memory.py replay --project laplaptech_pipeline` mặc định chỉ tìm verified. Có thể lọc `--risk replay_noop_write`, xem riêng `--status proposed` hoặc `--status deprecated`, hoặc dùng `--all` cho cả ba trạng thái. Doctor chỉ gợi ý bài verified cùng dự án, khớp domain hoặc có nhãn công nghệ được chọn rõ như `stack:dbt` và `stack:airflow`. Nhắc đến công nghệ trong README chỉ là tín hiệu để tra cứu. Đọc `lesson_conditions` rồi đối chiếu `applies` và `exclude` với code hiện tại. Doctor và sổ tay ở kho nguồn, không kèm trong gói copy.
