@@ -1,4 +1,5 @@
 """Check the instructions an agent can actually follow in both delivery modes."""
+import csv
 import os
 from pathlib import Path
 import re
@@ -75,6 +76,22 @@ class FoundationTests(unittest.TestCase):
                              rf"^---\nname: {re.escape(name)}\ndescription: .+\n---\n")
         for entry in adopt.ENTRIES.values():
             self.assertIn("rules/core.md", (ROOT / entry).read_text(encoding="utf-8"))
+
+    def test_workflow_regression_cases(self):
+        for name in ("route_workflow.csv", "route_transfer.csv"):
+            with (ROOT / "docs/validation" / name).open(encoding="utf8", newline="") as stream:
+                for case in csv.DictReader(stream):
+                    with self.subTest(case=case["id"]):
+                        r = route.route(case["task"])
+                        self.assertEqual(r["mode"], case["mode"])
+                        self.assertEqual(r["skill"], f"skills/de-{case['skill']}/SKILL.md")
+                        self.assertEqual(r["workflow"], case["workflow"].split(">"))
+                        self.assertEqual(r["read_only"], "code" not in r["workflow"])
+                        if case["domain"]:
+                            self.assertIn(case["domain"], r["domains"])
+                        if r["read_only"]:
+                            self.assertIn("Chỉ đọc", r["prompt"])
+                            self.assertNotIn("test đỏ, sửa", r["prompt"])
 
     def test_portable_instructions_resolve_without_the_source_checkout(self):
         (ROOT / "tmp").mkdir(exist_ok=True)
