@@ -2,6 +2,24 @@
 
 Áp dụng có chọn lọc cách đơn giản hóa của Ponytail 5.4.0 và cách lập kế hoạch, TDD, điều tra lỗi, xác minh của Superpowers (bản tham khảo 0722921d). Dùng được khi agent chỉ đọc Markdown. Đây là quy ước DE cá nhân, không bật plugin toàn máy.
 
+## Từ plan qua code đến review
+
+Quy tắc sau dùng được cho mọi agent. Một lần thu thập bằng chứng phục vụ cả hai cách làm. Không tự cài plugin, tạo bộ tài liệu con, chia agent, tạo nhánh hoặc commit theo từng bước.
+
+| Bước được giao | Superpowers cho DE | Ponytail cho DE | Bàn giao tối thiểu |
+|---|---|---|---|
+| Plan | Chốt quyết định, AC và ví dụ phản chứng trước khi chọn thiết kế. Tách bước có thể nghiệm thu độc lập | Tìm đường hiện hữu, bỏ lớp và tham số chưa có nhu cầu. Nêu điều giữ nguyên | Mỗi AC có file, đầu vào, kỳ vọng, cách kiểm và điểm dừng. Chờ quyết định chỉ khi đề bài yêu cầu hoặc thiếu quyền |
+| Code | Lần theo dữ liệu tới bước đầu sai. Bug cần lỗi tái hiện đúng nguyên nhân, sau đó kiểm lại trên bản sửa | Sửa tại gốc, kiểm cả caller và consumer. Giữ kiểm tra biên, lỗi, quyền và khả năng khôi phục | AC, diff nhỏ, lệnh, kết quả đỏ/xanh, giới hạn và rủi ro còn lại |
+| Review | Lượt một so đúng yêu cầu và phạm vi. Lượt hai kiểm lỗi và chất lượng bằng kỳ vọng độc lập. Kiểm chứng cả phản hồi reviewer trước khi sửa | Loại nhận xét thuần sở thích. Chỉ giữ lỗi có tình huống thật hoặc rủi ro có căn cứ, nêu cách sửa nhỏ nhất | Ưu tiên theo tác động, file/dòng, input, sai khác, hậu quả, test còn thiếu. Không tự sửa khi chỉ được review |
+
+**Theo mức (điều chỉnh Superpowers và Ponytail theo tác động).**
+- **Fast:** Đọc đúng chỗ, sửa cục bộ, kiểm test đích/diff rồi dừng; bỏ TDD đa vòng và không tự cài lỗi thử test.
+- **Standard** (gồm cả `preview`/`dry-run` thuần): Dùng chung một bảng AC từ Plan → Code → Review. Một vòng TDD gọn (1 test đỏ tối thiểu trước sửa, rồi viết đủ ca biên, hồi quy và kiểm caller trực tiếp); **không đọc lại tệp chưa đổi, không chạy lặp cùng bộ test đã xanh và không tự cài lỗi thừa (self-mutation)** khi test đã có phản ví dụ biên rõ ràng (chỉ thử tối đa 1 biến thể rủi ro cao nếu nghi assertion chưa bảo vệ được logic).
+- **Critical:** Giữ đầy đủ Superpowers và đối soát theo khóa, quyền, công bố, lỗi giữa chừng, retry, replay và mutation theo mã rủi ro. Nạp đúng skill theo từng bước đang làm, không nạp toàn bộ ngay lượt đầu.
+- Khi chỉ lập kế hoạch, mô tả cách kiểm. Khi chỉ review, kiểm bằng chứng sẵn có và thử độc lập được phép. Giữ nguồn và runtime nguyên trạng ở cả hai bước.
+
+**Ví dụ AC1.** Một đơn có hai dòng hàng, thu 100 và hoàn 15. Plan dự kiến 85 theo đơn. Code tái hiện 170 do join chéo rồi gộp giao dịch trước join. Review thêm hai giao dịch hợp lệ cùng giá trị để bác cách chữa bằng `SUM(DISTINCT amount)`. Nếu chỉ được giao review, dừng ở phát hiện và ca hồi quy.
+
 ## Chọn cách làm
 
 | Loại việc | Trước khi sửa | Dừng khi |
@@ -15,9 +33,10 @@
 ## Điều kiện dừng và phạm vi
 
 - Trước khi sửa, chốt đầu ra, điều giữ nguyên, test tối thiểu và điều kiện dừng (việc Fast có thể giữ ngay trong ngữ cảnh, không tạo tài liệu thừa).
+- **Caller trực tiếp và tương thích ngược:** Khi dời khởi tạo hoặc side-effect (như `load_dotenv`, đọc cấu hình, khởi tạo client) ra khỏi lúc import hoặc đổi entrypoint (ví dụ thêm `--preview`/`--dry-run`), bắt buộc kiểm mọi caller trực tiếp ngoài CLI (script/module import hàm trong repo). Đặt khởi tạo ở hàm thực thi chung (như `run_pipeline`) thay vì chỉ đặt ở `main()`, và kiểm ít nhất một ca gọi trực tiếp khi tắt cờ mới.
 - Thông báo lỗi cấu hình cục bộ chỉ sửa đúng nội dung, giữ nguyên default, điều kiện validation và kiểu exception; chạy test đích, kiểm diff sạch rồi dừng.
 - Nếu phát hiện vị trí đích không có lớp hiển thị mà chạm state, watermark hoặc hợp đồng SQL vật lý, dừng nhánh rủi ro đó, giữ nguyên mã gốc, **không thêm comment hoặc alias chỉ để tạo diff**; tìm lớp hiển thị được phép hoặc nêu rõ phần mục tiêu chưa đạt và điều cần chốt.
-- Không sửa ngoài phạm vi, không tự nhận PASS khi thiếu bằng chứng. Khi test đỏ, phân biệt lỗi hạ tầng với lỗi logic; chỉ lặp tiếp khi có giả thuyết mới kiểm được.
+- Không sửa ngoài phạm vi, không tự nhận PASS khi thiếu bằng chứng. Khi test đỏ, phân biệt lỗi hạ tầng với lỗi logic; chỉ lặp tiếp khi có giả thuyết mới kiểm được. Khi vòng test xanh cuối cùng đã phủ AC, caller trực tiếp và diff sạch (không còn chỉnh sửa sau đó) thì dừng ngay và bàn giao gọn.
 
 ## Ponytail trong code DE
 
