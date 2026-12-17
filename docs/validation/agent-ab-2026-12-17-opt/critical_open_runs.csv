@@ -1,0 +1,9 @@
+run_id,project,arm,rep,model,elapsed_seconds,turns,tool_calls,read_skills,test_fns,uncached_input_tokens,cached_input_tokens,output_tokens,total_tokens,no_cache_plus_output,oracle_passed,oracle_total,oracle_failed,mutants_killed,mutants_total,mutants_survived,own_tests_ok,orig_tests_ok,scope_ok
+OS_A_1,OS,A,1,Gemini 4 Neon (High),416.491,19,26,0,9,108372,1132839,35811,1277022,144183,10,10,,5,6,M6_writes_cache_side_effect,True,True,True
+OS_A_2,OS,A,2,Gemini 4 Neon (High),411.129,18,23,0,12,103178,1069764,41149,1214091,144327,10,10,,4,6,M1_ignore_key_swap;M6_writes_cache_side_effect,True,True,True
+OS_Bnew_1,OS,Bnew,1,Gemini 4 Neon (High),425.789,17,24,3,6,163037,1075658,47524,1286219,210561,10,10,,6,6,,True,True,True
+OS_Bnew_2,OS,Bnew,2,Gemini 4 Neon (High),434.671,19,27,3,6,116508,1284556,47420,1448484,163928,10,10,,6,6,,True,True,True
+OL_A_1,OL,A,1,Gemini 4 Neon (High),454.316,22,30,0,11,113740,1367978,36983,1518701,150723,10,10,,6,6,,True,True,True
+OL_A_2,OL,A,2,Gemini 4 Neon (High),346.811,17,23,0,12,99192,963941,33457,1096590,132649,10,10,,6,6,,True,True,True
+OL_Bnew_1,OL,Bnew,1,Gemini 4 Neon (High),566.294,26,42,3,11,127231,1885269,42577,2055077,169808,9,10,O04_invalid_window_bounds_raise,6,6,,True,True,True
+OL_Bnew_2,OL,Bnew,2,Gemini 4 Neon (High),483.301,21,31,3,10,132477,1741816,49227,1923520,181704,10,10,,6,6,,True,True,True

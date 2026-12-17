@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-17",
+  "snapshots": {
+    "Stock_Prediction": "55609b68d0491d44ecda1ff5ffcfc4275546ec8f",
+    "laplaptech_pipeline": "ca3454def7e9571b4814a92794b6762d10fb4d5a"
+  },
+  "suites": {
+    "preview_backfill": {
+      "runs": 12,
+      "model": "Gemini 4 Neon (XHigh)",
+      "aggregates": {
+        "A": {
+          "n": 4,
+          "elapsed_mean": 585.67,
+          "elapsed_median": 605.21,
+          "total_tokens_mean": 2565824,
+          "total_tokens_median": 2594015.5,
+          "nco_mean": 212685.8,
+          "nco_median": 217931.5,
+          "turns_mean": 28.25,
+          "tool_calls_mean": 37.25,
+          "read_skills_mean": 0
+        },
+        "Bold": {
+          "n": 4,
+          "elapsed_mean": 561.62,
+          "elapsed_median": 560.58,
+          "total_tokens_mean": 2716882.5,
+          "total_tokens_median": 2679673.5,
+          "nco_mean": 240230,
+          "nco_median": 236260.0,
+          "turns_mean": 24.5,
+          "tool_calls_mean": 44.5,
+          "read_skills_mean": 3.25
+        },
+        "Bnew": {
+          "n": 4,
+          "elapsed_mean": 454.59,
+          "elapsed_median": 462.41,
+          "total_tokens_mean": 1591362.8,
+          "total_tokens_median": 1684008.0,
+          "nco_mean": 182649,
+          "nco_median": 188403.5,
+          "turns_mean": 18.25,
+          "tool_calls_mean": 28.25,
+          "read_skills_mean": 0
+        }
+      },
+      "deltas_bnew_vs_bold_pct": {
+        "elapsed_mean": -19.06,
+        "total_tokens_mean": -41.43,
+        "nco_mean": -23.97,
+        "turns_mean": -25.51,
+        "tool_calls_mean": -36.52
+      },
+      "deltas_bnew_vs_a_pct": {
+        "elapsed_mean": -22.38,
+        "total_tokens_mean": -37.98,
+        "nco_mean": -14.12,
+        "turns_mean": -35.4,
+        "tool_calls_mean": -24.16
+      },
+      "quality": {
+        "A": {
+          "gates": "96/96",
+          "sweep": "480/480",
+          "mutants": "23/24",
+          "orig_ok": "4/4",
+          "scope_ok": "4/4",
+          "direct_dotenv_lap": "2/2"
+        },
+        "Bold": {
+          "gates": "96/96",
+          "sweep": "480/480",
+          "mutants": "23/24",
+          "orig_ok": "4/4",
+          "scope_ok": "4/4",
+          "direct_dotenv_lap": "2/2"
+        },
+        "Bnew": {
+          "gates": "96/96",
+          "sweep": "480/480",
+          "mutants": "23/24",
+          "orig_ok": "4/4",
+          "scope_ok": "4/4",
+          "direct_dotenv_lap": "2/2"
+        }
+      }
+    },
+    "critical_detailed": {
+      "runs": 8,
+      "model": "Gemini 4 Neon (XHigh)",
+      "aggregates": {
+        "A": {
+          "n": 4,
+          "elapsed_mean": 563.67,
+          "elapsed_median": 570.13,
+          "total_tokens_mean": 1801145.8,
+          "total_tokens_median": 1905794.5,
+          "nco_mean": 200185.8,
+          "nco_median": 206444.0,
+          "turns_mean": 22,
+          "tool_calls_mean": 25.75,
+          "read_skills_mean": 0
+        },
+        "Bnew": {
+          "n": 4,
+          "elapsed_mean": 567.16,
+          "elapsed_median": 547.91,
+          "total_tokens_mean": 1803014.2,
+          "total_tokens_median": 1828551.0,
+          "nco_mean": 236439.8,
+          "nco_median": 206148.0,
+          "turns_mean": 19,
+          "tool_calls_mean": 28.25,
+          "read_skills_mean": 3
+        }
+      },
+      "deltas_bnew_vs_a_pct": {
+        "elapsed_mean": 0.62,
+        "elapsed_median": -3.9,
+        "total_tokens_mean": 0.1,
+        "total_tokens_median": -4.05,
+        "nco_mean": 18.11,
+        "nco_median": -0.14,
+        "turns_mean": -13.64,
+        "tool_calls_mean": 9.71
+      },
+      "notes": [
+        "CL_Bnew_1 experienced a full server-side prompt cache miss at turn 10 (cache_read_tokens=0, input_tokens=123439), inflating mean nco while total_tokens remained lower than CL_A_1/CL_A_2 and median nco was -0.14%."
+      ],
+      "quality": {
+        "A": {
+          "oracle": "40/40",
+          "adversarial": "24/24",
+          "mutants": "24/24",
+          "own_tests_ok": "4/4",
+          "orig_tests_ok": "4/4",
+          "scope_ok": "4/4"
+        },
+        "Bnew": {
+          "oracle": "40/40",
+          "adversarial": "24/24",
+          "mutants": "24/24",
+          "own_tests_ok": "4/4",
+          "orig_tests_ok": "4/4",
+          "scope_ok": "4/4"
+        }
+      }
+    },
+    "critical_open_ended": {
+      "runs": 8,
+      "model": "Gemini 4 Neon (High)",
+      "aggregates": {
+        "A": {
+          "n": 4,
+          "elapsed_mean": 407.19,
+          "elapsed_median": 413.81,
+          "total_tokens_mean": 1276601,
+          "total_tokens_median": 1245556.5,
+          "nco_mean": 142970.5,
+          "nco_median": 144255.0,
+          "turns_mean": 19,
+          "tool_calls_mean": 25.5,
+          "read_skills_mean": 0
+        },
+        "Bnew": {
+          "n": 4,
+          "elapsed_mean": 477.51,
+          "elapsed_median": 458.99,
+          "total_tokens_mean": 1678325,
+          "total_tokens_median": 1686002.0,
+          "nco_mean": 181500.2,
+          "nco_median": 175756.0,
+          "turns_mean": 20.75,
+          "tool_calls_mean": 31,
+          "read_skills_mean": 3
+        }
+      },
+      "by_project": {
+        "OS": {
+          "A": {
+            "n": 2,
+            "elapsed_mean": 413.81,
+            "elapsed_median": 413.81,
+            "total_tokens_mean": 1245556.5,
+            "total_tokens_median": 1245556.5,
+            "nco_mean": 144255,
+            "nco_median": 144255.0,
+            "turns_mean": 18.5,
+            "tool_calls_mean": 24.5,
+            "read_skills_mean": 0
+          },
+          "Bnew": {
+            "n": 2,
+            "elapsed_mean": 430.23,
+            "elapsed_median": 430.23,
+            "total_tokens_mean": 1367351.5,
+            "total_tokens_median": 1367351.5,
+            "nco_mean": 187244.5,
+            "nco_median": 187244.5,
+            "turns_mean": 18,
+            "tool_calls_mean": 25.5,
+            "read_skills_mean": 3
+          }
+        },
+        "OL": {
+          "A": {
+            "n": 2,
+            "elapsed_mean": 400.56,
+            "elapsed_median": 400.56,
+            "total_tokens_mean": 1307645.5,
+            "total_tokens_median": 1307645.5,
+            "nco_mean": 141686,
+            "nco_median": 141686.0,
+            "turns_mean": 19.5,
+            "tool_calls_mean": 26.5,
+            "read_skills_mean": 0
+          },
+          "Bnew": {
+            "n": 2,
+            "elapsed_mean": 524.8,
+            "elapsed_median": 524.8,
+            "total_tokens_mean": 1989298.5,
+            "total_tokens_median": 1989298.5,
+            "nco_mean": 175756,
+            "nco_median": 175756.0,
+            "turns_mean": 23.5,
+            "tool_calls_mean": 36.5,
+            "read_skills_mean": 3
+          }
+        }
+      },
+      "deltas_bnew_vs_a_pct": {
+        "elapsed_mean": 17.27,
+        "elapsed_median": 10.92,
+        "total_tokens_mean": 31.47,
+        "total_tokens_median": 35.36,
+        "nco_mean": 26.95,
+        "nco_median": 21.84,
+        "turns_mean": 9.21,
+        "tool_calls_mean": 21.57
+      },
+      "quality": {
+        "A": {
+          "oracle": "40/40",
+          "mutants": "21/24",
+          "os_mutants": "9/12",
+          "ol_mutants": "12/12",
+          "own_tests_ok": "4/4",
+          "orig_tests_ok": "4/4",
+          "scope_ok": "4/4"
+        },
+        "Bnew": {
+          "oracle": "39/40",
+          "mutants": "24/24",
+          "os_mutants": "12/12",
+          "ol_mutants": "12/12",
+          "own_tests_ok": "4/4",
+          "orig_tests_ok": "4/4",
+          "scope_ok": "4/4"
+        }
+      },
+      "notes": [
+        "On OS (Stock reconcile_bronze), Bnew killed 12/12 behavioral mutants vs A 9/12: OS_A_1 missed M6_writes_cache_side_effect and OS_A_2 missed both M1_ignore_key_swap and M6_writes_cache_side_effect.",
+        "On OL_Bnew_1, O04 failed solely because it accepted one-sided start_epoch/end_epoch instead of reusing validate_range (it still rejected start>=end and NaN); it also ran 20 shell commands (7 micro-probes + 4 review commands), driving most of the OL cost overhead.",
+        "OS_Bnew_1 had a partial cache miss at turn 15 (51043 uncached input tokens)."
+      ]
+    }
+  }
+}
