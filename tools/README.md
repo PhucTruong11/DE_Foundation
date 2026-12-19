@@ -52,6 +52,20 @@ Chỉ ghép nguyên văn `skill` khi `load_skill` là true hoặc khi dự án y
 
 Với chính tả hoặc link nội bộ rõ đích trong tài liệu, sửa đúng chỗ, kiểm tồn tại file và đường dẫn tương đối (không mở cả file đích); có `#anchor` chỉ kiểm heading đích; trùng tên mới đọc tiêu đề phân biệt; rà diff rồi dừng. Nếu yêu cầu gồm nhiều việc, áp mức cao nhất cho phần phụ thuộc chung. Khi phát hiện thay đổi hành vi hoặc state sau khi đọc code, ghi một dòng chuyển mức và giữ nguyên nhánh rủi ro trước khi làm tiếp.
 
+## Kiểm tra bảng phân công
+
+Với đề chuyên biệt, router có thể trả `load_skill=true` cho một skill ở Standard. Khi có `support_skills`, đọc đúng phần cần thiết theo `prompt`, giữ nguyên workflow và quyền của đề chính. Ví dụ chỉ lập kế hoạch chia việc vẫn giữ quyền chỉ đọc. Fast bỏ qua skill phối hợp.
+
+Chạy `python tools/team.py examples/team/tasks.md` từ gốc toolkit. Dùng [mẫu](../examples/team/tasks.md) để bổ sung thông tin cho danh sách Spec Kit. Mỗi dòng task có dạng sau.
+
+```text
+- [ ] T002 [P] [US1] Sửa writer | owner=dev | ac=AC1,AC2 | writes=src/load.py,@db/state
+```
+
+- Checkbox trống là việc mở, x hoặc X là đã hoàn tất. Dùng ID T kèm ít nhất ba chữ số. Giữ mỗi task trên một dòng, không dùng dấu gạch đứng trong mô tả. Thứ tự file quyết định phụ thuộc. Các task `[P]` liên tiếp tạo một đợt song song, kể cả khi có heading ở giữa. Task thiếu `[P]` tạo một đợt riêng. Chèn bước ghép thật khi có phụ thuộc giữa hai nhóm.
+- `writes` liệt kê đường dẫn tương đối và tài nguyên logic có tiền tố @, phân cách bằng dấu phẩy, không chứa khoảng trắng hoặc glob. Dùng `-` cho task không ghi. Thống nhất tên logic trước, ví dụ `@db/state` bao trùm `@db/state/utc`. Dùng tên thật, không dùng alias hoặc symlink.
+- Mã 0 trả JSON gồm các đợt và danh sách `ready` của đợt mở đầu tiên. Mã 2 báo lỗi định dạng, trùng ID, trùng owner hoặc phạm vi ghi trong nhóm song song, hoàn thành vượt thứ tự. Chỉ kiểm khai báo. Công cụ không khóa, tự chia agent, kiểm nội dung bằng chứng, phát hiện phụ thuộc đọc ngầm hay phân tích Markdown tổng quát. Bảng Spec Kit nguyên bản thiếu metadata cần được bổ sung trước.
+
 ## Đo token một phiên
 
 Với một file JSONL Codex đã xác định đúng agent benchmark và được phép đọc, chạy tại máy.
