@@ -17,18 +17,19 @@ ENTRIES = {
 }
 # Only reviewed material travels. Private notes and the source library stay here.
 FILES = {
+    "examples/team": "tasks.md",
     "rules": "core.md code.md pipeline.md case-study.md",
     "playbooks": "ai-dlc.md business.md git-github.md non-functional.md review.md performance.md",
     "domains": "README.md product.md market.md defi.md cases.md",
     "templates": "spec.md goal-plan.md case-study.md benchmark.md dev-review.md handoff.md",
-    "tools": "README.md reconcile.py contract.py benchmark.py route.py mutation.py replay.py dbt_evidence.py",
+    "tools": "README.md reconcile.py contract.py benchmark.py route.py mutation.py replay.py dbt_evidence.py team.py",
     "examples/retail": "README.md aggregate.py events.csv expected.csv correct.csv wrong.csv evidence.md contract.json",
     "examples/contracts": "candles.json events.json",
-    "tests": "test_reconcile.py test_retail.py test_contract.py test_benchmark.py test_replay.py test_dbt_evidence.py test_workflow.py",
+    "tests": "test_reconcile.py test_retail.py test_contract.py test_benchmark.py test_replay.py test_dbt_evidence.py test_workflow.py test_team.py test_team_routing.py",
     ".github": "pull_request_template.md",
 }
 SKILLS = ("git", "plan", "code", "context", "pipeline", "performance",
-          "discovery", "case-study", "evidence-review")
+          "discovery", "case-study", "evidence-review", "team")
 MARKER = "<!-- de-foundation -->"
 INSTRUCTION = f"""{MARKER}
 ## DE Foundation

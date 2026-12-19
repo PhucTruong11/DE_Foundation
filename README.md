@@ -19,7 +19,7 @@ Số test trên poster là mốc của phiên bản trước đợt LapLapTech. 
 | **A1–A3** | Dự án đích, cài đặt và yêu cầu | [adopt.py](tools/adopt.py) gắn khối chỉ dẫn cho 5 adapter. Mặc định `link` dùng chung toolkit. Chỉ dùng `copy` khi cần gói độc lập. |
 | **F1–F6** | Điều phối theo tác động (P1–P3) | Agent chọn mức theo độ phức tạp × rủi ro rồi đọc mã nguồn để đánh giá lại. [route.py](tools/route.py) là công cụ gợi ý tùy chọn, nhận tín hiệu qua `--observed`. Agent kiểm tra theo mức `Fast`/`Standard`/`Critical` rồi bàn giao cho dev. |
 | **R1–R2** | Nâng mức rủi ro ẩn & hàng rào | Khi phát hiện rủi ro state, watermark, SQL hoặc công bố sau khi đọc nguồn, agent báo 1 dòng nâng thẳng `Fast → Critical` trước khi sửa và không tạo comment/alias giả. |
-| **K1–K3** | Quy tắc, 9 skill và bài học | [rules/core.md](rules/core.md), 9 skill và [memory.py](tools/memory.py) nạp tri thức theo nhu cầu và chỉ đưa bài học đã xác minh (`verified`) khớp điều kiện áp dụng. |
+| **K1–K3** | Quy tắc, skill và bài học | [rules/core.md](rules/core.md) chọn trong 10 skill theo nhu cầu. [memory.py](tools/memory.py) chỉ đưa bài học đã xác minh (`verified`) khớp điều kiện áp dụng. |
 | **V1–V3** | Kiểm chứng cục bộ, doctor và CI | [contract.py](tools/contract.py), [reconcile.py](tools/reconcile.py), [replay.py](tools/replay.py), [dbt_evidence.py](tools/dbt_evidence.py), [benchmark.py](tools/benchmark.py) và [doctor.py](tools/doctor.py) kiểm tra từng loại bằng chứng. Ghi `PASS`/`FAIL`/`NOT_RUN` theo phạm vi. |
 
 Các quy tắc được agent và dev áp dụng qua tệp hướng dẫn. Để bắt buộc điều kiện phát hành, dự án cần cấu hình CI, review và quyền truy cập phù hợp. Các công cụ kiểm chứng chỉ kết luận trên đầu vào được cung cấp. Xem [giới hạn khi áp dụng](ADOPTION.md).
@@ -90,6 +90,19 @@ python tools/doctor.py "$target" --agent agents
 
 `doctor.py` kiểm tra chỉ dẫn đã cài. Thư mục thử chưa có commit nên có thể xuất hiện cảnh báo Git. Hai trường `data` và `runtime` vẫn là `NOT_RUN`. Để kiểm tra agent có hiểu chỉ dẫn, mở phiên mới và dùng [các câu hỏi thử](ADOPTION.md#kiểm-tra-agent-đã-hiểu).
 
+## Phối hợp nhiều agent
+
+Khi nhiều agent cùng làm một tính năng, [de-team](skills/de-team/SKILL.md) dùng cấu trúc spec → plan → tasks của [GitHub Spec Kit](https://github.com/github/spec-kit). Điều phối viên kiểm tra các task có thể làm song song, người ghi từng tài nguyên và điểm ghép.
+
+```powershell
+python tools/route.py "Chia việc cho 3 agent theo Spec Kit" --json
+python tools/team.py examples/team/tasks.md
+```
+
+Trong [bài mẫu](examples/team/tasks.md), chỉ T002 và T003 sẵn sàng. Thử đổi vùng ghi của T003 thành `@db/state` trong bản tạm để thấy lỗi xung đột. Xem [quy ước bảng](tools/README.md#kiểm-tra-bảng-phân-công).
+
+Skill hoạt động từ checkout dùng chung hoặc gói copy. Repo Spec Kit tùy chọn nằm ngoài Git trong `.local/upstream/spec-kit/` của toolkit. Liên kết đã cấu hình trên từng máy tiếp tục dùng được. Không cần khởi tạo Spec Kit, cài plugin hay chép bộ tài liệu vào từng project. Phiên mới đọc bản hiện tại trên máy, máy khác cần đồng bộ toolkit để có thay đổi này.
+
 ## Cây thư mục
 
 Các tệp chính trong checkout của toolkit được nhóm theo nơi sử dụng. Tên thư mục gốc có thể khác nếu bạn đổi tên khi clone.
@@ -112,6 +125,7 @@ data-engineering-agent-toolkit/
 │   ├── pipeline.md                   Hợp đồng dữ liệu theo lớp
 │   └── case-study.md                 Tiêu chí đánh giá case study
 ├── skills/                           Mỗi skill có một SKILL.md
+│   ├── de-team/                      Chia việc theo Spec Kit
 │   ├── de-discovery/                 Câu hỏi nghiệp vụ
 │   ├── de-case-study/                Phân tích tình huống
 │   ├── de-plan/                      Mục tiêu và kế hoạch
@@ -131,6 +145,7 @@ data-engineering-agent-toolkit/
 │   ├── adopt.py                      Cài chỉ dẫn cho dự án
 │   ├── doctor.py                     Kiểm tra bản cài
 │   ├── route.py                      Gợi ý mức và skill
+│   ├── team.py                       Kiểm phạm vi ghi và thứ tự làm
 │   ├── memory.py                     Tra bài học theo rủi ro
 │   ├── contract.py                   Kiểm hợp đồng dữ liệu
 │   ├── reconcile.py                  Đối soát CSV theo khóa
@@ -139,6 +154,7 @@ data-engineering-agent-toolkit/
 │   ├── mutation.py                   Kiểm tra khả năng phát hiện lỗi
 │   └── benchmark.py                  Đo thời gian, token và tổng hợp kết quả
 ├── examples/
+│   ├── team/                         Bảng task phối hợp agent
 │   ├── contracts/                    Hợp đồng mẫu cho nến và sự kiện
 │   └── retail/                       Giao dịch, đáp án tính tay và CSV đối chứng
 ├── library/

@@ -41,6 +41,7 @@ Khi cần, chọn một skill chính. Với việc qua nhiều bước, giữ c�
 
 | Nhu cầu | Đọc khi cần |
 |---|---|
+| Nhiều agent cùng project, Spec Kit, phân chia quyền ghi | [de-team](../skills/de-team/SKILL.md) |
 | Nhánh, commit, PR, xung đột, hoàn tác | [de-git](../skills/de-git/SKILL.md) |
 | KPI mơ hồ, insight, nguồn chuẩn | [de-discovery](../skills/de-discovery/SKILL.md) |
 | Làm case study có thể bảo vệ trước reviewer | [de-case-study](../skills/de-case-study/SKILL.md) |

@@ -1,6 +1,7 @@
 # Bàn giao ngắn giữa dev và agent
 
 - **Đích** · <goal, AC, phần ngoài phạm vi, đường dẫn quy tắc>.
+- **Nếu làm theo nhóm** · <ID task, owner, task phải chờ, phạm vi ghi đã cấp và thực tế, người nhận tiếp, bản ghép cần kiểm>.
 - **Phiên bản** · <repo, nhánh, SHA hoặc working tree, thay đổi có sẵn, file vừa sửa>. Khi dùng link, ghi cả SHA và thay đổi local liên quan tại Foundation.
 - **Ràng buộc** · <grain, khóa, thời gian, phạm vi ghi, quyền, điều không được chạm>.
 - **Đã biết** · <kết luận và đường dẫn bằng chứng, giả thuyết bị loại>.
