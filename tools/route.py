@@ -367,6 +367,9 @@ PLAN_ACTION = re.compile(
     r"\b(?:lập|lên|tạo|viết|soạn|thiết kế|draft|create|write|propose) (?:a |the )?"
     r"(?:plan|kế hoạch|spec|phương án)\b"
 )
+ASSIGN_ACTION = re.compile(
+    r"^(?:(?:chỉ|hãy|please) )?(?:chia việc|chia task|phân công|phân chia công việc|split tasks)\b"
+)
 CODE_ACTION = re.compile(
     r"^(?:(?:hãy|giúp tôi|please|then) )?(?:code|viết code|viết test|triển khai|thực hiện|cài đặt|"
     r"sửa|fix|implement|apply|refactor|add|thêm|update|change|đổi|tối ưu|build|create|write)\b"
@@ -442,6 +445,12 @@ def _analyze(task, topic_arg):
         contains(c, LOCAL) and not contains(c, OPS_OR_CODE_EDIT) and not contains(c, HIGH_ALL) for c in active
     )
     workflow = _workflow(text, topic_arg, read_only)
+    assignment = (workflow == ["code"] and topic_arg is None and TEAM_RE.search(text) is not None
+                  and ASSIGN_ACTION.search(text) is not None
+                  and not any(CODE_ACTION.search(p.strip())
+                              for p in STAGE_BREAK.split(text)[::2]))
+    if assignment:
+        workflow = ["plan"]
     read_only = read_only or bool(workflow and "code" not in workflow)
     has_review = "review" in workflow or "plan" in workflow
 
@@ -483,6 +492,7 @@ def _analyze(task, topic_arg):
 
     return dict(
         text=text,
+        assignment=assignment,
         workflow=workflow,
         active=active,
         read_only=read_only,
@@ -738,10 +748,52 @@ def _initial(task, topic, kind, mode):
     return result, raw, analysis, clean, matches
 
 
+TEAM_RE = re.compile(
+    r"\b(?:multi[- ]?agents?|nhiều agent|các agent|nhóm agent|agent team|(?:[2-9]|[1-9]\d+) agents?|"
+    r"hai agent|ba agent|spec[- ]?kit|agent song song|multiple agents|parallel agents)\b"
+)
+
+
+def _with_specialists(result, analysis):
+    """Giữ nguyên thứ tự và quyền của workflow, kể cả khi đánh giá lại."""
+    if result["mode"] == "fast":
+        return result
+    clauses = [part for part in analysis["active"]
+               if not re.match(r"^(?:không|chưa|no|without|do not|don't)\b", part)]
+    team = any(TEAM_RE.search(c) for c in clauses)
+    if not team:
+        return result
+    extra = []
+    if team:
+        extra.append(_skill_path("team"))
+
+    actions = [part.strip() for c in clauses for part in STAGE_BREAK.split(c)[::2]]
+    implementation = any(CODE_ACTION.search(part)
+                         or contains(part, OPS_OR_CODE_EDIT) for part in actions)
+    assign = result["topic"] == "code"
+    if team and analysis["assignment"]:
+        result.update(skill=_skill_path("team"), load_skill=True)
+        extra.remove(_skill_path("team"))
+        if result["mode"] == "critical":
+            extra.append(_skill_path("plan"))
+    if (not implementation and not result["read_only"] and result["mode"] == "standard"
+            and not result.get("observed")
+            and result["workflow"] == ["code"] and assign):
+        result["skill"] = extra.pop()
+        result["load_skill"] = True
+        result["prompt"] = "Chốt AC, phụ thuộc và phạm vi ghi trước khi chia việc."
+    if extra:
+        result["support_skills"] = extra
+        result["prompt"] += "\nĐọc thêm khi đến phần liên quan: " + ", ".join(extra)
+    if team:
+        result["prompt"] += "\nChỉ phân công thực tế khi được phép. Một người ghi mỗi phạm vi."
+    return result
+
+
 def route(task, topic=None, kind=None, mode="auto", observed=None):
     context = _initial(task, topic, kind, mode)
     if observed is None:
-        return context[0]
+        return _with_specialists(context[0], context[2])
     return reassess(task, observed=observed, mode=mode, kind=kind, _base=context)
 
 
@@ -818,7 +870,7 @@ def reassess(task, observed=(), initial_mode=None, topic=None, kind=None, mode="
         out["stage_skills"] = stage_skills(base["workflow"], chosen_topic)
     else:
         out.pop("stage_skills", None)
-    return out
+    return _with_specialists(out, eff_analysis)
 
 
 if __name__ == "__main__":
